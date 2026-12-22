@@ -1,0 +1,44 @@
+name: Bug report
+description: Report something broken in the Shelf UI, search, MCP server, or pipeline
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear summary of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click / run ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend UI / Reader
+        - Search / Semantic Worker
+        - Data Pipeline / Connectors
+        - Local MCP Server
+        - Documentation / GitHub Pages
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g. macOS 15, Chrome 134, Node 22, Python 3.12 (viewport width if UI)"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output / screenshots
+      description: Paste any error messages or drag-and-drop screenshots (please redact any private bookmarks).

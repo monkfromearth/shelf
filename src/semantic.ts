@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import type { Out } from "./semantic.worker"
 import type { Post } from "./types"
 
-export type MeaningState = "idle" | "loading" | "ready" | "error"
+export type MeaningState = "idle" | "loading" | "ready" | "unavailable" | "error"
 type Timing = { loadMs?: number; firstMs?: number; lastMs?: number; lastQ?: string; asked?: number }
 declare global {
   interface Window {
@@ -34,6 +34,8 @@ export function useMeaning(byId: Map<string, Post>) {
       if (m.type === "ready") {
         timing.loadMs = Math.round(performance.now() - t0)
         setState("ready")
+      } else if (m.type === "unavailable") {
+        setState("unavailable")
       } else if (m.type === "error") {
         setState("error")
       } else {
@@ -72,8 +74,14 @@ export function useRelated(byId: Map<string, Post>, want: boolean) {
     started.current = true
     fetch(`${import.meta.env.BASE_URL}media/vec/index.json`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setRel({ ids: d.ids, at: new Map(d.ids.map((id: string, i: number) => [id, i])), rel: d.rel }))
-      .catch(() => {})
+      .then((d) =>
+        setRel(
+          d
+            ? { ids: d.ids, at: new Map(d.ids.map((id: string, i: number) => [id, i])), rel: d.rel }
+            : { ids: [], at: new Map(), rel: [] },
+        ),
+      )
+      .catch(() => setRel({ ids: [], at: new Map(), rel: [] }))
   }, [want])
   return useCallback(
     (p: Post | null): Post[] | undefined => {

@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement, UX idea, AI workflow, or search/MCP enhancement
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the friction you hit while browsing, searching, or managing your saves.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed idea
+      description: How would you like it to work? Rough sketches or examples are welcome.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - UI / Reading experience
+        - Search & Discovery
+        - AI Categorization / Skills / MCP
+        - Data Pipeline / Storage
+        - Docs / Onboarding
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Would you like to help build this?
+      options:
+        - label: I'm open to submitting a PR (human or agent-assisted)

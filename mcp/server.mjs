@@ -17,7 +17,9 @@ import { srcOf } from "../src/order.ts"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-function resolveBundleDir() {
+function resolveBundleDir(argv = process.argv.slice(2)) {
+  const idx = argv.indexOf("--dir")
+  if (idx >= 0 && argv[idx + 1]) return path.resolve(ROOT, argv[idx + 1])
   const envDir = process.env.SHELF_OUT_DIR ? path.resolve(ROOT, process.env.SHELF_OUT_DIR) : path.join(ROOT, "public")
   if (fs.existsSync(path.join(envDir, "data.json"))) return envDir
   return path.join(ROOT, "demo")
@@ -123,7 +125,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       return
     }
     const { id, method, params } = msg
-    if (method === "notifications/initialized") return
+    if (method?.startsWith("notifications/")) return
+    if (method === "ping") return reply(id, {})
     if (method === "initialize") {
       return reply(id, {
         protocolVersion: "2024-11-05",

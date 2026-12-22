@@ -1,0 +1,36 @@
+# Roadmap
+
+Shelf is intentionally small, local-first, and static. This roadmap tracks what is shipped, what is planned next, and where contributions or ideas are especially welcome.
+
+Have an idea that isn't listed here? [Request a feature](https://github.com/monkfromearth/shelf/issues/new?template=feature_request.yml) or [suggest a new source](https://github.com/monkfromearth/shelf/issues/new?template=new_source.yml).
+
+---
+
+## Shipped (`v0.1`)
+
+- **6 native sources**: X, LinkedIn, GitHub stars (with README excerpts & language dots), Chrome bookmarks (with folder hierarchy), Hacker News favorites (`▲` scores & discussions), and Instagram reels (with copyable transcripts).
+- **Hybrid search & discovery**: instant lexical word-start IDF ranking + local `Snowflake/snowflake-arctic-embed-xs` int8 ONNX Web Worker via Reciprocal Rank Fusion, plus CSLS-corrected 6-nearest `Related` items.
+- **Editorial UI**: warm stone-and-ink design, Browse hero + 6-source bento + Rediscover spotlight + Topic directory, `List · Compact · Grid` density modes, docked desktop split-pane reader (`>= 1280px`), `⌘K` command palette, and full keyboard navigation (`j`/`k`/`o`/`Enter`/`Esc`/`?`).
+- **Agent-native repo**: `AGENTS.md`, `DESIGN.md`, `skills/*/SKILL.md`, Draft 2020-12 `schemas/data.schema.json`, zero-dependency local MCP server (`mcp/server.mjs`), and GitHub Pages docs + live demo.
+
+---
+
+## Next (`v0.2`)
+
+- **Hybrid semantic search inside `mcp/server.mjs`**: load `media/vec/vectors-*.i8` alongside lexical `wordRank` so AI coding agents get full RRF semantic retrieval over your Shelf.
+- **More first-class source connectors**:
+  - Reddit saved posts & comments
+  - YouTube Watch Later / Liked videos (with transcript extraction)
+  - Readwise / Kindle highlights
+  - Raindrop / Pocket / Pinboard exports
+- **Quick Capture ("Send to Shelf")**: lightweight browser bookmarklet / extension and local CLI command (`shelf add <url>`) to drop any link into `data/` in one step.
+- **Search evaluation harness in-repo**: golden query regression template so users can benchmark new embedding models or ranking tweaks on their own saves.
+
+---
+
+## Exploring (`v0.3+`)
+
+- **Scale beyond 30,000+ items**: optional chunked index or SQLite FTS5 / DuckDB-WASM backend while keeping zero-config JSONL + static JSON as the default for libraries under ~25,000 items.
+- **Optional dark mode**: warm obsidian reading mode matching `DESIGN.md` contrast standards.
+- **Saved collections / smart views**: custom pinned filter combinations in the sidebar (e.g. "Unread GitHub repos from this quarter").
+- **Bidirectional Obsidian / Markdown sync**: optional export of highlighted saves or notes into a plain Markdown vault.

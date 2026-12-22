@@ -4,7 +4,10 @@ import { Button } from "@/components/ui/button"
 import { SourceIcon } from "./icons"
 import { fmtDate, postUrl, thumbUrl } from "./lib"
 import { Clamped, CopyBtn, IconBtn, Mark, MediaGrid, copyText, hl, type Box } from "./post"
+import { splitTranscript } from "./transcript"
 import type { Post } from "./types"
+
+export { splitTranscript } from "./transcript"
 
 /*
  * Chrome bookmarks, Hacker News favorites, and Instagram saves. Each is rendered with its own
@@ -20,16 +23,6 @@ const shortDate = (d: string) => fmtDate(d).replace(/ \d{4}$/, (y) => (d.startsW
 const cardClick = (e: MouseEvent) => !(e.target as HTMLElement).closest("a, button") && !getSelection()?.toString()
 
 const sameText = (a?: string, b?: string) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase()
-
-/** Split an Instagram save's text into caption and transcript when "Transcript:" is present. */
-export function splitTranscript(text: string): { caption: string; transcript: string } {
-  const m = /(?:^|\n\s*\n)Transcript:\s*\n?/i.exec(text)
-  if (!m) return { caption: text.trim(), transcript: "" }
-  return {
-    caption: text.slice(0, m.index).trim(),
-    transcript: text.slice(m.index + m[0].length).trim(),
-  }
-}
 
 /** True when an IG caption has real words, not just hashtags/emojis. */
 const hasWords = (s: string) => s.replace(/#\S+/g, "").replace(/[^\p{L}\p{N}]+/gu, "").length >= 12

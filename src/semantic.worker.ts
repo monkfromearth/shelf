@@ -7,6 +7,7 @@ import { MEANING_K, QUERY_PREFIX, meaningTop } from "./search.ts"
 type In = { type: "init" } | { type: "query"; q: string }
 export type Out =
   | { type: "ready"; ms: number }
+  | { type: "unavailable" }
   | { type: "error"; message: string }
   | { type: "result"; q: string; ids: string[]; ms: number }
 
@@ -34,7 +35,13 @@ let busy = false
 function load() {
   loading ??= (async () => {
     const t = performance.now()
-    const index = await fetch(`${media}vec/index.json`).then((r) => r.json())
+    const res = await fetch(`${media}vec/index.json`)
+    if (res.status === 404) {
+      post({ type: "unavailable" })
+      throw new Error("unavailable")
+    }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    const index = await res.json()
     ids = index.ids
     dims = index.dims
     const [m, buf] = await Promise.all([
@@ -45,7 +52,8 @@ function load() {
     vecs = new Int8Array(buf)
     post({ type: "ready", ms: Math.round(performance.now() - t) })
   })().catch((e) => {
-    post({ type: "error", message: String(e?.message ?? e) })
+    const msg = String(e?.message ?? e)
+    if (msg !== "unavailable") post({ type: "error", message: msg })
     throw e
   })
   return loading

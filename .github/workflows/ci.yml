@@ -40,8 +40,13 @@ jobs:
       - name: Build static bundle
         run: pnpm build
 
+      - name: Build GitHub Pages bundle
+        run: pnpm build:pages
+
       - name: Validate exported public bundle
         run: python3 pipeline/validate.py --dir public
 
-      - name: Python syntax check
-        run: python3 -m py_compile pipeline/*.py pipeline/sources/*.py
+      - name: Syntax checks (Python & MCP server)
+        run: |
+          python3 -m py_compile pipeline/*.py pipeline/sources/*.py
+          node --check mcp/server.mjs

@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -101,6 +102,23 @@ def call_openai(system: str, user_text: str) -> list[dict[str, Any]]:
     return parsed["items"] if isinstance(parsed, dict) and "items" in parsed else parsed
 
 
+def with_retries(fn, *args, attempts: int = 3):
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn(*args)
+        except urllib.error.HTTPError as err:
+            if err.code not in (429, 500, 502, 503, 504) or attempt == attempts:
+                raise
+            wait = 2**attempt
+            print(f"  HTTP {err.code}, retrying in {wait}s (attempt {attempt}/{attempts})...", flush=True)
+            time.sleep(wait)
+        except urllib.error.URLError as err:
+            if attempt == attempts:
+                raise
+            wait = 2**attempt
+            print(f"  network error ({err.reason}), retrying in {wait}s...", flush=True)
+            time.sleep(wait)
+    return []
 def summarize_for_prompt(pid: str, src_key: str, raw: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": pid,
@@ -154,11 +172,17 @@ def main() -> None:
 
     system = build_system_prompt(taxonomy)
     labelled = 0
+    failed = 0
     for i in range(0, len(todo), args.batch):
         batch = todo[i : i + args.batch]
         want = {b["id"] for b in batch}
         prompt = "Items (JSON):\n" + json.dumps(batch, ensure_ascii=False)
-        results = caller(system, prompt)
+        try:
+            results = with_retries(caller, system, prompt)
+        except Exception as err:  # noqa: BLE001
+            failed += len(batch)
+            print(f"  batch {i // args.batch + 1} failed ({err}); continuing", file=sys.stderr)
+            continue
         good = []
         for r in results:
             rid = str(r.get("id") or "")
@@ -177,6 +201,8 @@ def main() -> None:
         append_jsonl(out_path, good)
         labelled += len(good)
         print(f"  batch {i // args.batch + 1}: +{len(good)}/{len(batch)} (total {labelled})")
+    if failed:
+        print(f"categorise: finished with {failed} unlabelled item(s) due to API errors; rerun to retry.", file=sys.stderr)
 
 
 if __name__ == "__main__":

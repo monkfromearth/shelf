@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml"><img src="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://monkfromearth.github.io/shelf/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-181715?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
   <a href="https://monkfromearth.github.io/shelf/demo/"><img src="https://img.shields.io/badge/Live%20Demo-Open%20Shelf-d87528?style=flat-square&logo=sparkles&logoColor=white" alt="Live Demo" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-3b3759?style=flat-square" alt="AGENTS.md" /></a>
@@ -173,6 +174,20 @@ flowchart LR
 
 `pnpm build` outputs a plain static folder (`dist/`) — host it locally, over **Tailscale + Caddy** (recommended for private bookmarks), or on GitHub Pages / Cloudflare Pages (`SHELF_BASE_PATH=/shelf/ pnpm build`).
 
+### Storage (Plain JSONL + Static JSON, no database required)
+- **Source of truth**: append-only `data/*.jsonl` files (one JSON object per line, human-inspectable, crash-safe, zero schema migrations).
+- **Runtime bundle**: split static `data.json` (trimmed 300-char previews) + lazy `text.json` + lazy `articles.json` + compact binary `vectors-*.i8` (`384 bytes/item`). Loads ~10,000 saves in milliseconds with zero SQLite server or WASM cold-start.
+
+---
+
+## Roadmap, Ideas & Bugs
+
+See the full **[ROADMAP.md](./ROADMAP.md)** for what's coming next (hybrid semantic MCP search, Reddit/YouTube/Readwise/Raindrop connectors, Quick Capture, and scale-up storage options).
+
+- **[Request a feature →](https://github.com/monkfromearth/shelf/issues/new?template=feature_request.yml)**
+- **[Suggest a new source connector →](https://github.com/monkfromearth/shelf/issues/new?template=new_source.yml)**
+- **[Report a bug →](https://github.com/monkfromearth/shelf/issues/new?template=bug_report.yml)**
+
 ---
 
 ## Docs, Skills & Contributing
@@ -181,7 +196,7 @@ flowchart LR
 - **For AI agents**: [`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`skills/shelf-setup/SKILL.md`](./skills/shelf-setup/SKILL.md) · [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md)
 - **Deep dives**: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`pipeline/README.md`](./pipeline/README.md) · [`schemas/data.schema.json`](./schemas/data.schema.json)
 - **Verify locally**: `pnpm check` (TypeScript + native Node tests + Vite build) & `python3 pipeline/validate.py --dir demo`
-- **Ideas & PRs welcome**: see [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`SECURITY.md`](./SECURITY.md)
+- **Contributing**: see [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`SECURITY.md`](./SECURITY.md)
 
 ## License
 

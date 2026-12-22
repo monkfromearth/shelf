@@ -12,6 +12,11 @@ Loading 10,000+ full bookmark texts, READMEs, and transcripts on first paint wou
 
 Every `data.json` payload conforms to [`schemas/data.schema.json`](../schemas/data.schema.json).
 
+### Why plain JSONL + static JSON instead of SQLite?
+- **Source of truth (`data/*.jsonl`)**: append-only JSON Lines files are inspectable with standard Unix tools (`jq`, `grep`, `wc`), trivially resumable after crashes, and require zero schema migrations.
+- **Runtime bundle (`public/*.json` + `vectors-*.i8`)**: works on any static CDN or file server (GitHub Pages, Cloudflare Pages, Caddy/Tailscale) with zero backend process and zero SQLite WASM cold-start. For a typical personal library of 1,000–25,000 items, gzipped `data.json` is ~1–4 MB and parses in tens of milliseconds.
+- **When SQLite / DuckDB makes sense**: beyond ~30,000–50,000 items (or if multi-user live writes are needed), a chunked index or SQLite FTS5 / DuckDB-WASM backend becomes worthwhile — tracked in [`ROADMAP.md`](../ROADMAP.md).
+
 ## 2. Hybrid lexical + local semantic search
 
 Search in `src/search.ts` combines two independent retrievers using **Reciprocal Rank Fusion (RRF, `k = 60`)**:

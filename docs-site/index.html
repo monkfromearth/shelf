@@ -48,7 +48,7 @@
         <ul class="nav-list">
           <li><a href="#add-source">Add a New Source</a></li>
           <li><a href="#deploy">Deployment</a></li>
-          <li><a href="#community">Suggestions Welcome</a></li>
+          <li><a href="#roadmap">Roadmap &amp; Feedback</a></li>
         </ul>
       </aside>
 
@@ -246,7 +246,8 @@ pnpm embed                           # optional local ONNX embeddings + Related<
         </section>
 
         <section id="architecture" class="doc">
-          <h2>Search &amp; Architecture</h2>
+          <h2>Storage, Search &amp; Architecture</h2>
+          <p><strong>Plain JSONL + static JSON (no SQLite or server required):</strong> your source of truth lives in append-only <code>data/*.jsonl</code> files, compiled into split static JSON files and a compact int8 vector file. That keeps hosting zero-cost and loads ~10,000 saves in tens of milliseconds.</p>
           <div class="grid-2">
             <div class="card">
               <div class="card-title">Two-Stage Static Payload</div>
@@ -309,10 +310,15 @@ pnpm embed                           # optional local ONNX embeddings + Related<
           </ul>
         </section>
 
-        <section id="community" class="doc">
-          <h2>Suggestions &amp; PRs Welcome</h2>
-          <p>Shelf was built in the open to solve real bookmark hoarding — if you have an idea for a new source connector, a better search heuristic, or a smoother onboarding workflow, please <a href="https://github.com/monkfromearth/shelf/issues" target="_blank" rel="noreferrer">open an issue</a> or send a pull request. Both human and agent-assisted PRs are welcome (just run <code>pnpm check</code> first).</p>
-          <p>Machine-readable docs index for AI agents: <a href="./llms.txt"><code>/llms.txt</code></a>.</p>
+        <section id="roadmap" class="doc">
+          <h2>Roadmap, Feature Requests &amp; Bugs</h2>
+          <p>Shelf is built in the open for digital hoarders. See the full <a href="https://github.com/monkfromearth/shelf/blob/main/ROADMAP.md" target="_blank" rel="noreferrer"><strong>ROADMAP.md</strong></a> (hybrid semantic MCP search, Reddit/YouTube/Readwise/Raindrop connectors, Quick Capture, optional dark mode, and high-scale storage options).</p>
+          <div class="hero-cta" style="margin-top: 16px;">
+            <a class="btn btn-primary" href="https://github.com/monkfromearth/shelf/issues/new?template=feature_request.yml" target="_blank" rel="noreferrer">Request a Feature</a>
+            <a class="btn" href="https://github.com/monkfromearth/shelf/issues/new?template=new_source.yml" target="_blank" rel="noreferrer">Suggest a Source</a>
+            <a class="btn" href="https://github.com/monkfromearth/shelf/issues/new?template=bug_report.yml" target="_blank" rel="noreferrer">Report a Bug</a>
+          </div>
+          <p style="margin-top: 16px;">Both human and AI-agent-assisted PRs are welcome (just run <code>pnpm check</code> first). Machine-readable docs index for AI agents: <a href="./llms.txt"><code>/llms.txt</code></a>.</p>
         </section>
 
         <footer class="footer">

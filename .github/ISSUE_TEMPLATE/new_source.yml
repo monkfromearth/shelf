@@ -1,0 +1,24 @@
+name: Request a new source connector
+description: Suggest a new platform (Reddit, YouTube, Readwise, Raindrop, Pocket, etc.)
+title: "[source] "
+labels: ["enhancement", "source"]
+body:
+  - type: input
+    id: source_name
+    attributes:
+      label: Platform / Source name
+      placeholder: "e.g. Reddit, YouTube, Readwise, Raindrop, Pocket"
+    validations:
+      required: true
+  - type: textarea
+    id: export_method
+    attributes:
+      label: How do users export or fetch their saves?
+      description: Official data export ZIP/JSON, CLI, public RSS/API, browser profile, etc.
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Important fields to display
+      placeholder: "e.g. subreddit + score, video duration + transcript, book highlights + notes"

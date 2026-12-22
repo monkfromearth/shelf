@@ -986,11 +986,13 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
                 <p role="status" className={`mx-auto mb-4 text-[13px] text-muted-foreground ${layout === "compact" ? "max-w-[780px]" : "max-w-[640px]"}`}>
                   {meant
                     ? "Includes matches by meaning, not only by words."
-                    : meaning.state === "error"
-                      ? "Search by meaning could not load; showing word matches."
-                      : qt.length >= 3
-                        ? "Word matches first. Loading search by meaning…"
-                        : "Word matches. Type a few more letters to search by meaning too."}
+                    : meaning.state === "unavailable"
+                      ? "Showing word matches (run pnpm embed to enable local semantic search)."
+                      : meaning.state === "error"
+                        ? "Search by meaning could not load; showing word matches."
+                        : qt.length >= 3
+                          ? "Word matches first. Loading search by meaning…"
+                          : "Word matches. Type a few more letters to search by meaning too."}
                 </p>
               )}
               {author && !topic && !peoplePage && <PersonHead x={author} />}

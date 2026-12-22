@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Interactive Demo
+    url: https://monkfromearth.github.io/shelf/demo/
+    about: Try Shelf with the synthetic 6-source demo before opening an issue.
+  - name: Documentation
+    url: https://monkfromearth.github.io/shelf/
+    about: Quickstart, 1-prompt AI agent setup, pipeline guide, and architecture docs.
+  - name: Roadmap
+    url: https://github.com/monkfromearth/shelf/blob/main/ROADMAP.md
+    about: See what is planned next before requesting a feature.
