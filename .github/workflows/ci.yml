@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Validate synthetic demo dataset
+        run: python3 pipeline/validate.py --dir demo
+
+      - name: Build static bundle
+        run: pnpm build
+
+      - name: Validate exported public bundle
+        run: python3 pipeline/validate.py --dir public
+
+      - name: Python syntax check
+        run: python3 -m py_compile pipeline/*.py pipeline/sources/*.py

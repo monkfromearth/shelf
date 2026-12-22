@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <title>Shelf — Documentation &amp; Live Demo</title>
+    <meta name="description" content="Local-first, zero-backend personal knowledge shelf across X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels with hybrid keyword + in-browser semantic search." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#overview">
+        <img src="./favicon.svg" alt="" width="28" height="28" />
+        <span>Shelf</span>
+        <span class="brand-badge">Docs</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn" href="https://github.com/monkfromearth/shelf" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.75C6.34 1.75 1.75 6.34 1.75 12c0 4.53 2.94 8.37 7.01 9.73.51.09.7-.22.7-.49 0-.24-.01-1.05-.01-1.91-2.85.62-3.45-1.21-3.45-1.21-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.92 1.57 2.4 1.12 2.99.85.09-.66.36-1.12.65-1.37-2.28-.26-4.67-1.14-4.67-5.07 0-1.12.4-2.03 1.06-2.75-.11-.26-.46-1.3.1-2.71 0 0 .86-.28 2.82 1.05a9.8 9.8 0 0 1 2.56-.34c.87 0 1.75.12 2.56.34 1.96-1.33 2.82-1.05 2.82-1.05.56 1.41.21 2.45.1 2.71.66.72 1.06 1.63 1.06 2.75 0 3.94-2.4 4.81-4.68 5.06.37.32.7.94.7 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.71.49A10.25 10.25 0 0 0 22.25 12c0-5.66-4.59-10.25-10.25-10.25Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary" href="./demo/">
+          Try Live Demo →
+        </a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" aria-label="Documentation navigation">
+        <div class="nav-group">Getting Started</div>
+        <ul class="nav-list">
+          <li><a href="#overview" class="active">Overview</a></li>
+          <li><a href="#quickstart">Quickstart (60s)</a></li>
+          <li><a href="#agent-setup">Agent-First Setup</a></li>
+        </ul>
+        <div class="nav-group">Core Concepts</div>
+        <ul class="nav-list">
+          <li><a href="#sources">Supported Sources</a></li>
+          <li><a href="#pipeline">Data Pipeline</a></li>
+          <li><a href="#architecture">Search &amp; Architecture</a></li>
+          <li><a href="#shortcuts">Views &amp; Shortcuts</a></li>
+        </ul>
+        <div class="nav-group">Extending</div>
+        <ul class="nav-list">
+          <li><a href="#add-source">Add a New Source</a></li>
+          <li><a href="#deploy">Deployment</a></li>
+        </ul>
+      </aside>
+
+      <main class="main">
+        <section id="overview" class="hero">
+          <div class="hero-dots" aria-hidden="true"></div>
+          <div class="hero-inner">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Zero-backend · Local-first · MIT · Agent-native</span>
+            <h1>Your entire saved internet, compiled into one fast static shelf.</h1>
+            <p class="lead">
+              Shelf unifies bookmarks and saves from <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a single static web app with hybrid lexical + local WebAssembly semantic search.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="./demo/">Open Live Interactive Demo →</a>
+              <a class="btn" href="#quickstart">60-Second Quickstart</a>
+              <a class="btn" href="#agent-setup">Set up with an AI Agent</a>
+            </div>
+            <div class="hero-shot">
+              <img src="./assets/browse-desktop.png" alt="Shelf Browse home showing 6-source bento deck and recently saved cards" />
+            </div>
+          </div>
+        </section>
+
+        <section id="interface" class="doc">
+          <h2>Interface</h2>
+          <p>Designed for calm reading and rapid keyboard triage across thousands of saves — with a docked split-pane reader on wide screens and full-bleed mobile ergonomics.</p>
+          <div class="shot-grid">
+            <figure class="shot">
+              <img src="./assets/split-pane-desktop.png" alt="Compact scan view paired with docked split-pane reader and Instagram transcript" />
+              <figcaption><strong>Compact view + docked split-pane reader</strong> — triage all 6 sources side-by-side with <code>j</code>/<code>k</code>, GitHub language dots, HN <code>▲</code> badges, and copyable Instagram transcripts.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="./assets/mobile-browse.png" alt="Shelf mobile Browse view" />
+              <figcaption><strong>Mobile ergonomics</strong> — 2×3 source deck, swipeable shelves, and slide-over reading sheet.</figcaption>
+            </figure>
+          </div>
+          <figure class="shot" style="margin-top: 14px;">
+            <img src="./assets/cmdk-desktop.png" alt="Shelf Cmd+K command palette with source icons" />
+            <figcaption><strong>Command palette (<code>⌘K</code> / <code>/</code>)</strong> — jump to any source, topic, subtopic, person, tag, or run hybrid keyword + semantic search.</figcaption>
+          </figure>
+        </section>
+
+        <section id="quickstart" class="doc">
+          <h2>Quickstart (60 seconds)</h2>
+          <p>Requires <strong>Node.js ≥ 22.6</strong> and <strong>pnpm</strong>. Fresh clones automatically seed <code>public/</code> with a 100% synthetic 6-source demo dataset so the app works immediately while keeping personal data gitignored.</p>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" data-copy>Copy</button>
+            <pre><code>git clone https://github.com/monkfromearth/shelf.git
+cd shelf
+pnpm install
+pnpm dev</code></pre>
+          </div>
+          <p>Run the full verification suite (TypeScript strict check, native Node unit tests, production Vite build, and schema validation):</p>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" data-copy>Copy</button>
+            <pre><code>pnpm check
+python3 pipeline/validate.py --dir demo</code></pre>
+          </div>
+        </section>
+
+        <section id="agent-setup" class="doc">
+          <h2>Agent-First Setup</h2>
+          <p>Shelf ships with <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>, a Draft 2020-12 JSON Schema (<code>schemas/data.schema.json</code>), and runnable playbooks in <code>docs/workflows/</code>. Paste this prompt into Claude Code, Codex, Cursor, or Antigravity:</p>
+          <div class="prompt-box">
+            <button type="button" class="copy-btn" data-copy>Copy</button>
+            <span class="prompt-text">Read AGENTS.md and follow docs/workflows/setup-for-your-data.md to import my GitHub stars, Chrome bookmarks, and Hacker News favorites, categorize them into a taxonomy tailored to my saves, generate local semantic embeddings, validate the bundle, and verify with pnpm check.</span>
+          </div>
+          <p>Every personal directory (<code>data/</code>, <code>.env</code>, <code>public/data.json</code>, <code>public/media/</code>) is gitignored by default so neither humans nor agents can accidentally commit private bookmarks or API keys.</p>
+        </section>
+
+        <section id="sources" class="doc">
+          <h2>Supported Sources</h2>
+          <p>Each source gets source-native metadata and iconography while sharing unified search, topics, tags, and Related items.</p>
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+                X
+              </div>
+              <p>Posts, quoted tweets, media grids, X Article markdown bodies, and author profiles.</p>
+              <code class="mini">import_jsonl.py --source x</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="-1.8 -1.8 27.6 27.6" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                LinkedIn
+              </div>
+              <p>Saved posts, author headlines, link/document cards, and profile links.</p>
+              <code class="mini">import_jsonl.py --source li</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.75C6.34 1.75 1.75 6.34 1.75 12c0 4.53 2.94 8.37 7.01 9.73.51.09.7-.22.7-.49 0-.24-.01-1.05-.01-1.91-2.85.62-3.45-1.21-3.45-1.21-.47-1.18-1.14-1.5-1.14-1.5-.93-.63.07-.62.07-.62 1.03.07 1.57 1.06 1.57 1.06.92 1.57 2.4 1.12 2.99.85.09-.66.36-1.12.65-1.37-2.28-.26-4.67-1.14-4.67-5.07 0-1.12.4-2.03 1.06-2.75-.11-.26-.46-1.3.1-2.71 0 0 .86-.28 2.82 1.05a9.8 9.8 0 0 1 2.56-.34c.87 0 1.75.12 2.56.34 1.96-1.33 2.82-1.05 2.82-1.05.56 1.41.21 2.45.1 2.71.66.72 1.06 1.63 1.06 2.75 0 3.94-2.4 4.81-4.68 5.06.37.32.7.94.7 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.71.49A10.25 10.25 0 0 0 22.25 12c0-5.66-4.59-10.25-10.25-10.25Z"/></svg></span>
+                GitHub
+              </div>
+              <p>Starred repos with language color dots, stars/forks, topics, and cleaned README excerpts.</p>
+              <code class="mini">sources/github_stars.py</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3.6"/><path d="M12 8.4h8.79M15.12 13.8l-4.4 7.61M8.88 13.8 4.49 6.19"/></svg></span>
+                Chrome
+              </div>
+              <p>Browser bookmarks with preserved folder paths, domains, and optional page descriptions.</p>
+              <code class="mini">sources/chrome_bookmarks.py</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.75 2.5h12.5A3.25 3.25 0 0 1 21.5 5.75v12.5a3.25 3.25 0 0 1-3.25 3.25H5.75a3.25 3.25 0 0 1-3.25-3.25V5.75A3.25 3.25 0 0 1 5.75 2.5Zm1.45 4 3.75 6.6v4.6h2.1v-4.6l3.75-6.6h-2.15L12 11.4 9.35 6.5H7.2Z"/></svg></span>
+                Hacker News
+              </div>
+              <p>Public favorites enriched via Firebase API with <code>▲</code> scores and direct discussion links.</p>
+              <code class="mini">sources/hacker_news.py</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor" stroke="none"/></svg></span>
+                Instagram
+              </div>
+              <p>Saved reels and posts with <code>Reel</code> badges and separated, copyable transcript cards.</p>
+              <code class="mini">import_jsonl.py --source ig</code>
+            </div>
+          </div>
+        </section>
+
+        <section id="pipeline" class="doc">
+          <h2>Data Pipeline</h2>
+          <p>All connectors and pipeline scripts run on <strong>Python 3.10+ standard library</strong> alone (optional <code>Pillow</code> enables 480px WebP thumbnails). Every stage is idempotent and resumable.</p>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" data-copy>Copy</button>
+            <pre><code># 1. Configure .env (optional)
+cp .env.example .env
+
+# 2. Ingest sources into data/*.jsonl
+python3 pipeline/sources/github_stars.py
+python3 pipeline/sources/hacker_news.py --user &lt;hn-username&gt;
+python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
+
+# 3. Optional: LLM topic/subtopic/gist/tag labeling (Gemini or OpenAI-compatible)
+python3 pipeline/categorise.py
+
+# 4. Export static bundle &amp; validate against schema
+python3 pipeline/export.py
+python3 pipeline/validate.py --dir public
+
+# 5. Optional: Build local int8 vectors + Related graph + browser ONNX assets
+pnpm embed</code></pre>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Environment variable</th><th>Default</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>SHELF_DATA_DIR</code></td><td><code>./data</code></td><td>Input source JSONL files, categories, taxonomy, and caches</td></tr>
+                <tr><td><code>SHELF_OUT_DIR</code></td><td><code>./public</code></td><td>Output static bundle (<code>data.json</code>, <code>text.json</code>, <code>articles.json</code>, <code>media/</code>)</td></tr>
+                <tr><td><code>SHELF_BASE_PATH</code></td><td><code>/</code></td><td>Base URL subpath for Vite builds (e.g. <code>/shelf/</code>)</td></tr>
+                <tr><td><code>GEMINI_API_KEY</code></td><td>—</td><td>Enables Gemini categorization in <code>pipeline/categorise.py</code></td></tr>
+                <tr><td><code>OPENAI_API_KEY</code></td><td>—</td><td>Alternative OpenAI-compatible endpoint (<code>OPENAI_BASE_URL</code>, <code>OPENAI_MODEL</code>)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="architecture" class="doc">
+          <h2>Search &amp; Architecture</h2>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Two-Stage Static Payload</div>
+              <p><code>data.json</code> keeps texts trimmed to 300 characters so 10,000+ items render immediately. Full bodies (<code>text.json</code>) and Markdown READMEs / X Articles (<code>articles.json</code>) stream in after first paint.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Hybrid RRF Search</div>
+              <p>Instant lexical word-start IDF ranking merges via Reciprocal Rank Fusion (<code>k=60</code>) with <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, int8 vectors) running in a lazy Web Worker.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">CSLS Related Items</div>
+              <p><code>pipeline/embed.mjs</code> precomputes 6 nearest neighbors per item using Cross-Domain Similarity Local Scaling to suppress embedding hubs and surface genuinely related saves across sources.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">Hash URL State</div>
+              <p>Every filter, sort, search query, view density, and open item lives in <code>location.hash</code>, so deep links and Back/Forward work on any static file host without server rewrite rules.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="shortcuts" class="doc">
+          <h2>Views &amp; Keyboard Shortcuts</h2>
+          <p>Switch effortlessly between <strong>List</strong> (roomy cards), <strong>Compact</strong> (dense 1–2 line scan rows), and <strong>Grid</strong> (masonry). On desktop (<code>≥ 1280px</code>), opening any item docks a live split-pane reader beside the feed.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Key</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><kbd>⌘K</kbd> / <kbd>/</kbd></td><td>Open command palette (jump to source, topic, person, tag, or search)</td></tr>
+                <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Move to next / previous item (also steps live inside the docked reader)</td></tr>
+                <tr><td><kbd>Enter</kbd></td><td>Open focused item in the reader pane</td></tr>
+                <tr><td><kbd>o</kbd></td><td>Open original post, repo, or bookmarked URL in a new tab</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Close reader pane / modal, or clear the search input</td></tr>
+                <tr><td><kbd>?</kbd></td><td>Show keyboard shortcuts reference</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="add-source" class="doc">
+          <h2>Add a New Source</h2>
+          <p>Adding Reddit, YouTube, Readwise, Raindrop, or Pocket takes 5 structured steps (documented for agents in <code>docs/workflows/add-a-source.md</code>):</p>
+          <ol>
+            <li>Add a 2-letter source code to <code>Src</code> in <code>src/types.ts</code>, <code>schemas/data.schema.json</code>, and <code>pipeline/validate.py</code>.</li>
+            <li>Register metadata in <code>src/order.ts</code> and add a 24×24 monochrome SVG glyph + hover accent in <code>src/icons.tsx</code>.</li>
+            <li>Route card and reader rendering in <code>src/post.tsx</code>, <code>src/link.tsx</code>, and <code>src/detail.tsx</code>.</li>
+            <li>Add a connector under <code>pipeline/sources/</code> and register its JSONL file in <code>pipeline/export.py</code>.</li>
+            <li>Add a synthetic example to <code>demo/data.json</code> and verify with <code>pnpm demo:reset &amp;&amp; pnpm check</code>.</li>
+          </ol>
+        </section>
+
+        <section id="deploy" class="doc">
+          <h2>Deployment</h2>
+          <p><code>pnpm build</code> writes a completely self-contained static site to <code>dist/</code> with zero runtime dependencies:</p>
+          <ul>
+            <li><strong>GitHub Pages</strong>: included workflow <code>.github/workflows/pages.yml</code> publishes these docs and the live synthetic demo automatically.</li>
+            <li><strong>Subpath hosting</strong> (e.g. <code>/shelf/</code>): run <code>SHELF_BASE_PATH=/shelf/ pnpm build</code>.</li>
+            <li><strong>Private personal hosting</strong>: serve <code>dist/</code> behind authentication or a private Tailscale + Caddy setup so your personal saves stay private.</li>
+          </ul>
+        </section>
+
+        <footer class="footer">
+          <span>Shelf · MIT License</span>
+          <span>
+            <a href="./demo/">Live Demo</a> ·
+            <a href="https://github.com/monkfromearth/shelf" target="_blank" rel="noreferrer">GitHub Repository</a>
+          </span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

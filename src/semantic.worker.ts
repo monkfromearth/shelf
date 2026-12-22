@@ -1,0 +1,84 @@
+// Meaning search, off the main thread. Loads on the first search (never on first paint): the
+// embedding model named in media/vec/index.json, the ONNX runtime and the item vectors, all from this hub (media/), nothing
+// from a CDN or Hugging Face. Then each query: embed it, score every item, send back the best ids.
+import { env, pipeline, type FeatureExtractionPipeline } from "@huggingface/transformers"
+import { MEANING_K, QUERY_PREFIX, meaningTop } from "./search.ts"
+
+type In = { type: "init" } | { type: "query"; q: string }
+export type Out =
+  | { type: "ready"; ms: number }
+  | { type: "error"; message: string }
+  | { type: "result"; q: string; ids: string[]; ms: number }
+
+const media = new URL(`${import.meta.env.BASE_URL}media/`, self.location.origin).href
+env.allowRemoteModels = false
+env.allowLocalModels = true
+// A path, not a full URL: transformers.js only looks for a local tokenizer_config.json when the
+// model path is not a URL (with a URL and remote models off, it decides there is no tokenizer).
+env.localModelPath = `${import.meta.env.BASE_URL}media/models/`
+const onnx = env.backends.onnx as { wasm?: { wasmPaths?: unknown; numThreads?: number } }
+if (onnx.wasm) {
+  // The plain CPU build (no threads: the hub is not cross-origin isolated).
+  onnx.wasm.wasmPaths = { mjs: `${media}ort/ort-wasm-simd-threaded.mjs`, wasm: `${media}ort/ort-wasm-simd-threaded.wasm` }
+  onnx.wasm.numThreads = 1
+}
+
+let model: FeatureExtractionPipeline
+let vecs: Int8Array
+let ids: string[]
+let dims = 384
+let loading: Promise<void> | null = null
+let pending: string | null = null
+let busy = false
+
+function load() {
+  loading ??= (async () => {
+    const t = performance.now()
+    const index = await fetch(`${media}vec/index.json`).then((r) => r.json())
+    ids = index.ids
+    dims = index.dims
+    const [m, buf] = await Promise.all([
+      pipeline("feature-extraction", index.model, { dtype: "q8", device: "wasm" }) as Promise<FeatureExtractionPipeline>,
+      fetch(`${media}vec/${index.vec}`).then((r) => r.arrayBuffer()),
+    ])
+    model = m
+    vecs = new Int8Array(buf)
+    post({ type: "ready", ms: Math.round(performance.now() - t) })
+  })().catch((e) => {
+    post({ type: "error", message: String(e?.message ?? e) })
+    throw e
+  })
+  return loading
+}
+
+/** Only the newest query matters: one runs at a time, and a newer one replaces any waiting. */
+async function run() {
+  if (busy) return
+  busy = true
+  try {
+    await load()
+    while (pending !== null) {
+      const q = pending
+      pending = null
+      const t = performance.now()
+      const out = await model(QUERY_PREFIX + q, { pooling: "cls", normalize: true })
+      const top = meaningTop(vecs, dims, out.data as Float32Array, MEANING_K * 2)
+      post({ type: "result", q, ids: top.idx.map((i) => ids[i]), ms: Math.round(performance.now() - t) })
+    }
+  } catch (e) {
+    const err = e as { message?: string }
+    post({ type: "error", message: String(err?.message ?? e) })
+  } finally {
+    busy = false
+  }
+}
+
+const post = (m: Out) => self.postMessage(m)
+
+self.onmessage = (e: MessageEvent<In>) => {
+  if (e.data.type === "init") load().catch(() => {})
+  else {
+    pending = e.data.q
+    run()
+  }
+}

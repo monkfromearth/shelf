@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "ai-agents",
+    "label": "AI coding & agents",
+    "description": "Coding agents, agent harnesses, MCP, evaluations, and prompt engineering.",
+    "subs": [
+      { "label": "Agent architecture" },
+      { "label": "Coding workflows" },
+      { "label": "Evals and memory" }
+    ]
+  },
+  {
+    "slug": "ai-models",
+    "label": "AI models & research",
+    "description": "Foundation models, papers, inference optimization, and alignment.",
+    "subs": [
+      { "label": "Architectures and papers" },
+      { "label": "Inference and quantization" },
+      { "label": "Benchmarks and safety" }
+    ]
+  },
+  {
+    "slug": "engineering",
+    "label": "Software engineering",
+    "description": "Systems, databases, languages, developer tools, web architecture, and security.",
+    "subs": [
+      { "label": "Databases and storage" },
+      { "label": "Developer tools" },
+      { "label": "Distributed systems" },
+      { "label": "Web and frontend" }
+    ]
+  },
+  {
+    "slug": "design",
+    "label": "Design & craft",
+    "description": "UI engineering, typography, interaction design, and design systems.",
+    "subs": [
+      { "label": "Interaction design" },
+      { "label": "Typography and layout" }
+    ]
+  },
+  {
+    "slug": "startups",
+    "label": "Startups & product",
+    "description": "Product strategy, distribution, pricing, and company building.",
+    "subs": [
+      { "label": "Product strategy" },
+      { "label": "Growth and positioning" }
+    ]
+  },
+  {
+    "slug": "career",
+    "label": "Career & learning",
+    "description": "Engineering leadership, interviewing, study techniques, and deep work.",
+    "subs": [
+      { "label": "Engineering craft" },
+      { "label": "Learning systems" }
+    ]
+  },
+  {
+    "slug": "science",
+    "label": "Science & math",
+    "description": "Physics, mathematics, neuroscience, and scientific computing.",
+    "subs": [
+      { "label": "Mathematics" },
+      { "label": "Physics and biology" }
+    ]
+  },
+  {
+    "slug": "culture",
+    "label": "Books, essays & culture",
+    "description": "Books, long-form essays, cinema, music, and creative inspiration.",
+    "subs": [
+      { "label": "Books and essays" },
+      { "label": "Film and music" }
+    ]
+  },
+  {
+    "slug": "other",
+    "label": "Other",
+    "description": "Anything that does not fit the categories above.",
+    "subs": []
+  }
+]

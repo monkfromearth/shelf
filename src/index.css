@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+
+/* Warm editorial paper-and-ink palette: a calm stone canvas (#f6f5f0), tactile sidebar (#efede6),
+   and crisp white artifact cards with subtle elevation. Secondary ink (#66625b) passes WCAG AA on
+   white, canvas, and sidebar surfaces. */
+:root {
+  --radius: 0.75rem;
+  --page: #f6f5f0;
+  --sidebar: #efede6;
+  --background: #f6f5f0;
+  --foreground: #181715;
+  --card: #ffffff;
+  --card-foreground: #181715;
+  --popover: #ffffff;
+  --popover-foreground: #181715;
+  --secondary: #eeece5;
+  --secondary-foreground: #181715;
+  --muted: #eeece5;
+  --muted-foreground: #66625b;
+  --accent: #e9e6dd;
+  --accent-foreground: #181715;
+  --primary: #181715;
+  --primary-foreground: #ffffff;
+  --destructive: #c62f2f;
+  --border: #e3e0d7;
+  --input: #d8d4ca;
+  --ring: #181715;
+  --card-line: #e5e2da;
+  --card-hover: #cbc6ba;
+  --hair: #e7e4dc;
+  --soft: #eeece5;
+  --card-shadow: 0 1px 2px rgba(24, 22, 18, 0.04), 0 1px 1px rgba(24, 22, 18, 0.02);
+  --card-shadow-hover: 0 4px 14px rgba(24, 22, 18, 0.06), 0 1px 3px rgba(24, 22, 18, 0.04);
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+    background: var(--page);
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  table, .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+mark {
+  background: #f5e2a8;
+  color: #181715;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 600;
+}
+
+/* One visible focus ring everywhere: 2px warm ink, 2px away from the element. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #181715;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+:where([role="option"], [role="menuitem"], [role="menuitemradio"], #posts, #post-body):focus-visible { outline: none; }
+.cmd-input:focus-visible, [data-slot="popover-content"]:focus-visible { outline: none; }
+.search-box:focus-visible { outline: none; }
+.media-btn:focus-visible { outline: 3px solid #181715; outline-offset: -3px; }
+.media-btn:hover img { opacity: 0.94; }
+.post-card:focus-visible, .post-card:has(:is(h2, h3) button:focus-visible) { outline: 2px solid #181715; outline-offset: 2px; }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+/* Subtle architectural dot grid for the Browse hero card. */
+.hero-dots {
+  background-image: radial-gradient(rgba(24, 23, 21, 0.11) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 85% 90% at 92% 15%, #000 10%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
