@@ -5,16 +5,16 @@
 <h1 align="center">Shelf</h1>
 
 <p align="center">
-  <strong>A local-first personal memory &amp; hybrid retrieval engine for everything you save across the internet.</strong><br />
-  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — with in-browser ONNX int8 vector search (RRF), a CSLS similarity graph, structured LLM enrichment, and a stdio MCP server for coding agents.
+  <strong>A local-first shelf for everything you save across the internet.</strong><br />
+  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
 </p>
 
 <p align="center">
   <a href="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml"><img src="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://monkfromearth.github.io/shelf/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-181715?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
   <a href="https://monkfromearth.github.io/shelf/demo/"><img src="https://img.shields.io/badge/Live%20Demo-Open%20Shelf-d87528?style=flat-square&logo=sparkles&logoColor=white" alt="Live Demo" /></a>
-  <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Agent%20Memory-3b3759?style=flat-square" alt="MCP Server" /></a>
-  <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Retrieval-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
+  <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Stdio%20Server-3b3759?style=flat-square" alt="MCP Server" /></a>
+  <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Search-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-66625b?style=flat-square" alt="AGENTS.md" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-181715?style=flat-square" alt="MIT License" /></a>
 </p>
@@ -29,7 +29,7 @@
 
 If you hoard thousands of great links, repos, posts, and reels across six different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
 
-Shelf turns that chaos into a **local-first personal memory & retrieval engine** that stays calm to read and takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local int8 embeddings, and wire up MCP memory.
+Shelf turns that pile into a **calm, searchable static library** that takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local int8 embeddings, and connect the local MCP server.
 
 > **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, YouTube, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR — human-written or agent-assisted.
 
@@ -45,7 +45,7 @@ Shelf uses modern retrieval and agent engineering where it genuinely removes fri
 | **Hybrid RRF Search** | Fuses instant lexical word-start IDF ranking (title/gist/tag boosted) with dense cosine scores via **Reciprocal Rank Fusion (`k = 60`)** | Browser main thread + Worker |
 | **CSLS Similarity Graph** | Precomputes 6 `Related` items per save using **Cross-Domain Similarity Local Scaling** + metadata rescoring to suppress embedding hubness | Offline (`pnpm embed`) |
 | **LLM Enrichment Pipeline** | Resumable batch structured extraction (`pipeline/categorise.py`) producing constrained topics, subtopics, concise gists, and tags — supports Gemini, OpenAI, or local Ollama endpoints | Offline (`categorise.py`) |
-| **Agent Memory (MCP)** | Zero-dependency stdio **Model Context Protocol** server (`mcp/server.mjs`) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` to coding agents | Local stdio MCP |
+| **MCP Server** | Zero-dependency stdio **Model Context Protocol** server (`mcp/server.mjs`) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` so coding agents can look up your bookmarks | Local stdio MCP |
 | **Agent-Native Repo Specs** | Ships [`AGENTS.md`](./AGENTS.md), [`DESIGN.md`](./DESIGN.md), composable [`skills/*/SKILL.md`](./skills/), Draft 2020-12 [`schemas/data.schema.json`](./schemas/data.schema.json), and [`llms.txt`](https://monkfromearth.github.io/shelf/llms.txt) | Any AI coding harness |
 
 ---
@@ -172,7 +172,7 @@ flowchart LR
   C --> E["pipeline/export.py<br/>(data · text · articles · WebP)"]
   E --> V["pipeline/embed.mjs<br/>(ONNX int8 + CSLS Graph)"]
   V --> B["Static dist/<br/>(Web Worker RRF Retrieval)"]
-  E --> M["mcp/server.mjs<br/>(Local Stdio MCP Memory)"]
+  E --> M["mcp/server.mjs<br/>(Local Stdio MCP Server)"]
 ```
 
 `pnpm build` outputs a plain static folder (`dist/`) — host it locally, over **Tailscale + Caddy** (recommended for private bookmarks), or on GitHub Pages / Cloudflare Pages (`SHELF_BASE_PATH=/shelf/ pnpm build`).

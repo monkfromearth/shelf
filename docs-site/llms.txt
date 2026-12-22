@@ -1,6 +1,6 @@
 # Shelf
 
-> Local-first personal memory & hybrid retrieval engine for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels — with in-browser ONNX int8 vector search (RRF), CSLS similarity graph, structured LLM enrichment, and a zero-dependency stdio MCP server for coding agents.
+> Local-first, static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels — with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a zero-dependency stdio MCP server.
 
 ## Docs & Live Demo
 - [Documentation](https://monkfromearth.github.io/shelf/): Overview, 60-second quickstart, agent-first setup, pipeline, architecture, keyboard shortcuts, and deployment.

@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f0" />
-    <title>Shelf — Local-First Personal Memory, ONNX Retrieval &amp; MCP Docs</title>
-    <meta name="description" content="A local-first personal memory &amp; hybrid retrieval engine for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — with in-browser ONNX int8 vector search (RRF), CSLS similarity graph, structured LLM enrichment, and stdio MCP." />
+    <title>Shelf — Local-First Bookmark Shelf, ONNX Search &amp; MCP Docs</title>
+    <meta name="description" content="A local-first static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -39,7 +39,7 @@
         <div class="nav-group">Using Shelf</div>
         <ul class="nav-list">
           <li><a href="#sources">6 Sources</a></li>
-          <li><a href="#mcp">Agent Memory (MCP)</a></li>
+          <li><a href="#mcp">Stdio MCP Server</a></li>
           <li><a href="#pipeline">Data Pipeline</a></li>
           <li><a href="#architecture">Search &amp; Architecture</a></li>
           <li><a href="#shortcuts">Views &amp; Shortcuts</a></li>
@@ -56,10 +56,10 @@
         <section id="overview" class="hero">
           <div class="hero-dots" aria-hidden="true"></div>
           <div class="hero-inner">
-            <span class="eyebrow"><span class="eyebrow-dot"></span>Personal Memory · In-Browser ONNX int8 · Stdio MCP · Agent-Native · MIT</span>
-            <h1>A local-first memory &amp; retrieval engine for everything you save.</h1>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Local-First · In-Browser ONNX int8 · Stdio MCP · Agent-Native · MIT</span>
+            <h1>A local-first shelf for everything you save online.</h1>
             <p class="lead">
-              Shelf compiles your bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a calm static app — with in-browser ONNX int8 vector search (RRF), a CSLS similarity graph, structured LLM enrichment, and a stdio MCP server for coding agents.
+              Shelf compiles your bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a calm static app — with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./demo/">Open Live Interactive Demo →</a>
@@ -198,7 +198,7 @@ python3 pipeline/validate.py --dir demo</code></pre>
         </section>
 
         <section id="mcp" class="doc">
-          <h2>Agent Memory via Local MCP</h2>
+          <h2>Query Your Shelf via Stdio MCP</h2>
           <p>Shelf ships with a zero-dependency stdio MCP server (<code>mcp/server.mjs</code>) exposing <code>search_shelf</code>, <code>get_shelf_item</code>, and <code>list_shelf_topics</code>. Add it to Claude Code, Cursor, or Codex so your coding agent can pull up anything you saved:</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
