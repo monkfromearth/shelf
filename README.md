@@ -5,16 +5,16 @@
 <h1 align="center">Shelf</h1>
 
 <p align="center">
-  <strong>A local-first personal RAG &amp; knowledge engine for everything you save across the internet.</strong><br />
-  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — powered by in-browser ONNX semantic search, Reciprocal Rank Fusion, CSLS similarity graphs, LLM enrichment, and a local MCP server for your coding agents.
+  <strong>A local-first personal memory &amp; hybrid retrieval engine for everything you save across the internet.</strong><br />
+  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — with in-browser ONNX int8 vector search (RRF), a CSLS similarity graph, structured LLM enrichment, and a stdio MCP server for coding agents.
 </p>
 
 <p align="center">
   <a href="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml"><img src="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://monkfromearth.github.io/shelf/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-181715?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
   <a href="https://monkfromearth.github.io/shelf/demo/"><img src="https://img.shields.io/badge/Live%20Demo-Open%20Shelf-d87528?style=flat-square&logo=sparkles&logoColor=white" alt="Live Demo" /></a>
-  <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Stdio%20Server-3b3759?style=flat-square" alt="MCP Server" /></a>
-  <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/RAG-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
+  <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Agent%20Memory-3b3759?style=flat-square" alt="MCP Server" /></a>
+  <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Retrieval-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-66625b?style=flat-square" alt="AGENTS.md" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-181715?style=flat-square" alt="MIT License" /></a>
 </p>
@@ -29,7 +29,7 @@
 
 If you hoard thousands of great links, repos, posts, and reels across six different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
 
-Shelf turns that chaos into a **personal, local-first retrieval engine** that stays calm to read and takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local vector embeddings, and wire up MCP memory.
+Shelf turns that chaos into a **local-first personal memory & retrieval engine** that stays calm to read and takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local int8 embeddings, and wire up MCP memory.
 
 > **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, YouTube, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR — human-written or agent-assisted.
 
