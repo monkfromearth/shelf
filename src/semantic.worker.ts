@@ -75,7 +75,8 @@ async function run() {
     }
   } catch (e) {
     const err = e as { message?: string }
-    post({ type: "error", message: String(err?.message ?? e) })
+    const msg = String(err?.message ?? e)
+    if (msg !== "unavailable") post({ type: "error", message: msg })
   } finally {
     busy = false
   }
