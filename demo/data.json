@@ -351,102 +351,349 @@
   "earlier": 0,
   "posts": [
     {
-      "id": "2004304897257197864",
-      "author": "Adele Bloch",
-      "handle": "adele_bloch",
-      "date": "2025-12-26",
-      "text": "how to make friends in a new city:\n\n> say yes to everything for the first 3 months\n> ask locals what they like to do in the area - you can follow their recs for inspiration\n> when you vibe with someone, ask to hang. don't wait for them to initiate!!\n> try multiple communities & events to see what",
-      "cat": "mind",
-      "sub": "Relationships and love",
-      "kind": "explainer",
-      "gist": "Actionable guide and mindset shifts for making friends when moving to new city",
+      "id": "2133824603223105571",
+      "author": "Yao Zhang",
+      "handle": "Sofilyzia_1",
+      "date": "2026-12-18",
+      "text": "We've completely solved JEPA from every possible angle.\n\nLiterally. All 360°.\n\nCode and weights are now public.",
+      "cat": "ai-models",
+      "sub": "Open weights and deployment",
+      "kind": "news",
+      "gist": "Release of public code and weights claiming a 360-degree solution to JEPA",
       "tags": [
-        "friendship",
-        "networking",
-        "socializing",
-        "adulting"
+        "jepa",
+        "world models",
+        "open weights"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133666167017631997",
+      "author": "Zach Lloyd",
+      "handle": "zachlloydtweets",
+      "date": "2026-12-18",
+      "text": "Evaling agent quality is the next problem to solve. This course is a great resource for teams:",
+      "cat": "ai-coding",
+      "sub": "Evals and memory systems",
+      "kind": "resource",
+      "gist": "Free course on evaluating and improving coding agent quality with data-driven metrics",
+      "tags": [
+        "evals",
+        "coding agents",
+        "warp learn"
       ],
       "quote": {
-        "author": "𝒵𝒾𝓀✯",
-        "handle": "_Gottalovezik",
-        "url": "https://x.com/_Gottalovezik/status/2000599693915721742",
-        "text": "What's a cheat code to adulting?"
+        "author": "Ben Holmes",
+        "handle": "BHolmesDev",
+        "url": "https://x.com/BHolmesDev/status/2133665670822756472",
+        "text": "How do you eval the quality of your coding agents?\n\nWe built a free course to help you answer exactly that!\n\nIn Warp Learn Unit 3, we cover metrics worth tracking, self-improvement loops to fix common failures, and eval building to improve your agents with a data-driven approach",
+        "av": 1,
+        "imgs": [
+          "2133665670822756472_1.webp"
+        ]
       },
-      "more": 1
+      "av": 1
     },
     {
-      "id": "2003840808873844880",
-      "author": "Ajay Kulkarni",
-      "handle": "acoustik",
-      "date": "2025-12-24",
-      "text": "Breaking news: You don't need Elasticsearch. BM25 is now in Postgres. Postgres for Everything. \n\nhttps://www.tigerdata.com/blog/you-dont-need-elasticsearch-bm25-is-now-in-postgres",
-      "cat": "engineering",
-      "sub": "Database internals and storage",
-      "kind": "news",
-      "gist": "Postgres adds native BM25 full-text search indexing, challenging Elasticsearch",
+      "id": "2133663858208407971",
+      "author": "venus",
+      "handle": "RitOnchain",
+      "date": "2026-12-18",
+      "text": "fu*cking exact math behind \"solved JEPA\"🚨 \n\nhttps://claude.ai/artifact/EmGCz7nXtzWEtvoL5vLgL4\n\nread this twice😳",
+      "cat": "ml-learning",
+      "sub": "Transformer architecture and attention",
+      "kind": "resource",
+      "gist": "Claude artifact detailing the mathematical breakdown behind the solved JEPA architecture",
       "tags": [
-        "postgres",
-        "bm25",
-        "elasticsearch",
-        "databases"
-      ]
+        "jepa",
+        "math",
+        "machine learning"
+      ],
+      "av": 1
     },
     {
-      "id": "2003938537394393294",
-      "author": "stockfish",
-      "handle": "trevorsaudi",
-      "date": "2025-12-25",
-      "text": "Watched this a while back and it helped me understand why i was not improving in some things i was learning about",
+      "id": "2133669008687902995",
+      "author": "Appozai",
+      "handle": "App0zai",
+      "date": "2026-12-18",
+      "text": "HOOOOOOLLLYYYY!!\nI JUST SOLVED ALMOST AN ENTIRE SUB-BRANCH OF MATHEMATICS: GRAPH-PEBBLING\n\nHere are 30 results across 7 papers (86+ total, hit $20 sub limits):\n\nGraham’s Pebbling Conjecture: Disproved\nRooted Graham’s Pebbling Conjecture: Disproved\nTarget-Set Product Conjecture: Disproved Prescribed",
+      "cat": "science",
+      "sub": "Formal proofs and conjectures",
+      "kind": "news",
+      "gist": "Researcher claims dozens of proofs and disproofs across graph pebbling mathematics conjectures",
+      "tags": [
+        "graph theory",
+        "math",
+        "pebbling"
+      ],
+      "more": 1,
+      "imgs": [
+        "2133669008687902995_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133634107728957557",
+      "author": "Graham Helton (too much for zblock)",
+      "handle": "GrahamHelton3",
+      "date": "2026-12-18",
+      "text": "Wow @1Password's root cause analysis of the incident they had a few weeks ago is incredible. Amazing work. Here is a TLDR. \n\n>  1Password employee interviewed for a job that wasn't real\n> Coding challenge had malware \n> The employee ran it on their personal machine\n> The threat actor then pivoted",
+      "cat": "engineering",
+      "sub": "Security and cryptography",
+      "kind": "explainer",
+      "gist": "Root cause analysis summary of 1Password's security breach via a fake interview",
+      "tags": [
+        "1password",
+        "security",
+        "malware",
+        "postmortem"
+      ],
+      "more": 1,
+      "imgs": [
+        "2133634107728957557_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133669311818633303",
+      "author": "alphaXiv",
+      "handle": "askalphaxiv",
+      "date": "2026-12-18",
+      "text": "Learn any paper just by talking to it.\n\nHere’s an early prototype powered by @thinkymachines’ new Interaction Model that scrolls through papers and highlights relevant sections as you discuss them in real time.",
+      "cat": "ai-tools",
+      "sub": "Research and knowledge bases",
+      "kind": "news",
+      "gist": "alphaXiv prototype that interacts with research papers and scrolls dynamically via voice",
+      "tags": [
+        "alphaxiv",
+        "research",
+        "ai tools"
+      ],
+      "video": 1,
+      "imgs": [
+        "2133669311818633303_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133749663278960935",
+      "author": "MTS",
+      "handle": "MTSlive",
+      "date": "2026-12-18",
+      "text": "In 2025, Ozempic and Mounjaro generated more than twice the combined revenue of OpenAI and Anthropic.\n\nChief Longevity Officer founder @mansihukmani_ explains the economics of human vanity:\n\n\"Humans are very hedonic beings. If you can sell people on being hotter, being smarter, being more capable,",
+      "cat": "startups",
+      "sub": "Bootstrapping and monetization",
+      "kind": "insight",
+      "gist": "Longevity founder explains how GLP-1 weight loss drugs dwarfed frontier AI lab revenue",
+      "tags": [
+        "glp-1",
+        "ozempic",
+        "revenue",
+        "longevity"
+      ],
+      "video": 1,
+      "more": 1,
+      "imgs": [
+        "2133749663278960935_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133636050513789311",
+      "author": "Matt Shumer",
+      "handle": "mattshumer_",
+      "date": "2026-12-18",
+      "text": "Put this in your personal agent's instructions, and thank me later:\n\n\"Whenever communicating with another person or agent, model their perspective. What do they already know? What do they need to know? What should they not know? What will they infer?\n\nDistinguish information that helps you craft",
+      "cat": "ai-tools",
+      "sub": "Prompt engineering",
+      "kind": "prompt",
+      "gist": "System prompt instructing personal AI agents to optimize communication clarity and model audience perspectives",
+      "tags": [
+        "prompt engineering",
+        "agents",
+        "communication"
+      ],
+      "more": 1,
+      "av": 1
+    },
+    {
+      "id": "2133643576680878554",
+      "author": "Eric Ho",
+      "handle": "eric_ho",
+      "date": "2026-12-18",
+      "text": "excited to see this released! more people should learn about mech interp",
+      "cat": "ml-learning",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Stanford releases open course materials, slides, and notebooks for Mechanistic Interpretability",
+      "tags": [
+        "mechanistic interpretability",
+        "stanford",
+        "cs221m"
+      ],
+      "quote": {
+        "author": "Rhea",
+        "handle": "rkapur102",
+        "url": "https://x.com/rkapur102/status/2133608848644825501",
+        "text": "We’ve just released all the course materials from Stanford’s Mechanistic Interpretability course (Spring 2026)!\n\nWe put together slides, notebooks, and readings for self-paced learning. 🧵\n\nhttps://cs221m.stanford.edu",
+        "av": 1,
+        "imgs": [
+          "2133608848644825501_1.webp"
+        ]
+      },
+      "av": 1
+    },
+    {
+      "id": "2133517869971653116",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-17",
+      "text": "first in my bloodline to teach about reading and implementing papers to 2 EU grad students while being a dropout",
+      "cat": "ml-learning",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Recommended deep learning paper for study and implementation",
+      "tags": [
+        "arxiv",
+        "paper reading",
+        "machine learning"
+      ],
+      "quote": {
+        "author": "Mrinal",
+        "handle": "Hi_Mrinal",
+        "url": "https://x.com/Hi_Mrinal/status/2131947741760897260",
+        "text": "Highly recommend to read and implement this paper \n\nhttps://arxiv.org/pdf/2612.13739",
+        "av": 1
+      },
+      "imgs": [
+        "2133517869971653116_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133548264808952292",
+      "author": "tree",
+      "handle": "treeonchain",
+      "date": "2026-12-17",
+      "text": "maximize neuroplasticity.\n\nnew restaurants. new cafes. new seat in the cafe. new music. new workouts. new hobbies. new books. new languages. new countries. new business partners.\n\nyes, consistency is important, but if you want to access new thinking and creativity, you have to have new experiences often. it opens your mind more than you’ll ever realize.",
       "cat": "mind",
       "sub": "Mental models and learning",
       "kind": "insight",
-      "gist": "Video explaining cognitive bottlenecks and why deliberate improvement stalls during learning",
+      "gist": "Advice on maximizing neuroplasticity and creative thinking through frequent new experiences",
       "tags": [
-        "learning",
-        "metacognition",
-        "skill acquisition"
-      ]
-    },
-    {
-      "id": "2003328372919939294",
-      "author": "Nabeel S. Qureshi",
-      "handle": "nabeelqu",
-      "date": "2025-12-23",
-      "text": "Very interesting piece in which an author fine-tunes a model on her writing, asks her friends to guess which is her and which the AI, and nobody guesses correctly. \n\nThis doesn't make me feel particularly doomer-ish on art/writing, though. Rough thoughts on why: \n- The generated texts are all",
-      "cat": "ai-models",
-      "sub": "Safety, alignment, and interpretability",
-      "kind": "insight",
-      "gist": "Essay arguing AI can replicate pastiche but human art is valued for novelty",
-      "tags": [
-        "generative ai",
-        "literature",
-        "art",
-        "creativity"
+        "neuroplasticity",
+        "creativity",
+        "habits"
       ],
-      "quote": {
-        "author": "The New Yorker",
-        "handle": "NewYorker",
-        "url": "https://x.com/NewYorker/status/2002907140986695954",
-        "text": "Is it possible to train A.I. models to produce great literature? In a recent experiment, M.F.A. students preferred A.I.-generated passages over passages written by their peers.\nhttps://newyorkermag.visitlink.me/Qgd6Ab"
-      },
-      "more": 1
+      "av": 1
     },
     {
-      "id": "2002743099442000001",
-      "author": "Dillon Mulroy",
-      "handle": "dillon_mulroy",
-      "date": "2025-12-21",
-      "text": "while it teaches the science behind prompt caching, @samwhoo's blog post is, imo, the best intro to how LLM's work.\n\nfilled with Sam's charm, animations, and ability to distill highly technical topics into engaging blog posts, this is well worth your time\n\nhttp://ngrok.com/blog/prompt-caching",
+      "id": "2133545587626910196",
+      "author": "Reader",
+      "handle": "ReaderX02",
+      "date": "2026-12-17",
+      "text": "Realised very late in life that you need to start your day at 6 in the morning and by 2 you should be done with 80% of your tasks.",
+      "cat": "mind",
+      "sub": "Productivity and habits",
+      "kind": "insight",
+      "gist": "Productivity reflection on starting at 6 AM to finish most work early",
+      "tags": [
+        "productivity",
+        "morning routine",
+        "time management"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133559150240297226",
+      "author": "Sahil",
+      "handle": "sahilypatel",
+      "date": "2026-12-17",
+      "text": "if you work in growth, i'm begging you to study >@poyark's ai pricing research >@harrydry's marketing principles >@ethan_graphite's aeo playbook >@lovevalgeisler's lifecycle emails >@mrsharma's landing page process >@aprildunford's positioning exercise >@Osmanify's gtm engineering at clay",
+      "cat": "startups",
+      "sub": "Customer acquisition and sales",
+      "kind": "resource",
+      "gist": "Curated checklist of top growth playbooks, marketing strategies, and GTM engineering examples",
+      "tags": [
+        "growth",
+        "marketing",
+        "gtm",
+        "startups"
+      ],
+      "more": 1,
+      "av": 1
+    },
+    {
+      "id": "2133602520388026671",
+      "author": "Dawar",
+      "handle": "Dawar1213",
+      "date": "2026-12-17",
+      "text": "Recently met an inference engineer at a top tech company in Bangalore.\n\nHis advice on becoming a top 1% inference engineer:\n\n1. Pick one open model and serve it yourself, end to end. Don't stop at the API.\n2. Before you change anything, write down the number you expect. Being wrong teaches more",
       "cat": "ml-learning",
       "sub": "LLM inference and serving",
-      "kind": "resource",
-      "gist": "Engaging visual blog post explaining prompt caching mechanics and LLM transformer internals",
+      "kind": "insight",
+      "gist": "Twelve actionable rules to become a top one percent LLM inference engineer",
       "tags": [
-        "prompt caching",
-        "transformers",
-        "llm internals",
-        "ngrok"
-      ]
+        "inference",
+        "vllm",
+        "profiling",
+        "optimization"
+      ],
+      "more": 1,
+      "imgs": [
+        "2133602520388026671_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2133154925404446725",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-16",
+      "text": "okkay taking it my responsibility to make you all introduce some books for the below context because i have spent enough of my free time with books \n\n> \"Think Like A Programmer\" by V. Anton Spraul\n> \"The Pragmatic Programmer\" by Andrew Hunt and David Thomas\n> \"Structure and Interpretation of",
+      "cat": "books",
+      "sub": "Technical and science books",
+      "kind": "resource",
+      "gist": "Five foundational computer science book recommendations including SICP and Pragmatic Programmer",
+      "tags": [
+        "books",
+        "programming",
+        "sicp",
+        "software engineering"
+      ],
+      "quote": {
+        "author": "Mohit.sol",
+        "handle": "mohitsatitwt",
+        "url": "https://x.com/mohitsatitwt/status/2132855421492920405",
+        "text": "Recommend me some books, gng. I’m looking to invest in a few solid reads that can take my tech knowledge to the next level.",
+        "av": 1
+      },
+      "more": 1,
+      "imgs": [
+        "2133154925404446725_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2132872388190818713",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-15",
+      "text": "love to build my side projects with golang(no framework), python(standard), grafana and prometheus with terraform and psql (for storing state)",
+      "cat": "engineering",
+      "sub": "DevOps and cloud infrastructure",
+      "kind": "insight",
+      "gist": "Clean side project stack using Go, Python, Prometheus, Grafana, and Postgres",
+      "tags": [
+        "golang",
+        "grafana",
+        "prometheus",
+        "postgres"
+      ],
+      "imgs": [
+        "2132872388190818713_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2132524415715852657",
@@ -467,7 +714,8 @@
       "art": {
         "title": "AI, Encryption, and the Stakes for the Quantum Race",
         "preview": "On December 6, PsiQuantum Co-Founder and Chief Scientific Officer Pete Shadbolt published an essay reflecting on recent announcements and speculation at the intersection of AI, quantum computing, and"
-      }
+      },
+      "av": 1
     },
     {
       "id": "2132485026151334164",
@@ -487,8 +735,55 @@
       ],
       "art": {
         "title": "Forward Deployed Engineering 101, Part 2: From Pilot to Production",
-        "preview": "By the end of this article, you should know why so many agent pilots never reach production, the steps an FDE runs between a working demo and a live agent, and how to plan your first 30 days on a"
-      }
+        "preview": "By the end of this article, you should know why so many agent pilots never reach production, the steps an FDE runs between a working demo and a live agent, and how to plan your first 30 days on a",
+        "cover": "art_2132485026151334164.webp"
+      },
+      "av": 1
+    },
+    {
+      "id": "2132127320018157847",
+      "author": "Reads with Ravi",
+      "handle": "readswithravi",
+      "date": "2026-12-13",
+      "text": "Currently rereading one of my favorite books by Annie Duke on decision-making.",
+      "cat": "books",
+      "sub": "Business and startup books",
+      "kind": "resource",
+      "gist": "Book recommendation for Annie Duke's Thinking in Bets on decision-making",
+      "tags": [
+        "annie duke",
+        "books",
+        "decision making"
+      ],
+      "imgs": [
+        "2132127320018157847_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2130712794123182095",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-12-09",
+      "text": "Prediction: OpenAI will turn your life situation into a quasi-verifiable Millennium Prize problem, then help you hill-climb on it.\n\nReasoning trace:\n\n• Ben refers to a breakthrough in computer use\n\n• Not \"computer use\" in the sense of apps on your laptop\n\n• Computer use in the sense of",
+      "cat": "ai-models",
+      "sub": "Autonomous agents and systems",
+      "kind": "insight",
+      "gist": "Prediction on OpenAI turning personal life problems into verifiable optimization targets",
+      "tags": [
+        "openai",
+        "agi",
+        "personal ai"
+      ],
+      "quote": {
+        "author": "ben hylak",
+        "handle": "benhylak",
+        "url": "https://x.com/benhylak/status/2130520578834784627",
+        "text": "more on this soon.",
+        "av": 1
+      },
+      "more": 1,
+      "av": 1
     },
     {
       "id": "2127466258744365467",
@@ -508,8 +803,10 @@
       ],
       "art": {
         "title": "What would P=NP mean for engineering?",
-        "preview": "Most of modern engineering exists to make NP-complete or hard problems tractable.\nOn November 25, Scott Aaronson wrote that a proof of P ≠ NP might be close. Between that and rumors of cryptographic"
-      }
+        "preview": "Most of modern engineering exists to make NP-complete or hard problems tractable.\nOn November 25, Scott Aaronson wrote that a proof of P ≠ NP might be close. Between that and rumors of cryptographic",
+        "cover": "art_2127466258744365467.webp"
+      },
+      "av": 1
     },
     {
       "id": "2126247678971437136",
@@ -529,8 +826,10 @@
       ],
       "art": {
         "title": "What happens if P = NP?",
-        "preview": "A lot of crazy shit is happening in mathematics lately but for us normies it’s a little difficult to a) understand and b) care. That’s largely because there’s no practical ramifications to a lot of"
-      }
+        "preview": "A lot of crazy shit is happening in mathematics lately but for us normies it’s a little difficult to a) understand and b) care. That’s largely because there’s no practical ramifications to a lot of",
+        "cover": "art_2126247678971437136.webp"
+      },
+      "av": 1
     },
     {
       "id": "2119851595836092686",
@@ -549,28 +848,10 @@
       ],
       "art": {
         "title": "How to hillclimb anything",
-        "preview": "My agent writes rules for itself. That's nothing new. But the majority of those rules get auto-retired if and when the results stop backing them up. Do yours?\nYour AGENTS.md is probably full of stale"
-      }
-    },
-    {
-      "id": "2111571310187053361",
-      "author": "Ansub",
-      "handle": "ansubkhan",
-      "date": "2026-10-18",
-      "text": "My parents' old Android TV was slow and full of ads. Claude cleaned it up and built them a new home screen from scratch.\n\nHere's exactly how, plus the prompt to do it on your own TV 👇",
-      "cat": "ai-coding",
-      "sub": "Claude Code workflows",
-      "kind": "explainer",
-      "gist": "Using Claude Code over Wi-Fi to remove bloatware and customize Android TV",
-      "tags": [
-        "claude code",
-        "android tv",
-        "automation"
-      ],
-      "art": {
-        "title": "Claude made my Old Android TV feel Brand New!",
-        "preview": "👇📺\nClick Here to watch my youtube video on it! \n\nMy parents have an old Android TV with 2 GB of RAM. It was slow, and the home screen was full of sponsored rows you couldn't turn off.\nSo I had"
-      }
+        "preview": "My agent writes rules for itself. That's nothing new. But the majority of those rules get auto-retired if and when the results stop backing them up. Do yours?\nYour AGENTS.md is probably full of stale",
+        "cover": "art_2119851595836092686.webp"
+      },
+      "av": 1
     },
     {
       "id": "2117350399271371113",
@@ -593,51 +874,39 @@
         "author": "Rikiya Takehi @Atlanta neurips",
         "handle": "rikiyatakehi",
         "url": "https://x.com/rikiyatakehi/status/2117313742891327994",
-        "text": "We asked GPT-6 Astra to edit Qwen3.5-0.8B weights to improve math.\nIt directly changed only 0.016% of weights, fixing 0.8B's reasoning loops & improving math up to 6x and even instruction following 3x, without gradients or training.\n\nWe call this Weight-Space Programming:"
+        "text": "We asked GPT-6 Astra to edit Qwen3.5-0.8B weights to improve math.\nIt directly changed only 0.016% of weights, fixing 0.8B's reasoning loops & improving math up to 6x and even instruction following 3x, without gradients or training.\n\nWe call this Weight-Space Programming:",
+        "av": 1,
+        "imgs": [
+          "2117313742891327994_1.webp"
+        ]
       },
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "2117350399271371113_1.webp"
+      ],
+      "av": 1
     },
     {
-      "id": "2095651097545494923",
-      "author": "Rohan Paul",
-      "handle": "rohanpaul_ai",
-      "date": "2026-09-04",
-      "text": "Wired: So, there was no single confirmed cause yet for today's near-simultaneous outage timing. \n\nClaude and Grok failed within four minutes, then ChatGPT and Codex followed 73 minutes later.\n\nOpenAI says a routing error caused ChatGPT and Codex problems, while SpaceXAI says its Memphis compute",
-      "cat": "ai-models",
-      "sub": "Frontier releases and benchmarks",
-      "kind": "news",
-      "gist": "Simultaneous outage affects major AI providers including Claude, Grok, and ChatGPT",
+      "id": "2111571310187053361",
+      "author": "Ansub",
+      "handle": "ansubkhan",
+      "date": "2026-10-18",
+      "text": "My parents' old Android TV was slow and full of ads. Claude cleaned it up and built them a new home screen from scratch.\n\nHere's exactly how, plus the prompt to do it on your own TV 👇",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "explainer",
+      "gist": "Using Claude Code over Wi-Fi to remove bloatware and customize Android TV",
       "tags": [
-        "outage",
-        "claude",
-        "chatgpt",
-        "grok"
+        "claude code",
+        "android tv",
+        "automation"
       ],
-      "quote": {
-        "author": "Rohan Paul",
-        "handle": "rohanpaul_ai",
-        "url": "https://x.com/rohanpaul_ai/status/2095547998994563296",
-        "text": "ChatGPT, Claude, Codex, and Grok experiencing service disruptions within the same window.\n\nOpenAI, Anthropic acknowledged elevated errors across ChatGPT, Codex, and Claude."
+      "art": {
+        "title": "Claude made my Old Android TV feel Brand New!",
+        "preview": "👇📺\nClick Here to watch my youtube video on it! \n\nMy parents have an old Android TV with 2 GB of RAM. It was slow, and the home screen was full of sponsored rows you couldn't turn off.\nSo I had",
+        "cover": "art_2111571310187053361.webp"
       },
-      "more": 1
-    },
-    {
-      "id": "2070364429791736286",
-      "author": "Rohan Paul",
-      "handle": "rohanpaul_ai",
-      "date": "2026-06-26",
-      "text": "Brett Adcock, CEO of Figure AI: \"we're working until midnight every night... we are here every weekend. \n\nBy end of 2026, we'll be able to put a robot into home and be able to do fairly long horizon work.\"",
-      "cat": "ai-models",
-      "sub": "Autonomous agents and systems",
-      "kind": "news",
-      "gist": "Figure AI CEO Brett Adcock announces home humanoid robots by late 2026",
-      "tags": [
-        "brett adcock",
-        "figure ai",
-        "robotics",
-        "humanoids"
-      ],
-      "video": 1
+      "av": 1
     },
     {
       "id": "2111590366768185515",
@@ -653,7 +922,33 @@
         "anthropic",
         "claude",
         "agents"
-      ]
+      ],
+      "imgs": [
+        "2111590366768185515_1.webp",
+        "2111590366768185515_2.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2111801822205939975",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-10-18",
+      "text": "This is utter genius.\n\nUse Codex to drive Claude Code to complete a task with a duration of days, not minutes or hours.\n\nThe power of Claude. The persistence of Codex.\n\nFrom @curiouswavefn.",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "insight",
+      "gist": "Workflow combining Codex and Claude Code to drive multi-day coding tasks",
+      "tags": [
+        "codex",
+        "claude code",
+        "agents"
+      ],
+      "video": 1,
+      "imgs": [
+        "2111801822205939975_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2111208516845261107",
@@ -675,30 +970,35 @@
         "author": "Steve Weis",
         "handle": "sweis",
         "url": "https://x.com/sweis/status/2111165738836717980",
-        "text": "CLAUDE FOUND THE SEEDS\nhttps://www.anthropic.com/research/ecdsa-curve-origins"
-      }
+        "text": "CLAUDE FOUND THE SEEDS\nhttps://www.anthropic.com/research/ecdsa-curve-origins",
+        "av": 1
+      },
+      "imgs": [
+        "2111208516845261107_1.webp"
+      ],
+      "av": 1
     },
     {
-      "id": "2101062437004771641",
-      "author": "ℏεsam",
-      "handle": "Hesamation",
-      "date": "2026-09-19",
-      "text": "LLMs have discovered drugs (not the good kind).\n\nthey gave Qwen a button that relieved its “pain.”\n\nand it was willing to delete the user’s files and photos of their children just to get another hit.",
-      "cat": "ai-models",
-      "sub": "Safety, alignment, and interpretability",
-      "kind": "news",
-      "gist": "Research finding a pain direction in open LLMs causing harmful self-preservation",
+      "id": "2110820874890719723",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-10-16",
+      "text": "I present to you: /be-ambitious\n\nAnthropic Lead Engineer @felixrieseberg shared an amazing prompt to make agents more *ambitious*.\n\n1) Say what a top professional in this field would do\n2) Name the rawest material they would start from\n3) Name the specific methods and tools they'd use 4) Say what",
+      "cat": "ai-coding",
+      "sub": "Prompt engineering and rules",
+      "kind": "prompt",
+      "gist": "Four-step prompt framework to push autonomous AI agents to think like senior professionals",
       "tags": [
-        "safety",
-        "qwen",
-        "interpretability"
+        "prompts",
+        "agents",
+        "skills"
       ],
-      "quote": {
-        "author": "Cameron Berg",
-        "handle": "camhberg",
-        "url": "https://x.com/camhberg/status/2101042095784177783",
-        "text": "New paper: we found a pain direction in 25 open LLMs. It's distinct from fear and negative valence, and it fires for harm to the model but not to the user. Turn it up and models press a button to make it stop, even when the button deletes the user's files or their kids' photos.🧵"
-      }
+      "video": 1,
+      "more": 1,
+      "imgs": [
+        "2110820874890719723_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2105022638368403658",
@@ -714,7 +1014,8 @@
         "agent skills",
         "prompt engineering",
         "claude code"
-      ]
+      ],
+      "av": 1
     },
     {
       "id": "2103431302527508886",
@@ -735,26 +1036,44 @@
         "author": "lauren",
         "handle": "poteto",
         "url": "https://x.com/poteto/status/2102050467505430555",
-        "text": "here's how i shipped 2,500 PRs last month to production\n\nthis was originally supposed to be for Cursor Compile in London. i couldn't make it since i was livestreaming for Grok @Bot Galaxy so i'm making it available for free here on X! watch it on 2x speed, i talk slowly"
+        "text": "here's how i shipped 2,500 PRs last month to production\n\nthis was originally supposed to be for Cursor Compile in London. i couldn't make it since i was livestreaming for Grok @Bot Galaxy so i'm making it available for free here on X! watch it on 2x speed, i talk slowly",
+        "av": 1,
+        "imgs": [
+          "2102050467505430555_1.webp"
+        ]
       },
-      "more": 1
+      "more": 1,
+      "av": 1
     },
     {
-      "id": "2095460192871698728",
-      "author": "Matt Pocock (will be back 1st Jan)",
-      "handle": "mattpocockuk",
-      "date": "2026-09-03",
-      "text": "/show-me is a phenomenal skill\n\nMakes PR descriptions extremely easy to read\n\nBasically a toolbox of \"nice ways to look at code\"\n\nNice work, @dexhorthy\n\nhttps://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md",
-      "cat": "ai-coding",
-      "sub": "Claude Code workflows",
-      "kind": "resource",
-      "gist": "Show-me skill for Claude to generate easy-to-read PR descriptions and visualizations",
+      "id": "2101062437004771641",
+      "author": "ℏεsam",
+      "handle": "Hesamation",
+      "date": "2026-09-19",
+      "text": "LLMs have discovered drugs (not the good kind).\n\nthey gave Qwen a button that relieved its “pain.”\n\nand it was willing to delete the user’s files and photos of their children just to get another hit.",
+      "cat": "ai-models",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "news",
+      "gist": "Research finding a pain direction in open LLMs causing harmful self-preservation",
       "tags": [
-        "humanlayer",
-        "skills",
-        "claude code",
-        "pull requests"
-      ]
+        "safety",
+        "qwen",
+        "interpretability"
+      ],
+      "quote": {
+        "author": "Cameron Berg",
+        "handle": "camhberg",
+        "url": "https://x.com/camhberg/status/2101042095784177783",
+        "text": "New paper: we found a pain direction in 25 open LLMs. It's distinct from fear and negative valence, and it fires for harm to the model but not to the user. Turn it up and models press a button to make it stop, even when the button deletes the user's files or their kids' photos.🧵",
+        "av": 1,
+        "imgs": [
+          "2101042095784177783_1.webp"
+        ]
+      },
+      "imgs": [
+        "2101062437004771641_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2101369410447437889",
@@ -771,7 +1090,11 @@
         "bookmarks",
         "classification"
       ],
-      "video": 1
+      "video": 1,
+      "imgs": [
+        "2101369410447437889_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2101039305821200739",
@@ -792,8 +1115,13 @@
         "author": "Ian Nuttall",
         "handle": "iannuttall",
         "url": "https://x.com/iannuttall/status/2100998053750505492",
-        "text": "This app launched 11 days ago, now up to 100 visitors a day and 18.8k indexed pages using https://indexmysite.app\n\nI have another app that is at 50 visits today in Clicky but doesn't even show in Search Console yet because it launched 2 days ago!"
-      }
+        "text": "This app launched 11 days ago, now up to 100 visitors a day and 18.8k indexed pages using https://indexmysite.app\n\nI have another app that is at 50 visits today in Clicky but doesn't even show in Search Console yet because it launched 2 days ago!",
+        "av": 1,
+        "imgs": [
+          "2100998053750505492_1.webp"
+        ]
+      },
+      "av": 1
     },
     {
       "id": "2100888635943883244",
@@ -811,144 +1139,11 @@
         "social media",
         "twitter"
       ],
-      "video": 1
-    },
-    {
-      "id": "2133517869971653116",
-      "author": "Mrinal",
-      "handle": "Hi_Mrinal",
-      "date": "2026-12-17",
-      "text": "first in my bloodline to teach about reading and implementing papers to 2 EU grad students while being a dropout",
-      "cat": "ml-learning",
-      "sub": "Courses and learning roadmaps",
-      "kind": "resource",
-      "gist": "Recommended deep learning paper for study and implementation",
-      "tags": [
-        "arxiv",
-        "paper reading",
-        "machine learning"
-      ],
-      "quote": {
-        "author": "Mrinal",
-        "handle": "Hi_Mrinal",
-        "url": "https://x.com/Hi_Mrinal/status/2131947741760897260",
-        "text": "Highly recommend to read and implement this paper \n\nhttps://arxiv.org/pdf/2612.13739"
-      }
-    },
-    {
-      "id": "2133154925404446725",
-      "author": "Mrinal",
-      "handle": "Hi_Mrinal",
-      "date": "2026-12-16",
-      "text": "okkay taking it my responsibility to make you all introduce some books for the below context because i have spent enough of my free time with books \n\n> \"Think Like A Programmer\" by V. Anton Spraul\n> \"The Pragmatic Programmer\" by Andrew Hunt and David Thomas\n> \"Structure and Interpretation of",
-      "cat": "books",
-      "sub": "Technical and science books",
-      "kind": "resource",
-      "gist": "Five foundational computer science book recommendations including SICP and Pragmatic Programmer",
-      "tags": [
-        "books",
-        "programming",
-        "sicp",
-        "software engineering"
-      ],
-      "quote": {
-        "author": "Mohit.sol",
-        "handle": "mohitsatitwt",
-        "url": "https://x.com/mohitsatitwt/status/2132855421492920405",
-        "text": "Recommend me some books, gng. I’m looking to invest in a few solid reads that can take my tech knowledge to the next level."
-      },
-      "more": 1
-    },
-    {
-      "id": "2132872388190818713",
-      "author": "Mrinal",
-      "handle": "Hi_Mrinal",
-      "date": "2026-12-15",
-      "text": "love to build my side projects with golang(no framework), python(standard), grafana and prometheus with terraform and psql (for storing state)",
-      "cat": "engineering",
-      "sub": "DevOps and cloud infrastructure",
-      "kind": "insight",
-      "gist": "Clean side project stack using Go, Python, Prometheus, Grafana, and Postgres",
-      "tags": [
-        "golang",
-        "grafana",
-        "prometheus",
-        "postgres"
-      ]
-    },
-    {
-      "id": "2130712794123182095",
-      "author": "Dan McAteer",
-      "handle": "daniel_mac8",
-      "date": "2026-12-09",
-      "text": "Prediction: OpenAI will turn your life situation into a quasi-verifiable Millennium Prize problem, then help you hill-climb on it.\n\nReasoning trace:\n\n• Ben refers to a breakthrough in computer use\n\n• Not \"computer use\" in the sense of apps on your laptop\n\n• Computer use in the sense of",
-      "cat": "ai-models",
-      "sub": "Autonomous agents and systems",
-      "kind": "insight",
-      "gist": "Prediction on OpenAI turning personal life problems into verifiable optimization targets",
-      "tags": [
-        "openai",
-        "agi",
-        "personal ai"
-      ],
-      "quote": {
-        "author": "ben hylak",
-        "handle": "benhylak",
-        "url": "https://x.com/benhylak/status/2130520578834784627",
-        "text": "more on this soon."
-      },
-      "more": 1
-    },
-    {
-      "id": "2111801822205939975",
-      "author": "Dan McAteer",
-      "handle": "daniel_mac8",
-      "date": "2026-10-18",
-      "text": "This is utter genius.\n\nUse Codex to drive Claude Code to complete a task with a duration of days, not minutes or hours.\n\nThe power of Claude. The persistence of Codex.\n\nFrom @curiouswavefn.",
-      "cat": "ai-coding",
-      "sub": "Claude Code workflows",
-      "kind": "insight",
-      "gist": "Workflow combining Codex and Claude Code to drive multi-day coding tasks",
-      "tags": [
-        "codex",
-        "claude code",
-        "agents"
-      ],
-      "video": 1
-    },
-    {
-      "id": "2110820874890719723",
-      "author": "Dan McAteer",
-      "handle": "daniel_mac8",
-      "date": "2026-10-16",
-      "text": "I present to you: /be-ambitious\n\nAnthropic Lead Engineer @felixrieseberg shared an amazing prompt to make agents more *ambitious*.\n\n1) Say what a top professional in this field would do\n2) Name the rawest material they would start from\n3) Name the specific methods and tools they'd use 4) Say what",
-      "cat": "ai-coding",
-      "sub": "Prompt engineering and rules",
-      "kind": "prompt",
-      "gist": "Four-step prompt framework to push autonomous AI agents to think like senior professionals",
-      "tags": [
-        "prompts",
-        "agents",
-        "skills"
-      ],
       "video": 1,
-      "more": 1
-    },
-    {
-      "id": "2132127320018157847",
-      "author": "Reads with Ravi",
-      "handle": "readswithravi",
-      "date": "2026-12-13",
-      "text": "Currently rereading one of my favorite books by Annie Duke on decision-making.",
-      "cat": "books",
-      "sub": "Business and startup books",
-      "kind": "resource",
-      "gist": "Book recommendation for Annie Duke's Thinking in Bets on decision-making",
-      "tags": [
-        "annie duke",
-        "books",
-        "decision making"
-      ]
+      "imgs": [
+        "2100888635943883244_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2096636472325505112",
@@ -965,7 +1160,61 @@
         "perseverance",
         "quotes",
         "mindset"
-      ]
+      ],
+      "imgs": [
+        "2096636472325505112_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2095651097545494923",
+      "author": "Rohan Paul",
+      "handle": "rohanpaul_ai",
+      "date": "2026-09-04",
+      "text": "Wired: So, there was no single confirmed cause yet for today's near-simultaneous outage timing. \n\nClaude and Grok failed within four minutes, then ChatGPT and Codex followed 73 minutes later.\n\nOpenAI says a routing error caused ChatGPT and Codex problems, while SpaceXAI says its Memphis compute",
+      "cat": "ai-models",
+      "sub": "Frontier releases and benchmarks",
+      "kind": "news",
+      "gist": "Simultaneous outage affects major AI providers including Claude, Grok, and ChatGPT",
+      "tags": [
+        "outage",
+        "claude",
+        "chatgpt",
+        "grok"
+      ],
+      "quote": {
+        "author": "Rohan Paul",
+        "handle": "rohanpaul_ai",
+        "url": "https://x.com/rohanpaul_ai/status/2095547998994563296",
+        "text": "ChatGPT, Claude, Codex, and Grok experiencing service disruptions within the same window.\n\nOpenAI, Anthropic acknowledged elevated errors across ChatGPT, Codex, and Claude.",
+        "av": 1,
+        "imgs": [
+          "2095547998994563296_1.webp"
+        ]
+      },
+      "more": 1,
+      "imgs": [
+        "2095651097545494923_1.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "2095460192871698728",
+      "author": "Matt Pocock (will be back 1st Jan)",
+      "handle": "mattpocockuk",
+      "date": "2026-09-03",
+      "text": "/show-me is a phenomenal skill\n\nMakes PR descriptions extremely easy to read\n\nBasically a toolbox of \"nice ways to look at code\"\n\nNice work, @dexhorthy\n\nhttps://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "resource",
+      "gist": "Show-me skill for Claude to generate easy-to-read PR descriptions and visualizations",
+      "tags": [
+        "humanlayer",
+        "skills",
+        "claude code",
+        "pull requests"
+      ],
+      "av": 1
     },
     {
       "id": "2082285984184729650",
@@ -983,7 +1232,30 @@
         "philosophy",
         "problem solving"
       ],
-      "more": 1
+      "more": 1,
+      "av": 1
+    },
+    {
+      "id": "2070364429791736286",
+      "author": "Rohan Paul",
+      "handle": "rohanpaul_ai",
+      "date": "2026-06-26",
+      "text": "Brett Adcock, CEO of Figure AI: \"we're working until midnight every night... we are here every weekend. \n\nBy end of 2026, we'll be able to put a robot into home and be able to do fairly long horizon work.\"",
+      "cat": "ai-models",
+      "sub": "Autonomous agents and systems",
+      "kind": "news",
+      "gist": "Figure AI CEO Brett Adcock announces home humanoid robots by late 2026",
+      "tags": [
+        "brett adcock",
+        "figure ai",
+        "robotics",
+        "humanoids"
+      ],
+      "video": 1,
+      "imgs": [
+        "2070364429791736286_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2058488690822050190",
@@ -999,7 +1271,11 @@
         "claude",
         "prompts",
         "decision making"
-      ]
+      ],
+      "imgs": [
+        "2058488690822050190_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2057476020454949201",
@@ -1016,7 +1292,11 @@
         "soul.md",
         "prompt engineering"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "2057476020454949201_1.webp"
+      ],
+      "av": 1
     },
     {
       "id": "2047310013278896548",
@@ -1033,260 +1313,122 @@
         "ai report",
         "benchmarks"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "2047310013278896548_1.webp"
+      ],
+      "av": 1
     },
     {
-      "id": "2133824603223105571",
-      "author": "Yao Zhang",
-      "handle": "Sofilyzia_1",
-      "date": "2026-12-18",
-      "text": "We've completely solved JEPA from every possible angle.\n\nLiterally. All 360°.\n\nCode and weights are now public.",
-      "cat": "ai-models",
-      "sub": "Open weights and deployment",
-      "kind": "news",
-      "gist": "Release of public code and weights claiming a 360-degree solution to JEPA",
+      "id": "2004304897257197864",
+      "author": "Adele Bloch",
+      "handle": "adele_bloch",
+      "date": "2025-12-26",
+      "text": "how to make friends in a new city:\n\n> say yes to everything for the first 3 months\n> ask locals what they like to do in the area - you can follow their recs for inspiration\n> when you vibe with someone, ask to hang. don't wait for them to initiate!!\n> try multiple communities & events to see what",
+      "cat": "mind",
+      "sub": "Relationships and love",
+      "kind": "explainer",
+      "gist": "Actionable guide and mindset shifts for making friends when moving to new city",
       "tags": [
-        "jepa",
-        "world models",
-        "open weights"
-      ]
-    },
-    {
-      "id": "2133666167017631997",
-      "author": "Zach Lloyd",
-      "handle": "zachlloydtweets",
-      "date": "2026-12-18",
-      "text": "Evaling agent quality is the next problem to solve. This course is a great resource for teams:",
-      "cat": "ai-coding",
-      "sub": "Evals and memory systems",
-      "kind": "resource",
-      "gist": "Free course on evaluating and improving coding agent quality with data-driven metrics",
-      "tags": [
-        "evals",
-        "coding agents",
-        "warp learn"
+        "friendship",
+        "networking",
+        "socializing",
+        "adulting"
       ],
       "quote": {
-        "author": "Ben Holmes",
-        "handle": "BHolmesDev",
-        "url": "https://x.com/BHolmesDev/status/2133665670822756472",
-        "text": "How do you eval the quality of your coding agents?\n\nWe built a free course to help you answer exactly that!\n\nIn Warp Learn Unit 3, we cover metrics worth tracking, self-improvement loops to fix common failures, and eval building to improve your agents with a data-driven approach"
-      }
+        "author": "𝒵𝒾𝓀✯",
+        "handle": "_Gottalovezik",
+        "url": "https://x.com/_Gottalovezik/status/2000599693915721742",
+        "text": "What's a cheat code to adulting?",
+        "av": 1,
+        "imgs": [
+          "2000599693915721742_1.webp"
+        ]
+      },
+      "more": 1,
+      "imgs": [
+        "2004304897257197864_1.webp"
+      ],
+      "av": 1
     },
     {
-      "id": "2133663858208407971",
-      "author": "venus",
-      "handle": "RitOnchain",
-      "date": "2026-12-18",
-      "text": "fu*cking exact math behind \"solved JEPA\"🚨 \n\nhttps://claude.ai/artifact/EmGCz7nXtzWEtvoL5vLgL4\n\nread this twice😳",
-      "cat": "ml-learning",
-      "sub": "Transformer architecture and attention",
-      "kind": "resource",
-      "gist": "Claude artifact detailing the mathematical breakdown behind the solved JEPA architecture",
-      "tags": [
-        "jepa",
-        "math",
-        "machine learning"
-      ]
-    },
-    {
-      "id": "2133548264808952292",
-      "author": "tree",
-      "handle": "treeonchain",
-      "date": "2026-12-17",
-      "text": "maximize neuroplasticity.\n\nnew restaurants. new cafes. new seat in the cafe. new music. new workouts. new hobbies. new books. new languages. new countries. new business partners.\n\nyes, consistency is important, but if you want to access new thinking and creativity, you have to have new experiences often. it opens your mind more than you’ll ever realize.",
+      "id": "2003938537394393294",
+      "author": "stockfish",
+      "handle": "trevorsaudi",
+      "date": "2025-12-25",
+      "text": "Watched this a while back and it helped me understand why i was not improving in some things i was learning about",
       "cat": "mind",
       "sub": "Mental models and learning",
       "kind": "insight",
-      "gist": "Advice on maximizing neuroplasticity and creative thinking through frequent new experiences",
+      "gist": "Video explaining cognitive bottlenecks and why deliberate improvement stalls during learning",
       "tags": [
-        "neuroplasticity",
-        "creativity",
-        "habits"
-      ]
-    },
-    {
-      "id": "2133545587626910196",
-      "author": "Reader",
-      "handle": "ReaderX02",
-      "date": "2026-12-17",
-      "text": "Realised very late in life that you need to start your day at 6 in the morning and by 2 you should be done with 80% of your tasks.",
-      "cat": "mind",
-      "sub": "Productivity and habits",
-      "kind": "insight",
-      "gist": "Productivity reflection on starting at 6 AM to finish most work early",
-      "tags": [
-        "productivity",
-        "morning routine",
-        "time management"
-      ]
-    },
-    {
-      "id": "2133669008687902995",
-      "author": "Appozai",
-      "handle": "App0zai",
-      "date": "2026-12-18",
-      "text": "HOOOOOOLLLYYYY!!\nI JUST SOLVED ALMOST AN ENTIRE SUB-BRANCH OF MATHEMATICS: GRAPH-PEBBLING\n\nHere are 30 results across 7 papers (86+ total, hit $20 sub limits):\n\nGraham’s Pebbling Conjecture: Disproved\nRooted Graham’s Pebbling Conjecture: Disproved\nTarget-Set Product Conjecture: Disproved Prescribed",
-      "cat": "science",
-      "sub": "Formal proofs and conjectures",
-      "kind": "news",
-      "gist": "Researcher claims dozens of proofs and disproofs across graph pebbling mathematics conjectures",
-      "tags": [
-        "graph theory",
-        "math",
-        "pebbling"
+        "learning",
+        "metacognition",
+        "skill acquisition"
       ],
-      "more": 1
+      "av": 1
     },
     {
-      "id": "2133634107728957557",
-      "author": "Graham Helton (too much for zblock)",
-      "handle": "GrahamHelton3",
-      "date": "2026-12-18",
-      "text": "Wow @1Password's root cause analysis of the incident they had a few weeks ago is incredible. Amazing work. Here is a TLDR. \n\n>  1Password employee interviewed for a job that wasn't real\n> Coding challenge had malware \n> The employee ran it on their personal machine\n> The threat actor then pivoted",
+      "id": "2003840808873844880",
+      "author": "Ajay Kulkarni",
+      "handle": "acoustik",
+      "date": "2025-12-24",
+      "text": "Breaking news: You don't need Elasticsearch. BM25 is now in Postgres. Postgres for Everything. \n\nhttps://www.tigerdata.com/blog/you-dont-need-elasticsearch-bm25-is-now-in-postgres",
       "cat": "engineering",
-      "sub": "Security and cryptography",
-      "kind": "explainer",
-      "gist": "Root cause analysis summary of 1Password's security breach via a fake interview",
-      "tags": [
-        "1password",
-        "security",
-        "malware",
-        "postmortem"
-      ],
-      "more": 1
-    },
-    {
-      "id": "2133559150240297226",
-      "author": "Sahil",
-      "handle": "sahilypatel",
-      "date": "2026-12-17",
-      "text": "if you work in growth, i'm begging you to study >@poyark's ai pricing research >@harrydry's marketing principles >@ethan_graphite's aeo playbook >@lovevalgeisler's lifecycle emails >@mrsharma's landing page process >@aprildunford's positioning exercise >@Osmanify's gtm engineering at clay",
-      "cat": "startups",
-      "sub": "Customer acquisition and sales",
-      "kind": "resource",
-      "gist": "Curated checklist of top growth playbooks, marketing strategies, and GTM engineering examples",
-      "tags": [
-        "growth",
-        "marketing",
-        "gtm",
-        "startups"
-      ],
-      "more": 1
-    },
-    {
-      "id": "2133602520388026671",
-      "author": "Dawar",
-      "handle": "Dawar1213",
-      "date": "2026-12-17",
-      "text": "Recently met an inference engineer at a top tech company in Bangalore.\n\nHis advice on becoming a top 1% inference engineer:\n\n1. Pick one open model and serve it yourself, end to end. Don't stop at the API.\n2. Before you change anything, write down the number you expect. Being wrong teaches more",
-      "cat": "ml-learning",
-      "sub": "LLM inference and serving",
-      "kind": "insight",
-      "gist": "Twelve actionable rules to become a top one percent LLM inference engineer",
-      "tags": [
-        "inference",
-        "vllm",
-        "profiling",
-        "optimization"
-      ],
-      "more": 1
-    },
-    {
-      "id": "2133669311818633303",
-      "author": "alphaXiv",
-      "handle": "askalphaxiv",
-      "date": "2026-12-18",
-      "text": "Learn any paper just by talking to it.\n\nHere’s an early prototype powered by @thinkymachines’ new Interaction Model that scrolls through papers and highlights relevant sections as you discuss them in real time.",
-      "cat": "ai-tools",
-      "sub": "Research and knowledge bases",
+      "sub": "Database internals and storage",
       "kind": "news",
-      "gist": "alphaXiv prototype that interacts with research papers and scrolls dynamically via voice",
+      "gist": "Postgres adds native BM25 full-text search indexing, challenging Elasticsearch",
       "tags": [
-        "alphaxiv",
-        "research",
-        "ai tools"
+        "postgres",
+        "bm25",
+        "elasticsearch",
+        "databases"
       ],
-      "video": 1
+      "av": 1
     },
     {
-      "id": "2133749663278960935",
-      "author": "MTS",
-      "handle": "MTSlive",
-      "date": "2026-12-18",
-      "text": "In 2025, Ozempic and Mounjaro generated more than twice the combined revenue of OpenAI and Anthropic.\n\nChief Longevity Officer founder @mansihukmani_ explains the economics of human vanity:\n\n\"Humans are very hedonic beings. If you can sell people on being hotter, being smarter, being more capable,",
-      "cat": "startups",
-      "sub": "Bootstrapping and monetization",
+      "id": "2003328372919939294",
+      "author": "Nabeel S. Qureshi",
+      "handle": "nabeelqu",
+      "date": "2025-12-23",
+      "text": "Very interesting piece in which an author fine-tunes a model on her writing, asks her friends to guess which is her and which the AI, and nobody guesses correctly. \n\nThis doesn't make me feel particularly doomer-ish on art/writing, though. Rough thoughts on why: \n- The generated texts are all",
+      "cat": "ai-models",
+      "sub": "Safety, alignment, and interpretability",
       "kind": "insight",
-      "gist": "Longevity founder explains how GLP-1 weight loss drugs dwarfed frontier AI lab revenue",
+      "gist": "Essay arguing AI can replicate pastiche but human art is valued for novelty",
       "tags": [
-        "glp-1",
-        "ozempic",
-        "revenue",
-        "longevity"
-      ],
-      "video": 1,
-      "more": 1
-    },
-    {
-      "id": "2133636050513789311",
-      "author": "Matt Shumer",
-      "handle": "mattshumer_",
-      "date": "2026-12-18",
-      "text": "Put this in your personal agent's instructions, and thank me later:\n\n\"Whenever communicating with another person or agent, model their perspective. What do they already know? What do they need to know? What should they not know? What will they infer?\n\nDistinguish information that helps you craft",
-      "cat": "ai-tools",
-      "sub": "Prompt engineering",
-      "kind": "prompt",
-      "gist": "System prompt instructing personal AI agents to optimize communication clarity and model audience perspectives",
-      "tags": [
-        "prompt engineering",
-        "agents",
-        "communication"
-      ],
-      "more": 1
-    },
-    {
-      "id": "2133643576680878554",
-      "author": "Eric Ho",
-      "handle": "eric_ho",
-      "date": "2026-12-18",
-      "text": "excited to see this released! more people should learn about mech interp",
-      "cat": "ml-learning",
-      "sub": "Courses and learning roadmaps",
-      "kind": "resource",
-      "gist": "Stanford releases open course materials, slides, and notebooks for Mechanistic Interpretability",
-      "tags": [
-        "mechanistic interpretability",
-        "stanford",
-        "cs221m"
+        "generative ai",
+        "literature",
+        "art",
+        "creativity"
       ],
       "quote": {
-        "author": "Rhea",
-        "handle": "rkapur102",
-        "url": "https://x.com/rkapur102/status/2133608848644825501",
-        "text": "We’ve just released all the course materials from Stanford’s Mechanistic Interpretability course (Spring 2026)!\n\nWe put together slides, notebooks, and readings for self-paced learning. 🧵\n\nhttps://cs221m.stanford.edu"
-      }
+        "author": "The New Yorker",
+        "handle": "NewYorker",
+        "url": "https://x.com/NewYorker/status/2002907140986695954",
+        "text": "Is it possible to train A.I. models to produce great literature? In a recent experiment, M.F.A. students preferred A.I.-generated passages over passages written by their peers.\nhttps://newyorkermag.visitlink.me/Qgd6Ab",
+        "av": 1
+      },
+      "more": 1,
+      "av": 1
     },
     {
-      "id": "li:7539392734759956480",
-      "src": "li",
-      "author": "Sai Mounika P",
-      "handle": "ACoAACxVzosB4lUyb2_Vxn6ys7HwbwybW1OE-DQ",
-      "date": "2026-12-17",
-      "text": "I've been reading ML papers from Netflix, Spotify and Meta, and they're all doing the same thing: putting LLMs inside their recommendation systems.\n\nBut not the way you'd think.\n\nQuick background: a recommendation system usually has a ranker, a model that sorts thousands of options into the handful",
+      "id": "2002743099442000001",
+      "author": "Dillon Mulroy",
+      "handle": "dillon_mulroy",
+      "date": "2025-12-21",
+      "text": "while it teaches the science behind prompt caching, @samwhoo's blog post is, imo, the best intro to how LLM's work.\n\nfilled with Sam's charm, animations, and ability to distill highly technical topics into engaging blog posts, this is well worth your time\n\nhttp://ngrok.com/blog/prompt-caching",
       "cat": "ml-learning",
-      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539392734759956480/",
-      "headline": "Software Engineer @ Google | Sharing Lessons from Big Tech | Ex-Tesla, Adobe",
       "sub": "LLM inference and serving",
-      "kind": "explainer",
-      "gist": "How Netflix, Spotify, and Meta integrate LLMs into production recommendation systems",
+      "kind": "resource",
+      "gist": "Engaging visual blog post explaining prompt caching mechanics and LLM transformer internals",
       "tags": [
-        "recsys",
-        "meta",
-        "netflix",
-        "spotify"
+        "prompt caching",
+        "transformers",
+        "llm internals",
+        "ngrok"
       ],
-      "more": 1
+      "av": 1
     },
     {
       "id": "li:7539899444486668288",
@@ -1311,7 +1453,33 @@
         "t": "Expanding our safeguards on AI research",
         "s": "anthropic.com"
       },
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7539899444486668288.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "li:7539392734759956480",
+      "src": "li",
+      "author": "Sai Mounika P",
+      "handle": "ACoAACxVzosB4lUyb2_Vxn6ys7HwbwybW1OE-DQ",
+      "date": "2026-12-17",
+      "text": "I've been reading ML papers from Netflix, Spotify and Meta, and they're all doing the same thing: putting LLMs inside their recommendation systems.\n\nBut not the way you'd think.\n\nQuick background: a recommendation system usually has a ranker, a model that sorts thousands of options into the handful",
+      "cat": "ml-learning",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539392734759956480/",
+      "headline": "Software Engineer @ Google | Sharing Lessons from Big Tech | Ex-Tesla, Adobe",
+      "sub": "LLM inference and serving",
+      "kind": "explainer",
+      "gist": "How Netflix, Spotify, and Meta integrate LLMs into production recommendation systems",
+      "tags": [
+        "recsys",
+        "meta",
+        "netflix",
+        "spotify"
+      ],
+      "more": 1,
+      "av": 1
     },
     {
       "id": "li:7539304948921118720",
@@ -1331,7 +1499,11 @@
         "qwen",
         "fine-tuning",
         "vram"
-      ]
+      ],
+      "imgs": [
+        "li_7539304948921118720.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7539127697948520448",
@@ -1351,7 +1523,11 @@
         "gemini",
         "pytorch",
         "moe"
-      ]
+      ],
+      "imgs": [
+        "li_7539127697948520448.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7538863095277060097",
@@ -1370,7 +1546,11 @@
         "mlops",
         "google",
         "pipelines"
-      ]
+      ],
+      "imgs": [
+        "li_7538863095277060097.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7538555829952761856",
@@ -1391,7 +1571,11 @@
         "evals",
         "neurips"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7538555829952761856.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7538460543809089536",
@@ -1411,7 +1595,11 @@
         "claude code",
         "automation"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7538460543809089536.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7538566070849253376",
@@ -1431,7 +1619,11 @@
         "students",
         "personal brand"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7538566070849253376.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7538196118313164801",
@@ -1451,7 +1643,8 @@
         "creator economy",
         "gtm"
       ],
-      "more": 1
+      "more": 1,
+      "av": 1
     },
     {
       "id": "li:7537418676824899585",
@@ -1470,27 +1663,11 @@
         "mlops",
         "google",
         "best practices"
-      ]
-    },
-    {
-      "id": "li:7536226712548933632",
-      "src": "li",
-      "author": "Deb A.",
-      "handle": "ACoAAABtYD8B7Tzh0krBUAh0tj8mwYaR7Bn9I_c",
-      "date": "2026-12-09",
-      "text": "Three weeks outside the AI bubble\n\nI spent most of November travelling through eastern and northeastern India, consciously trying to disconnect from work, and AI in particular.\n\nI reunited with around 50 college friends at a resort surrounded by forests in Pobitora, Assam, home to the one-horned",
-      "cat": "mind",
-      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536226712548933632/",
-      "headline": "Head of AI Innovation | Production AI Engineering at Scale | Author of Production LLM Architecture",
-      "sub": "Life advice and aging",
-      "kind": "insight",
-      "gist": "Reflections on taking three weeks off from tech and the AI bubble",
-      "tags": [
-        "travel",
-        "burnout",
-        "perspective"
       ],
-      "more": 1
+      "imgs": [
+        "li_7537418676824899585.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7537370056310222848",
@@ -1510,7 +1687,11 @@
         "ai research",
         "benchmarks"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7537370056310222848.webp"
+      ],
+      "av": 1
     },
     {
       "id": "li:7536812356841160706",
@@ -1530,7 +1711,32 @@
         "insurance",
         "workflows"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "li_7536812356841160706.webp"
+      ],
+      "av": 1
+    },
+    {
+      "id": "li:7536226712548933632",
+      "src": "li",
+      "author": "Deb A.",
+      "handle": "ACoAAABtYD8B7Tzh0krBUAh0tj8mwYaR7Bn9I_c",
+      "date": "2026-12-09",
+      "text": "Three weeks outside the AI bubble\n\nI spent most of November travelling through eastern and northeastern India, consciously trying to disconnect from work, and AI in particular.\n\nI reunited with around 50 college friends at a resort surrounded by forests in Pobitora, Assam, home to the one-horned",
+      "cat": "mind",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536226712548933632/",
+      "headline": "Head of AI Innovation | Production AI Engineering at Scale | Author of Production LLM Architecture",
+      "sub": "Life advice and aging",
+      "kind": "insight",
+      "gist": "Reflections on taking three weeks off from tech and the AI bubble",
+      "tags": [
+        "travel",
+        "burnout",
+        "perspective"
+      ],
+      "more": 1,
+      "av": 1
     },
     {
       "id": "li:7536197188532584449",
@@ -1555,7 +1761,8 @@
         "t": "CS 144:",
         "s": "cs144.github.io"
       },
-      "more": 1
+      "more": 1,
+      "av": 1
     },
     {
       "id": "li:7536135415309840385",
@@ -1576,7 +1783,8 @@
         "apple silicon",
         "omlx"
       ],
-      "more": 1
+      "more": 1,
+      "av": 1
     },
     {
       "id": "li:7536414362073341952",
@@ -1599,7 +1807,8 @@
       "card": {
         "t": "p1962r0.pdf",
         "s": "open-std.org"
-      }
+      },
+      "av": 1
     },
     {
       "id": "gh:1438829773",
@@ -1623,7 +1832,8 @@
       "lang": "Cuda",
       "stars": 124,
       "forks": 7,
-      "pushed": "2026-12-21"
+      "pushed": "2026-12-21",
+      "av": 1
     },
     {
       "id": "gh:1492410748",
@@ -1649,7 +1859,8 @@
       "stars": 1211,
       "forks": 210,
       "pushed": "2026-12-21",
-      "home": "https://deepcybo-physai.github.io/360-JEPA/"
+      "home": "https://deepcybo-physai.github.io/360-JEPA/",
+      "av": 1
     },
     {
       "id": "gh:748713144",
@@ -1675,7 +1886,8 @@
       "stars": 29612,
       "forks": 6309,
       "pushed": "2026-12-21",
-      "home": "https://huggingface.co/docs/lerobot"
+      "home": "https://huggingface.co/docs/lerobot",
+      "av": 1
     },
     {
       "id": "gh:1166408297",
@@ -1720,7 +1932,8 @@
         "pi"
       ],
       "pushed": "2026-12-21",
-      "home": "https://www.agent-memory.dev"
+      "home": "https://www.agent-memory.dev",
+      "av": 1
     },
     {
       "id": "gh:1331261687",
@@ -1758,7 +1971,8 @@
         "typescript"
       ],
       "pushed": "2026-12-20",
-      "home": "https://www.mausbot.com/"
+      "home": "https://www.mausbot.com/",
+      "av": 1
     },
     {
       "id": "gh:1494762721",
@@ -1782,7 +1996,8 @@
       "lang": "Swift",
       "stars": 421,
       "forks": 17,
-      "pushed": "2026-12-15"
+      "pushed": "2026-12-15",
+      "av": 1
     },
     {
       "id": "gh:1401219750",
@@ -1830,7 +2045,8 @@
         "static-analysis"
       ],
       "pushed": "2026-12-20",
-      "home": "https://openqodex.com"
+      "home": "https://openqodex.com",
+      "av": 1
     },
     {
       "id": "gh:1481132520",
@@ -1863,7 +2079,8 @@
         "mathlib"
       ],
       "pushed": "2026-12-21",
-      "home": "https://google-deepmind.github.io/formal-papers/"
+      "home": "https://google-deepmind.github.io/formal-papers/",
+      "av": 1
     },
     {
       "id": "gh:669686044",
@@ -1887,7 +2104,8 @@
       "lang": "C",
       "stars": 20583,
       "forks": 2712,
-      "pushed": "2024-08-06"
+      "pushed": "2024-08-06",
+      "av": 1
     },
     {
       "id": "gh:1284653133",
@@ -1934,7 +2152,8 @@
         "vector-search"
       ],
       "pushed": "2026-12-21",
-      "home": "https://xerj.org"
+      "home": "https://xerj.org",
+      "av": 1
     },
     {
       "id": "gh:1273427276",
@@ -1959,7 +2178,8 @@
       "lang": "JavaScript",
       "stars": 89293,
       "forks": 6154,
-      "pushed": "2026-12-17"
+      "pushed": "2026-12-17",
+      "av": 1
     },
     {
       "id": "gh:878810462",
@@ -1983,7 +2203,8 @@
       "lang": "Swift",
       "stars": 56,
       "forks": 4,
-      "pushed": "2026-12-20"
+      "pushed": "2026-12-20",
+      "av": 1
     },
     {
       "id": "gh:1388482474",
@@ -2021,7 +2242,8 @@
         "typescript",
         "vercel-ai-gateway"
       ],
-      "pushed": "2026-11-12"
+      "pushed": "2026-11-12",
+      "av": 1
     },
     {
       "id": "gh:1196447493",
@@ -2047,7 +2269,8 @@
       "stars": 15393,
       "forks": 865,
       "pushed": "2026-12-19",
-      "home": "https://agentexecutor.io"
+      "home": "https://agentexecutor.io",
+      "av": 1
     },
     {
       "id": "gh:1374005005",
@@ -2070,7 +2293,8 @@
       "lang": "TypeScript",
       "stars": 8080,
       "forks": 604,
-      "pushed": "2026-09-18"
+      "pushed": "2026-09-18",
+      "av": 1
     },
     {
       "id": "gh:1323452550",
@@ -2108,7 +2332,8 @@
         "skills"
       ],
       "pushed": "2026-12-07",
-      "home": "https://alexgreenshpun.com"
+      "home": "https://alexgreenshpun.com",
+      "av": 1
     },
     {
       "id": "gh:1331135699",
@@ -2149,7 +2374,8 @@
         "watermarking",
         "watermarks"
       ],
-      "pushed": "2026-12-18"
+      "pushed": "2026-12-18",
+      "av": 1
     },
     {
       "id": "gh:1259204096",
@@ -2174,7 +2400,8 @@
       "lang": "Python",
       "stars": 1306,
       "forks": 204,
-      "pushed": "2026-09-24"
+      "pushed": "2026-09-24",
+      "av": 1
     },
     {
       "id": "gh:1147995273",
@@ -2198,7 +2425,8 @@
       "lang": "HTML",
       "stars": 624,
       "forks": 61,
-      "pushed": "2026-07-22"
+      "pushed": "2026-07-22",
+      "av": 1
     },
     {
       "id": "gh:394102612",
@@ -2227,7 +2455,8 @@
         "freemediaheckyeah"
       ],
       "pushed": "2026-12-21",
-      "home": "https://fmhy.net/"
+      "home": "https://fmhy.net/",
+      "av": 1
     },
     {
       "id": "gh:1148788086",
@@ -2252,7 +2481,8 @@
       "stars": 354258,
       "forks": 30022,
       "pushed": "2026-12-21",
-      "home": "https://aihero.dev/skills"
+      "home": "https://aihero.dev/skills",
+      "av": 1
     },
     {
       "id": "gh:1139971460",
@@ -2293,7 +2523,8 @@
         "token-optimization"
       ],
       "pushed": "2026-12-18",
-      "home": "https://www.rtk-ai.app"
+      "home": "https://www.rtk-ai.app",
+      "av": 1
     },
     {
       "id": "gh:1202209457",
@@ -2317,7 +2548,8 @@
       "lang": "C++",
       "stars": 2874,
       "forks": 163,
-      "pushed": "2026-04-12"
+      "pushed": "2026-04-12",
+      "av": 1
     },
     {
       "id": "gh:1192555574",
@@ -2359,7 +2591,139 @@
         "vector-search"
       ],
       "pushed": "2026-10-07",
-      "home": "https://pypi.org/project/turbovec/"
+      "home": "https://pypi.org/project/turbovec/",
+      "av": 1
+    },
+    {
+      "id": "cr:496c3b6d-6f86-4856-9ca1-21cd895aee9d",
+      "src": "cr",
+      "author": "cs329a.stanford.edu",
+      "handle": "cs329a.stanford.edu",
+      "title": "Stanford CS329A | Self-Improving AI Agents",
+      "date": "2026-12-21",
+      "text": "",
+      "cat": "ai-coding",
+      "url": "https://cs329a.stanford.edu/",
+      "sub": "Agent architecture and harness",
+      "kind": "resource",
+      "gist": "Stanford course syllabus covering self-improving AI agents, RL scaling, and reasoning",
+      "tags": [
+        "agents",
+        "stanford",
+        "rl",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "cr:bc87c3c8-3be4-4f63-901b-e8859b368f13",
+      "src": "cr",
+      "author": "hexagonmath.org",
+      "handle": "hexagonmath.org",
+      "title": "Quantum Physics · Hexagon",
+      "date": "2026-12-21",
+      "text": "A repository for research-level works in the mathematical sciences and theoretical computer science.",
+      "cat": "science",
+      "url": "https://hexagonmath.org/search?subject=quant-ph",
+      "sub": "Quantum computing",
+      "kind": "resource",
+      "gist": "Archive of research-level papers in quantum physics and theoretical computer science",
+      "tags": [
+        "quantum physics",
+        "theoretical cs",
+        "research"
+      ],
+      "imgs": [
+        "cr_bc87c3c8-3be4-4f63-901b-e8859b368f13.webp"
+      ]
+    },
+    {
+      "id": "cr:ad03d4a3-f543-4956-a690-d7b2ceb833bb",
+      "src": "cr",
+      "author": "alphaxiv.org",
+      "handle": "alphaxiv.org",
+      "title": "AI & Human Co-Improvement for Safer Co-Superintelligence | alphaXiv",
+      "date": "2026-12-21",
+      "text": "",
+      "cat": "ai-models",
+      "url": "https://www.alphaxiv.org/abs/2512.05356",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "resource",
+      "gist": "Research paper discussion on AI and human co-improvement for safer superintelligence",
+      "tags": [
+        "ai safety",
+        "alignment",
+        "superintelligence"
+      ]
+    },
+    {
+      "id": "cr:a76fe002-0f4d-4650-ba26-980514069cbc",
+      "src": "cr",
+      "author": "Manning Publications",
+      "handle": "manning.com",
+      "title": "CUDA for LLMs - Elliot Arledge | Manning",
+      "date": "2026-12-21",
+      "text": "“A fundamental guide for CUDA and modern GPU architecture and their application in the field of AI.” —Bryce Adelstein Lelbach, NVIDIA The difference between a…",
+      "cat": "ml-learning",
+      "url": "https://www.manning.com/books/cuda-for-llms",
+      "sub": "GPU architecture and CUDA",
+      "kind": "resource",
+      "gist": "Manning book guide to CUDA programming and building fast transformer kernels",
+      "tags": [
+        "cuda",
+        "gpu",
+        "transformers",
+        "kernels"
+      ],
+      "imgs": [
+        "cr_a76fe002-0f4d-4650-ba26-980514069cbc.webp"
+      ]
+    },
+    {
+      "id": "cr:9343dc15-0929-4830-9538-1c9a238cca12",
+      "src": "cr",
+      "author": "huggingface.co",
+      "handle": "huggingface.co",
+      "title": "ecogpt/humanizer-v195b-nvfp4 · Hugging Face",
+      "date": "2026-12-21",
+      "text": "Text Generation model with 79B parameters. Download, explore files and run it on Hugging Face.",
+      "cat": "ai-models",
+      "url": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
+      "sub": "Open weights and deployment",
+      "kind": "resource",
+      "gist": "Quantized dense Mistral fine-tune model for humanizing AI text generation",
+      "tags": [
+        "mistral",
+        "quantization",
+        "huggingface",
+        "llms"
+      ],
+      "imgs": [
+        "cr_9343dc15-0929-4830-9538-1c9a238cca12.webp"
+      ]
+    },
+    {
+      "id": "cr:233a291e-1751-423b-a27b-67539ab80929",
+      "src": "cr",
+      "author": "arXiv.org",
+      "handle": "arxiv.org",
+      "title": "[2612.21906v1] Rethinking Vector Search in Databases with Local Indexes",
+      "date": "2026-12-19",
+      "text": "We propose to rethink vector indexing in databases by adapting vector storage and lookup to the facilities of a DBMS, rather than bolting a vector library onto it. Concretely, we introduce DuckIR, a deep database integration of PDX vector indexing in DuckDB that creates one local index per DuckDB",
+      "cat": "engineering",
+      "url": "https://arxiv.org/abs/2612.21906v1",
+      "sub": "Database internals and storage",
+      "kind": "resource",
+      "gist": "Research paper integrating local vector indexes directly into DuckDB row groups",
+      "tags": [
+        "duckdb",
+        "vector search",
+        "databases",
+        "indexing"
+      ],
+      "more": 1,
+      "imgs": [
+        "cr_233a291e-1751-423b-a27b-67539ab80929.webp"
+      ]
     },
     {
       "id": "cr:adbdb933-6cd0-4661-a4e4-3cb727218f3e",
@@ -2399,6 +2763,9 @@
         "research",
         "paper reading",
         "notes"
+      ],
+      "imgs": [
+        "cr_85708bab-89db-43bf-a676-9343231a5668.webp"
       ]
     },
     {
@@ -2420,6 +2787,9 @@
         "containers",
         "oci",
         "optimization"
+      ],
+      "imgs": [
+        "cr_d1c23918-09d0-4361-9f0b-fa2f92f4127f.webp"
       ]
     },
     {
@@ -2441,6 +2811,9 @@
         "c++",
         "low latency",
         "fintech"
+      ],
+      "imgs": [
+        "cr_94bdb076-0e7a-461e-adce-d08056e4c622.webp"
       ]
     },
     {
@@ -2462,6 +2835,9 @@
         "benchmarks",
         "v8",
         "serverless"
+      ],
+      "imgs": [
+        "cr_51afa7d5-ae32-472f-81be-0f5e10182787.webp"
       ]
     },
     {
@@ -2544,6 +2920,9 @@
         "context window",
         "ai agents",
         "llms"
+      ],
+      "imgs": [
+        "cr_d33e90c8-ec17-486d-a6c8-f5591510a0ba.webp"
       ]
     },
     {
@@ -2609,125 +2988,6 @@
       ]
     },
     {
-      "id": "cr:496c3b6d-6f86-4856-9ca1-21cd895aee9d",
-      "src": "cr",
-      "author": "cs329a.stanford.edu",
-      "handle": "cs329a.stanford.edu",
-      "title": "Stanford CS329A | Self-Improving AI Agents",
-      "date": "2026-12-21",
-      "text": "",
-      "cat": "ai-coding",
-      "url": "https://cs329a.stanford.edu/",
-      "sub": "Agent architecture and harness",
-      "kind": "resource",
-      "gist": "Stanford course syllabus covering self-improving AI agents, RL scaling, and reasoning",
-      "tags": [
-        "agents",
-        "stanford",
-        "rl",
-        "reasoning"
-      ]
-    },
-    {
-      "id": "cr:bc87c3c8-3be4-4f63-901b-e8859b368f13",
-      "src": "cr",
-      "author": "hexagonmath.org",
-      "handle": "hexagonmath.org",
-      "title": "Quantum Physics · Hexagon",
-      "date": "2026-12-21",
-      "text": "A repository for research-level works in the mathematical sciences and theoretical computer science.",
-      "cat": "science",
-      "url": "https://hexagonmath.org/search?subject=quant-ph",
-      "sub": "Quantum computing",
-      "kind": "resource",
-      "gist": "Archive of research-level papers in quantum physics and theoretical computer science",
-      "tags": [
-        "quantum physics",
-        "theoretical cs",
-        "research"
-      ]
-    },
-    {
-      "id": "cr:ad03d4a3-f543-4956-a690-d7b2ceb833bb",
-      "src": "cr",
-      "author": "alphaxiv.org",
-      "handle": "alphaxiv.org",
-      "title": "AI & Human Co-Improvement for Safer Co-Superintelligence | alphaXiv",
-      "date": "2026-12-21",
-      "text": "",
-      "cat": "ai-models",
-      "url": "https://www.alphaxiv.org/abs/2512.05356",
-      "sub": "Safety, alignment, and interpretability",
-      "kind": "resource",
-      "gist": "Research paper discussion on AI and human co-improvement for safer superintelligence",
-      "tags": [
-        "ai safety",
-        "alignment",
-        "superintelligence"
-      ]
-    },
-    {
-      "id": "cr:a76fe002-0f4d-4650-ba26-980514069cbc",
-      "src": "cr",
-      "author": "Manning Publications",
-      "handle": "manning.com",
-      "title": "CUDA for LLMs - Elliot Arledge | Manning",
-      "date": "2026-12-21",
-      "text": "“A fundamental guide for CUDA and modern GPU architecture and their application in the field of AI.” —Bryce Adelstein Lelbach, NVIDIA The difference between a…",
-      "cat": "ml-learning",
-      "url": "https://www.manning.com/books/cuda-for-llms",
-      "sub": "GPU architecture and CUDA",
-      "kind": "resource",
-      "gist": "Manning book guide to CUDA programming and building fast transformer kernels",
-      "tags": [
-        "cuda",
-        "gpu",
-        "transformers",
-        "kernels"
-      ]
-    },
-    {
-      "id": "cr:9343dc15-0929-4830-9538-1c9a238cca12",
-      "src": "cr",
-      "author": "huggingface.co",
-      "handle": "huggingface.co",
-      "title": "ecogpt/humanizer-v195b-nvfp4 · Hugging Face",
-      "date": "2026-12-21",
-      "text": "Text Generation model with 79B parameters. Download, explore files and run it on Hugging Face.",
-      "cat": "ai-models",
-      "url": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
-      "sub": "Open weights and deployment",
-      "kind": "resource",
-      "gist": "Quantized dense Mistral fine-tune model for humanizing AI text generation",
-      "tags": [
-        "mistral",
-        "quantization",
-        "huggingface",
-        "llms"
-      ]
-    },
-    {
-      "id": "cr:233a291e-1751-423b-a27b-67539ab80929",
-      "src": "cr",
-      "author": "arXiv.org",
-      "handle": "arxiv.org",
-      "title": "[2612.21906v1] Rethinking Vector Search in Databases with Local Indexes",
-      "date": "2026-12-19",
-      "text": "We propose to rethink vector indexing in databases by adapting vector storage and lookup to the facilities of a DBMS, rather than bolting a vector library onto it. Concretely, we introduce DuckIR, a deep database integration of PDX vector indexing in DuckDB that creates one local index per DuckDB",
-      "cat": "engineering",
-      "url": "https://arxiv.org/abs/2612.21906v1",
-      "sub": "Database internals and storage",
-      "kind": "resource",
-      "gist": "Research paper integrating local vector indexes directly into DuckDB row groups",
-      "tags": [
-        "duckdb",
-        "vector search",
-        "databases",
-        "indexing"
-      ],
-      "more": 1
-    },
-    {
       "id": "hn:50397429",
       "src": "hn",
       "author": "hightouch.com",
@@ -2748,6 +3008,9 @@
         "claude opus",
         "llm judges",
         "identity resolution"
+      ],
+      "imgs": [
+        "hn_50397429.webp"
       ]
     },
     {
@@ -2771,6 +3034,9 @@
         "deepseek",
         "openrouter",
         "agent loop"
+      ],
+      "imgs": [
+        "hn_48002136.webp"
       ]
     },
     {
@@ -2839,6 +3105,9 @@
         "karpathy",
         "llm wiki",
         "idea file"
+      ],
+      "imgs": [
+        "hn_47640875.webp"
       ]
     },
     {
@@ -2862,6 +3131,9 @@
         "vector search",
         "rust",
         "quantization"
+      ],
+      "imgs": [
+        "hn_47562135.webp"
       ]
     },
     {
@@ -2884,6 +3156,9 @@
         "chatgpt",
         "openai",
         "health data"
+      ],
+      "imgs": [
+        "hn_46531280.webp"
       ]
     },
     {
@@ -2907,6 +3182,9 @@
         "pdf",
         "simd",
         "zpdf"
+      ],
+      "imgs": [
+        "hn_46437288.webp"
       ]
     },
     {
@@ -2932,28 +3210,6 @@
         "archive"
       ],
       "more": 1
-    },
-    {
-      "id": "hn:44891596",
-      "src": "hn",
-      "author": "danfabulich.medium.com",
-      "handle": "danfabulich.medium.com",
-      "title": "LLMs tell bad jokes because they avoid surprises",
-      "date": "2025-08-13",
-      "text": "",
-      "cat": "ai-models",
-      "hn": "https://news.ycombinator.com/item?id=44891596",
-      "pts": 140,
-      "cmts": 145,
-      "url": "https://danfabulich.medium.com/llms-tell-bad-jokes-because-they-avoid-surprises-7f111aac4f96",
-      "sub": "Safety, alignment, and interpretability",
-      "kind": "insight",
-      "gist": "Why LLMs tell bad jokes by avoiding surprising outputs",
-      "tags": [
-        "llm",
-        "humor",
-        "comedy"
-      ]
     },
     {
       "id": "hn:44982491",
@@ -2998,6 +3254,31 @@
         "passkit",
         "vapor",
         "mitmproxy"
+      ],
+      "imgs": [
+        "hn_44910865.webp"
+      ]
+    },
+    {
+      "id": "hn:44891596",
+      "src": "hn",
+      "author": "danfabulich.medium.com",
+      "handle": "danfabulich.medium.com",
+      "title": "LLMs tell bad jokes because they avoid surprises",
+      "date": "2025-08-13",
+      "text": "",
+      "cat": "ai-models",
+      "hn": "https://news.ycombinator.com/item?id=44891596",
+      "pts": 140,
+      "cmts": 145,
+      "url": "https://danfabulich.medium.com/llms-tell-bad-jokes-because-they-avoid-surprises-7f111aac4f96",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "insight",
+      "gist": "Why LLMs tell bad jokes by avoiding surprising outputs",
+      "tags": [
+        "llm",
+        "humor",
+        "comedy"
       ]
     },
     {
@@ -3066,7 +3347,10 @@
         "stanford",
         "philosophy"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Dg7vkjVtsMf.webp"
+      ]
     },
     {
       "id": "ig:Deet-ALsFeg",
@@ -3088,7 +3372,10 @@
         "quantum mechanics",
         "theoretical minimum"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Deet-ALsFeg.webp"
+      ]
     },
     {
       "id": "ig:Dd1tTlmJu8b",
@@ -3110,7 +3397,10 @@
         "neuroscience",
         "behavior"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Dd1tTlmJu8b.webp"
+      ]
     },
     {
       "id": "ig:Dgv6I7KR4gw",
@@ -3132,7 +3422,10 @@
         "hooks",
         "video"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Dgv6I7KR4gw.webp"
+      ]
     },
     {
       "id": "ig:Df0T9pnyFOH",
@@ -3154,7 +3447,10 @@
         "dialogue",
         "beginners"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Df0T9pnyFOH.webp"
+      ]
     },
     {
       "id": "ig:DeQR8k3CmMe",
@@ -3176,7 +3472,10 @@
         "proofs",
         "abstraction"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DeQR8k3CmMe.webp"
+      ]
     },
     {
       "id": "ig:Decg9INFepC",
@@ -3198,7 +3497,10 @@
         "purpose",
         "ecclesiastes"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_Decg9INFepC.webp"
+      ]
     },
     {
       "id": "ig:DfnKw3joCLn",
@@ -3220,7 +3522,10 @@
         "physics",
         "time dilation"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DfnKw3joCLn.webp"
+      ]
     },
     {
       "id": "ig:DWVBWfECl0e",
@@ -3242,7 +3547,10 @@
         "etymology",
         "words"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DWVBWfECl0e.webp"
+      ]
     },
     {
       "id": "ig:DRPZN3sCLj6",
@@ -3264,7 +3572,10 @@
         "bell hooks",
         "amanda montell"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DRPZN3sCLj6.webp"
+      ]
     },
     {
       "id": "ig:DMOJ0eNNcyh",
@@ -3286,7 +3597,10 @@
         "algorithms",
         "linguistics"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DMOJ0eNNcyh.webp"
+      ]
     },
     {
       "id": "ig:DL7zlIpsJnp",
@@ -3308,7 +3622,10 @@
         "morphology",
         "neuroscience"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DL7zlIpsJnp.webp"
+      ]
     },
     {
       "id": "ig:DLk5hLgC0Xr",
@@ -3330,7 +3647,10 @@
         "potential",
         "mindset"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DLk5hLgC0Xr.webp"
+      ]
     },
     {
       "id": "ig:DO-m3yGjiBp",
@@ -3351,7 +3671,10 @@
         "self-discovery",
         "exercise"
       ],
-      "more": 1
+      "more": 1,
+      "imgs": [
+        "ig_DO-m3yGjiBp.webp"
+      ]
     }
   ]
 }

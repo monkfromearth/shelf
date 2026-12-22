@@ -1,5 +1,6 @@
-// Seed public/ with the synthetic demo dataset on first run so `pnpm dev` and `pnpm build`
-// work out of the box without risking anyone committing personal data (public/*.json is gitignored).
+// Seed public/ with the public demo dataset on first run so `pnpm dev` and `pnpm build`
+// work out of the box without risking anyone committing personal data (public/*.json and
+// public/media/ are gitignored).
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -17,9 +18,21 @@ if (force || !fs.existsSync(target)) {
     const src = path.join(DEMO, name)
     if (fs.existsSync(src)) fs.copyFileSync(src, path.join(PUBLIC, name))
   }
+  const demoMedia = path.join(DEMO, "media")
+  const pubMedia = path.join(PUBLIC, "media")
+  if (fs.existsSync(demoMedia)) {
+    fs.mkdirSync(pubMedia, { recursive: true })
+    for (const sub of ["t", "a", "la", "ga"]) {
+      const s = path.join(demoMedia, sub)
+      if (fs.existsSync(s)) fs.cpSync(s, path.join(pubMedia, sub), { recursive: true })
+    }
+    // Reuse 480px WebP thumbnails as lightbox full-size targets for the demo so git stores one copy.
+    const thumbs = path.join(demoMedia, "t")
+    if (fs.existsSync(thumbs)) fs.cpSync(thumbs, path.join(pubMedia, "f"), { recursive: true })
+  }
   console.log(
     force
-      ? "shelf: reset public/ to the synthetic demo dataset."
-      : "shelf: public/data.json not found — seeded public/ with the synthetic demo dataset.",
+      ? "shelf: reset public/ to the curated public demo dataset."
+      : "shelf: public/data.json not found — seeded public/ with the curated public demo dataset.",
   )
 }
