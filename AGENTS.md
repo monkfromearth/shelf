@@ -44,6 +44,10 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 | `pipeline/embed.mjs` | Computes int8 vectors + CSLS hubness-corrected 6-nearest `Related` graph + copies ONNX browser assets |
 | `pipeline/validate.py` | Schema and referential-integrity validator for exported bundles |
 | `pipeline/sources/` | Independent connectors (`github_stars.py`, `hacker_news.py`, `chrome_bookmarks.py`, `import_jsonl.py`) |
+| `DESIGN.md` | Visual tokens, warm stone-and-ink palette, contrast rules, typography, and layout spec |
+| `skills/*/SKILL.md` | Composable 2026 Agent Skills (`shelf-setup`, `shelf-add-source`) |
+| `mcp/server.mjs` | Zero-dependency stdio MCP server (`search_shelf`, `get_shelf_item`, `list_shelf_topics`) |
+| `docs-site/` | Static GitHub Pages documentation site + `llms.txt` (built via `pnpm build:pages`) |
 | `demo/` | 100% synthetic demo dataset copied into `public/` automatically when `public/data.json` is absent |
 
 ## Non-negotiable invariants

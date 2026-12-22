@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f0" />
     <title>Shelf — Documentation &amp; Live Demo</title>
-    <meta name="description" content="Local-first, zero-backend personal knowledge shelf across X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels with hybrid keyword + in-browser semantic search." />
+    <meta name="description" content="Stop losing what you save across the internet. One local-first static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — organized by AI and searchable in your browser." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -22,7 +22,7 @@
           GitHub
         </a>
         <a class="btn btn-primary" href="./demo/">
-          Try Live Demo →
+          Live Demo →
         </a>
       </div>
     </header>
@@ -32,20 +32,23 @@
         <div class="nav-group">Getting Started</div>
         <ul class="nav-list">
           <li><a href="#overview" class="active">Overview</a></li>
-          <li><a href="#quickstart">Quickstart (60s)</a></li>
-          <li><a href="#agent-setup">Agent-First Setup</a></li>
+          <li><a href="#why-ai">How AI Helps</a></li>
+          <li><a href="#quickstart">Try in 60 Seconds</a></li>
+          <li><a href="#agent-setup">1-Prompt Setup</a></li>
         </ul>
-        <div class="nav-group">Core Concepts</div>
+        <div class="nav-group">Using Shelf</div>
         <ul class="nav-list">
-          <li><a href="#sources">Supported Sources</a></li>
+          <li><a href="#sources">6 Sources</a></li>
+          <li><a href="#mcp">Agent Memory (MCP)</a></li>
           <li><a href="#pipeline">Data Pipeline</a></li>
           <li><a href="#architecture">Search &amp; Architecture</a></li>
           <li><a href="#shortcuts">Views &amp; Shortcuts</a></li>
         </ul>
-        <div class="nav-group">Extending</div>
+        <div class="nav-group">Contributing</div>
         <ul class="nav-list">
           <li><a href="#add-source">Add a New Source</a></li>
           <li><a href="#deploy">Deployment</a></li>
+          <li><a href="#community">Suggestions Welcome</a></li>
         </ul>
       </aside>
 
@@ -53,15 +56,15 @@
         <section id="overview" class="hero">
           <div class="hero-dots" aria-hidden="true"></div>
           <div class="hero-inner">
-            <span class="eyebrow"><span class="eyebrow-dot"></span>Zero-backend · Local-first · MIT · Agent-native</span>
-            <h1>Your entire saved internet, compiled into one fast static shelf.</h1>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Built for digital hoarders · AI-organized · Zero backend · MIT</span>
+            <h1>Stop losing the things you save across the internet.</h1>
             <p class="lead">
-              Shelf unifies bookmarks and saves from <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a single static web app with hybrid lexical + local WebAssembly semantic search.
+              If you hoard bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> — don't just star this repo and add it to the pile. Paste one prompt into your coding agent and have your own private, searchable Shelf running in minutes.
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./demo/">Open Live Interactive Demo →</a>
+              <a class="btn" href="#agent-setup">Set up with 1 AI Prompt</a>
               <a class="btn" href="#quickstart">60-Second Quickstart</a>
-              <a class="btn" href="#agent-setup">Set up with an AI Agent</a>
             </div>
             <div class="hero-shot">
               <img src="./assets/browse-desktop.png" alt="Shelf Browse home showing 6-source bento deck and recently saved cards" />
@@ -69,9 +72,32 @@
           </div>
         </section>
 
+        <section id="why-ai" class="doc">
+          <h2>How AI makes your life easier here</h2>
+          <p>Shelf uses AI aggressively where it actually removes tedium — and keeps your reading experience calm, fast, and 100% private.</p>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">1. AI sets it up for you</div>
+              <p>Ships with <code>AGENTS.md</code>, <code>DESIGN.md</code>, and composable <code>SKILL.md</code> files. Hand the repo to Claude Code, Codex, Cursor, or Antigravity to import your saves and tailor your topics.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">2. AI organizes the chaos</div>
+              <p><code>pipeline/categorise.py</code> reads thousands of messy bookmarks and assigns clean topics, subtopics, plain-English 1-line gists, and tags — resumable and cached.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">3. Local in-browser semantic search</div>
+              <p>Search for what you <em>remember</em>, not just exact words. A 23 MB ONNX model runs inside a browser Web Worker — zero cloud APIs or servers needed.</p>
+            </div>
+            <div class="card">
+              <div class="card-title">4. Your coding agent can read your Shelf</div>
+              <p>Connect the built-in zero-dependency MCP server (<code>mcp/server.mjs</code>) so your coding agent can search your saved repos, articles, and transcripts while you work.</p>
+            </div>
+          </div>
+        </section>
+
         <section id="interface" class="doc">
           <h2>Interface</h2>
-          <p>Designed for calm reading and rapid keyboard triage across thousands of saves — with a docked split-pane reader on wide screens and full-bleed mobile ergonomics.</p>
+          <p>Warm paper-and-ink design built for scanning thousands of saves without fatigue — with a docked split-pane reader on wide desktop and swipeable shelves on mobile.</p>
           <div class="shot-grid">
             <figure class="shot">
               <img src="./assets/split-pane-desktop.png" alt="Compact scan view paired with docked split-pane reader and Instagram transcript" />
@@ -89,8 +115,8 @@
         </section>
 
         <section id="quickstart" class="doc">
-          <h2>Quickstart (60 seconds)</h2>
-          <p>Requires <strong>Node.js ≥ 22.6</strong> and <strong>pnpm</strong>. Fresh clones automatically seed <code>public/</code> with a 100% synthetic 6-source demo dataset so the app works immediately while keeping personal data gitignored.</p>
+          <h2>Try it in 60 seconds</h2>
+          <p>Requires <strong>Node.js ≥ 22.6</strong> and <strong>pnpm</strong>. Fresh clones automatically load a 100% synthetic 6-source demo dataset into gitignored <code>public/</code>, so you can click around immediately.</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
             <pre><code>git clone https://github.com/monkfromearth/shelf.git
@@ -98,7 +124,7 @@ cd shelf
 pnpm install
 pnpm dev</code></pre>
           </div>
-          <p>Run the full verification suite (TypeScript strict check, native Node unit tests, production Vite build, and schema validation):</p>
+          <p>Verify TypeScript, native unit tests, production build, and schema validation anytime:</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
             <pre><code>pnpm check
@@ -107,18 +133,18 @@ python3 pipeline/validate.py --dir demo</code></pre>
         </section>
 
         <section id="agent-setup" class="doc">
-          <h2>Agent-First Setup</h2>
-          <p>Shelf ships with <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>, a Draft 2020-12 JSON Schema (<code>schemas/data.schema.json</code>), and runnable playbooks in <code>docs/workflows/</code>. Paste this prompt into Claude Code, Codex, Cursor, or Antigravity:</p>
+          <h2>1-Prompt Setup with Your Own Bookmarks</h2>
+          <p>Open the cloned folder in <strong>Claude Code, Codex, Cursor, or Antigravity</strong> and paste this single prompt:</p>
           <div class="prompt-box">
             <button type="button" class="copy-btn" data-copy>Copy</button>
-            <span class="prompt-text">Read AGENTS.md and follow docs/workflows/setup-for-your-data.md to import my GitHub stars, Chrome bookmarks, and Hacker News favorites, categorize them into a taxonomy tailored to my saves, generate local semantic embeddings, validate the bundle, and verify with pnpm check.</span>
+            <span class="prompt-text">Read AGENTS.md and skills/shelf-setup/SKILL.md, then help me import my GitHub stars, Chrome bookmarks, and Hacker News favorites into Shelf, create a topic taxonomy tailored to my saves, generate local semantic embeddings, validate the bundle, and verify with pnpm check.</span>
           </div>
-          <p>Every personal directory (<code>data/</code>, <code>.env</code>, <code>public/data.json</code>, <code>public/media/</code>) is gitignored by default so neither humans nor agents can accidentally commit private bookmarks or API keys.</p>
+          <p>All personal directories (<code>data/</code>, <code>.env</code>, <code>public/data.json</code>, <code>public/media/</code>) are gitignored by default, so private saves and API keys never leak into git.</p>
         </section>
 
         <section id="sources" class="doc">
           <h2>Supported Sources</h2>
-          <p>Each source gets source-native metadata and iconography while sharing unified search, topics, tags, and Related items.</p>
+          <p>Each source keeps its own native metadata and clean monochrome glyph while sharing unified search, topics, tags, and Related saves.</p>
           <div class="grid-3">
             <div class="card">
               <div class="card-title">
@@ -171,28 +197,37 @@ python3 pipeline/validate.py --dir demo</code></pre>
           </div>
         </section>
 
-        <section id="pipeline" class="doc">
-          <h2>Data Pipeline</h2>
-          <p>All connectors and pipeline scripts run on <strong>Python 3.10+ standard library</strong> alone (optional <code>Pillow</code> enables 480px WebP thumbnails). Every stage is idempotent and resumable.</p>
+        <section id="mcp" class="doc">
+          <h2>Agent Memory via Local MCP</h2>
+          <p>Shelf ships with a zero-dependency stdio MCP server (<code>mcp/server.mjs</code>) exposing <code>search_shelf</code>, <code>get_shelf_item</code>, and <code>list_shelf_topics</code>. Add it to Claude Code, Cursor, or Codex so your coding agent can pull up anything you saved:</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
-            <pre><code># 1. Configure .env (optional)
-cp .env.example .env
+            <pre><code>{
+  "mcpServers": {
+    "shelf": {
+      "command": "node",
+      "args": ["--experimental-strip-types", "/absolute/path/to/shelf/mcp/server.mjs"]
+    }
+  }
+}</code></pre>
+          </div>
+        </section>
 
-# 2. Ingest sources into data/*.jsonl
+        <section id="pipeline" class="doc">
+          <h2>Data Pipeline</h2>
+          <p>Every connector and pipeline script runs on <strong>Python 3.10+ standard library</strong> alone (optional <code>Pillow</code> generates 480px WebP thumbnails). Reruns are resumable and cached.</p>
+          <div class="code-wrap">
+            <button type="button" class="copy-btn" data-copy>Copy</button>
+            <pre><code>cp .env.example .env
+
 python3 pipeline/sources/github_stars.py
 python3 pipeline/sources/hacker_news.py --user &lt;hn-username&gt;
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
 
-# 3. Optional: LLM topic/subtopic/gist/tag labeling (Gemini or OpenAI-compatible)
-python3 pipeline/categorise.py
-
-# 4. Export static bundle &amp; validate against schema
-python3 pipeline/export.py
+python3 pipeline/categorise.py       # optional LLM topics, gists, tags
+python3 pipeline/export.py           # writes public/{data,text,articles}.json
 python3 pipeline/validate.py --dir public
-
-# 5. Optional: Build local int8 vectors + Related graph + browser ONNX assets
-pnpm embed</code></pre>
+pnpm embed                           # optional local ONNX embeddings + Related</code></pre>
           </div>
           <div class="table-wrap">
             <table>
@@ -215,26 +250,26 @@ pnpm embed</code></pre>
           <div class="grid-2">
             <div class="card">
               <div class="card-title">Two-Stage Static Payload</div>
-              <p><code>data.json</code> keeps texts trimmed to 300 characters so 10,000+ items render immediately. Full bodies (<code>text.json</code>) and Markdown READMEs / X Articles (<code>articles.json</code>) stream in after first paint.</p>
+              <p><code>data.json</code> trims long text at 300 characters so 10,000+ items paint immediately. Full posts (<code>text.json</code>) and Markdown READMEs / articles (<code>articles.json</code>) stream in right after.</p>
             </div>
             <div class="card">
               <div class="card-title">Hybrid RRF Search</div>
-              <p>Instant lexical word-start IDF ranking merges via Reciprocal Rank Fusion (<code>k=60</code>) with <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, int8 vectors) running in a lazy Web Worker.</p>
+              <p>Instant lexical word-start IDF ranking merges via Reciprocal Rank Fusion (<code>k=60</code>) with <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, int8 vectors) in a lazy Web Worker.</p>
             </div>
             <div class="card">
               <div class="card-title">CSLS Related Items</div>
-              <p><code>pipeline/embed.mjs</code> precomputes 6 nearest neighbors per item using Cross-Domain Similarity Local Scaling to suppress embedding hubs and surface genuinely related saves across sources.</p>
+              <p><code>pipeline/embed.mjs</code> precomputes 6 nearest neighbors per save using Cross-Domain Similarity Local Scaling to suppress generic hubs.</p>
             </div>
             <div class="card">
               <div class="card-title">Hash URL State</div>
-              <p>Every filter, sort, search query, view density, and open item lives in <code>location.hash</code>, so deep links and Back/Forward work on any static file host without server rewrite rules.</p>
+              <p>Every filter, sort, search query, view density, and open item lives in <code>location.hash</code>, so deep links and Back/Forward work on any static host.</p>
             </div>
           </div>
         </section>
 
         <section id="shortcuts" class="doc">
           <h2>Views &amp; Keyboard Shortcuts</h2>
-          <p>Switch effortlessly between <strong>List</strong> (roomy cards), <strong>Compact</strong> (dense 1–2 line scan rows), and <strong>Grid</strong> (masonry). On desktop (<code>≥ 1280px</code>), opening any item docks a live split-pane reader beside the feed.</p>
+          <p>Switch between <strong>List</strong> (roomy cards), <strong>Compact</strong> (dense 1–2 line rows), and <strong>Grid</strong> (masonry). On desktop (<code>≥ 1280px</code>), opening any item docks a live split-pane reader beside the feed.</p>
           <div class="table-wrap">
             <table>
               <thead>
@@ -242,10 +277,10 @@ pnpm embed</code></pre>
               </thead>
               <tbody>
                 <tr><td><kbd>⌘K</kbd> / <kbd>/</kbd></td><td>Open command palette (jump to source, topic, person, tag, or search)</td></tr>
-                <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Move to next / previous item (also steps live inside the docked reader)</td></tr>
+                <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Move to next / previous item (steps live inside the docked reader)</td></tr>
                 <tr><td><kbd>Enter</kbd></td><td>Open focused item in the reader pane</td></tr>
                 <tr><td><kbd>o</kbd></td><td>Open original post, repo, or bookmarked URL in a new tab</td></tr>
-                <tr><td><kbd>Esc</kbd></td><td>Close reader pane / modal, or clear the search input</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Close reader pane / modal, or clear the search box</td></tr>
                 <tr><td><kbd>?</kbd></td><td>Show keyboard shortcuts reference</td></tr>
               </tbody>
             </table>
@@ -254,30 +289,37 @@ pnpm embed</code></pre>
 
         <section id="add-source" class="doc">
           <h2>Add a New Source</h2>
-          <p>Adding Reddit, YouTube, Readwise, Raindrop, or Pocket takes 5 structured steps (documented for agents in <code>docs/workflows/add-a-source.md</code>):</p>
+          <p>Point your coding agent at <code>skills/shelf-add-source/SKILL.md</code> (or follow <code>docs/workflows/add-a-source.md</code>) to add Reddit, YouTube, Readwise, Raindrop, or Pocket in 5 clean steps:</p>
           <ol>
-            <li>Add a 2-letter source code to <code>Src</code> in <code>src/types.ts</code>, <code>schemas/data.schema.json</code>, and <code>pipeline/validate.py</code>.</li>
-            <li>Register metadata in <code>src/order.ts</code> and add a 24×24 monochrome SVG glyph + hover accent in <code>src/icons.tsx</code>.</li>
+            <li>Add a 2-letter source code to <code>src/types.ts</code>, <code>schemas/data.schema.json</code>, and <code>pipeline/validate.py</code>.</li>
+            <li>Register metadata in <code>src/order.ts</code> and add a 24×24 monochrome SVG glyph + accent in <code>src/icons.tsx</code>.</li>
             <li>Route card and reader rendering in <code>src/post.tsx</code>, <code>src/link.tsx</code>, and <code>src/detail.tsx</code>.</li>
             <li>Add a connector under <code>pipeline/sources/</code> and register its JSONL file in <code>pipeline/export.py</code>.</li>
-            <li>Add a synthetic example to <code>demo/data.json</code> and verify with <code>pnpm demo:reset &amp;&amp; pnpm check</code>.</li>
+            <li>Add synthetic examples to <code>demo/data.json</code> and run <code>pnpm demo:reset &amp;&amp; pnpm check</code>.</li>
           </ol>
         </section>
 
         <section id="deploy" class="doc">
           <h2>Deployment</h2>
-          <p><code>pnpm build</code> writes a completely self-contained static site to <code>dist/</code> with zero runtime dependencies:</p>
+          <p><code>pnpm build</code> writes a completely self-contained static site to <code>dist/</code>:</p>
           <ul>
-            <li><strong>GitHub Pages</strong>: included workflow <code>.github/workflows/pages.yml</code> publishes these docs and the live synthetic demo automatically.</li>
+            <li><strong>GitHub Pages</strong>: included workflow <code>.github/workflows/pages.yml</code> publishes these docs and the live demo automatically.</li>
             <li><strong>Subpath hosting</strong> (e.g. <code>/shelf/</code>): run <code>SHELF_BASE_PATH=/shelf/ pnpm build</code>.</li>
-            <li><strong>Private personal hosting</strong>: serve <code>dist/</code> behind authentication or a private Tailscale + Caddy setup so your personal saves stay private.</li>
+            <li><strong>Private personal hosting</strong>: serve <code>dist/</code> behind authentication or a private Tailscale + Caddy setup so your personal bookmarks stay private.</li>
           </ul>
+        </section>
+
+        <section id="community" class="doc">
+          <h2>Suggestions &amp; PRs Welcome</h2>
+          <p>Shelf was built in the open to solve real bookmark hoarding — if you have an idea for a new source connector, a better search heuristic, or a smoother onboarding workflow, please <a href="https://github.com/monkfromearth/shelf/issues" target="_blank" rel="noreferrer">open an issue</a> or send a pull request. Both human and agent-assisted PRs are welcome (just run <code>pnpm check</code> first).</p>
+          <p>Machine-readable docs index for AI agents: <a href="./llms.txt"><code>/llms.txt</code></a>.</p>
         </section>
 
         <footer class="footer">
           <span>Shelf · MIT License</span>
           <span>
             <a href="./demo/">Live Demo</a> ·
+            <a href="./llms.txt">llms.txt</a> ·
             <a href="https://github.com/monkfromearth/shelf" target="_blank" rel="noreferrer">GitHub Repository</a>
           </span>
         </footer>

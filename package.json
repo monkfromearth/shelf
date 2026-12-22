@@ -22,6 +22,7 @@
     "demo:reset": "node scripts/sync-demo.mjs --force",
     "embed": "node pipeline/embed.mjs",
     "embed:demo": "node pipeline/embed.mjs --in demo --out public/media/vec",
+    "mcp": "node --experimental-strip-types mcp/server.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {

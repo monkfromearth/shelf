@@ -1,0 +1,16 @@
+# Shelf
+
+> Local-first, zero-backend personal knowledge shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels — with hybrid lexical + in-browser semantic search and a built-in MCP server.
+
+## Docs & Live Demo
+- [Documentation](https://monkfromearth.github.io/shelf/): Overview, 60-second quickstart, agent-first setup, pipeline, architecture, keyboard shortcuts, and deployment.
+- [Live Interactive Demo](https://monkfromearth.github.io/shelf/demo/): Explore Shelf with a synthetic 6-source dataset.
+- [GitHub Repository](https://github.com/monkfromearth/shelf): Source code, connectors, tests, and workflows (MIT License).
+
+## For AI Coding Agents
+- [AGENTS.md](https://github.com/monkfromearth/shelf/blob/main/AGENTS.md): Repository map, verification commands (`pnpm check`), invariants, and recipes.
+- [DESIGN.md](https://github.com/monkfromearth/shelf/blob/main/DESIGN.md): Visual tokens, palette, contrast rules, and layout specification.
+- [Setup Skill](https://github.com/monkfromearth/shelf/blob/main/skills/shelf-setup/SKILL.md): Step-by-step skill to ingest a user's saves safely.
+- [Add Source Skill](https://github.com/monkfromearth/shelf/blob/main/skills/shelf-add-source/SKILL.md): Checklist for adding Reddit, YouTube, Readwise, Raindrop, or Pocket.
+- [Data Schema](https://github.com/monkfromearth/shelf/blob/main/schemas/data.schema.json): Draft 2020-12 JSON Schema for `data.json`.
+- [Local MCP Server](https://github.com/monkfromearth/shelf/blob/main/mcp/server.mjs): Zero-dependency stdio MCP server (`search_shelf`, `get_shelf_item`, `list_shelf_topics`).
