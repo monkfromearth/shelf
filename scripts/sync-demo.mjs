@@ -22,7 +22,7 @@ if (force || !fs.existsSync(target)) {
   const pubMedia = path.join(PUBLIC, "media")
   if (fs.existsSync(demoMedia)) {
     fs.mkdirSync(pubMedia, { recursive: true })
-    for (const sub of ["t", "a", "la", "ga"]) {
+    for (const sub of ["t", "a", "la", "ga", "vec"]) {
       const s = path.join(demoMedia, sub)
       if (fs.existsSync(s)) fs.cpSync(s, path.join(pubMedia, sub), { recursive: true })
     }

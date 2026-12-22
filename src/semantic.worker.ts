@@ -36,7 +36,8 @@ function load() {
   loading ??= (async () => {
     const t = performance.now()
     const res = await fetch(`${media}vec/index.json`)
-    if (res.status === 404) {
+    const ct = res.headers.get("content-type") ?? ""
+    if (res.status === 404 || (res.ok && !ct.includes("json"))) {
       post({ type: "unavailable" })
       throw new Error("unavailable")
     }
@@ -44,6 +45,14 @@ function load() {
     const index = await res.json()
     ids = index.ids
     dims = index.dims
+    // Check that self-hosted ONNX weights are actually present before booting transformers.js
+    // (fresh clones ship vec/ for CSLS Related items without committing the 22 MB model binary).
+    const cfg = await fetch(`${media}models/${index.model}/config.json`)
+    const cfgCt = cfg.headers.get("content-type") ?? ""
+    if (cfg.status === 404 || (cfg.ok && !cfgCt.includes("json"))) {
+      post({ type: "unavailable" })
+      throw new Error("unavailable")
+    }
     const [m, buf] = await Promise.all([
       pipeline("feature-extraction", index.model, { dtype: "q8", device: "wasm" }) as Promise<FeatureExtractionPipeline>,
       fetch(`${media}vec/${index.vec}`).then((r) => r.arrayBuffer()),

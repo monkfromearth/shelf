@@ -34,10 +34,18 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Cache ONNX embedding model
+        uses: actions/cache@v4
+        with:
+          path: data/cache/hf-models
+          key: shelf-hf-arctic-embed-xs-v1
+
       - name: Build documentation & live demo
         env:
           SHELF_PAGES_BASE: ${{ steps.pages.outputs.base_path }}/
-        run: pnpm build:pages
+        run: |
+          pnpm build:pages
+          node scripts/fetch-onnx-assets.mjs --out dist-pages/demo/media
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,6 +1,6 @@
 {
   "name": "shelf",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "Local-first, static shelf for X, LinkedIn, GitHub stars, Chrome, HN, and Instagram — with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server.",
   "license": "MIT",
   "homepage": "https://monkfromearth.github.io/shelf/",
@@ -22,6 +22,7 @@
     "demo:reset": "node scripts/sync-demo.mjs --force",
     "embed": "node pipeline/embed.mjs",
     "embed:demo": "node pipeline/embed.mjs --in demo --out public/media/vec",
+    "embed:assets": "node scripts/fetch-onnx-assets.mjs --out public/media",
     "mcp": "node --experimental-strip-types mcp/server.mjs",
     "check": "pnpm typecheck && pnpm test && pnpm build"
   },
