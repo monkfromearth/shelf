@@ -1,514 +1,3357 @@
 {
-  "updatedAt": "2026-12-22T06:00:00Z",
-  "labelled": 26,
-  "sources": { "x": 6, "li": 4, "gh": 5, "cr": 4, "hn": 4, "ig": 3 },
-  "kinds": ["resource", "explainer", "insight", "news", "quote"],
+  "updatedAt": "2026-12-21T13:54:23+00:00",
+  "labelled": 134,
+  "sources": {
+    "x": 48,
+    "li": 16,
+    "gh": 24,
+    "cr": 18,
+    "hn": 14,
+    "ig": 14
+  },
+  "kinds": [
+    "resource",
+    "explainer",
+    "insight",
+    "news",
+    "prompt",
+    "quote",
+    "visual"
+  ],
   "taxonomy": [
     {
-      "slug": "ai-agents",
+      "slug": "ai-coding",
       "label": "AI coding & agents",
-      "count": 6,
+      "count": 26,
       "subs": [
-        { "label": "Agent architecture", "count": 3 },
-        { "label": "Coding workflows", "count": 2 },
-        { "label": "Evals and memory", "count": 1 }
+        {
+          "label": "Agent architecture and harness",
+          "count": 7
+        },
+        {
+          "label": "Claude Code workflows",
+          "count": 7
+        },
+        {
+          "label": "Prompt engineering and rules",
+          "count": 6
+        },
+        {
+          "label": "Cursor and IDE tooling",
+          "count": 2
+        },
+        {
+          "label": "Evals and memory systems",
+          "count": 4
+        }
       ]
     },
     {
       "slug": "ai-models",
       "label": "AI models & research",
-      "count": 5,
+      "count": 24,
       "subs": [
-        { "label": "Inference and quantization", "count": 3 },
-        { "label": "Architectures and papers", "count": 2 }
+        {
+          "label": "Safety, alignment, and interpretability",
+          "count": 6
+        },
+        {
+          "label": "Model architectures and efficiency",
+          "count": 3
+        },
+        {
+          "label": "Frontier releases and benchmarks",
+          "count": 5
+        },
+        {
+          "label": "Autonomous agents and systems",
+          "count": 4
+        },
+        {
+          "label": "Scientific discovery and mathematics",
+          "count": 3
+        },
+        {
+          "label": "Open weights and deployment",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "slug": "ai-tools",
+      "label": "AI tools & prompts",
+      "count": 12,
+      "subs": [
+        {
+          "label": "Video and creative media",
+          "count": 1
+        },
+        {
+          "label": "Prompt engineering",
+          "count": 2
+        },
+        {
+          "label": "Agents and workflow automation",
+          "count": 2
+        },
+        {
+          "label": "Research and knowledge bases",
+          "count": 4
+        },
+        {
+          "label": "Writing and business strategy",
+          "count": 1
+        },
+        {
+          "label": "Tools and desktop clients",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "slug": "ml-learning",
+      "label": "ML & deep learning study",
+      "count": 14,
+      "subs": [
+        {
+          "label": "Courses and learning roadmaps",
+          "count": 4
+        },
+        {
+          "label": "LLM inference and serving",
+          "count": 5
+        },
+        {
+          "label": "Training and fine tuning",
+          "count": 1
+        },
+        {
+          "label": "GPU architecture and CUDA",
+          "count": 1
+        },
+        {
+          "label": "Transformer architecture and attention",
+          "count": 2
+        },
+        {
+          "label": "Vector search and RAG",
+          "count": 1
+        }
       ]
     },
     {
       "slug": "engineering",
       "label": "Software engineering",
-      "count": 7,
+      "count": 27,
       "subs": [
-        { "label": "Databases and storage", "count": 3 },
-        { "label": "Developer tools", "count": 2 },
-        { "label": "Web and frontend", "count": 2 }
+        {
+          "label": "Developer tooling and languages",
+          "count": 9
+        },
+        {
+          "label": "System design and architecture",
+          "count": 3
+        },
+        {
+          "label": "Database internals and storage",
+          "count": 4
+        },
+        {
+          "label": "Systems programming",
+          "count": 5
+        },
+        {
+          "label": "DevOps and cloud infrastructure",
+          "count": 3
+        },
+        {
+          "label": "Security and cryptography",
+          "count": 3
+        }
       ]
     },
     {
-      "slug": "design",
-      "label": "Design & craft",
+      "slug": "startups",
+      "label": "Startups & business",
       "count": 4,
       "subs": [
-        { "label": "Interaction design", "count": 2 },
-        { "label": "Typography and layout", "count": 2 }
+        {
+          "label": "Customer acquisition and sales",
+          "count": 2
+        },
+        {
+          "label": "Bootstrapping and monetization",
+          "count": 1
+        },
+        {
+          "label": "SEO and AI search",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "content",
+      "label": "Writing, content & audience",
+      "count": 3,
+      "subs": [
+        {
+          "label": "Writing craft and clarity",
+          "count": 1
+        },
+        {
+          "label": "Storytelling and creative writing",
+          "count": 1
+        },
+        {
+          "label": "Content marketing and SEO",
+          "count": 1
+        }
       ]
     },
     {
       "slug": "science",
       "label": "Science & math",
-      "count": 2,
+      "count": 10,
       "subs": [
-        { "label": "Mathematics", "count": 1 },
-        { "label": "Physics and biology", "count": 1 }
+        {
+          "label": "Physics and optics",
+          "count": 2
+        },
+        {
+          "label": "Formal proofs and conjectures",
+          "count": 4
+        },
+        {
+          "label": "Neuroscience and biomedicine",
+          "count": 3
+        },
+        {
+          "label": "Quantum computing",
+          "count": 1
+        }
       ]
     },
     {
-      "slug": "culture",
-      "label": "Books, essays & culture",
-      "count": 2,
+      "slug": "mind",
+      "label": "Mind & life",
+      "count": 11,
       "subs": [
-        { "label": "Books and essays", "count": 2 }
+        {
+          "label": "Relationships and love",
+          "count": 1
+        },
+        {
+          "label": "Mindset and emotional resilience",
+          "count": 2
+        },
+        {
+          "label": "Philosophy and stoicism",
+          "count": 1
+        },
+        {
+          "label": "Productivity and habits",
+          "count": 2
+        },
+        {
+          "label": "Mental models and learning",
+          "count": 4
+        },
+        {
+          "label": "Life advice and aging",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "slug": "books",
+      "label": "Books & reading",
+      "count": 3,
+      "subs": [
+        {
+          "label": "Reading habits and notes",
+          "count": 1
+        },
+        {
+          "label": "Technical and science books",
+          "count": 1
+        },
+        {
+          "label": "Business and startup books",
+          "count": 1
+        }
       ]
     }
   ],
   "months": [
-    { "m": "2025-12", "n": 4 },
-    { "m": "2026-06", "n": 2 },
-    { "m": "2026-09", "n": 4 },
-    { "m": "2026-10", "n": 5 },
-    { "m": "2026-11", "n": 5 },
-    { "m": "2026-12", "n": 6 }
+    {
+      "m": "2025-08",
+      "n": 5
+    },
+    {
+      "m": "2025-09",
+      "n": 2
+    },
+    {
+      "m": "2025-10",
+      "n": 7
+    },
+    {
+      "m": "2025-11",
+      "n": 7
+    },
+    {
+      "m": "2025-12",
+      "n": 7
+    },
+    {
+      "m": "2026-01",
+      "n": 2
+    },
+    {
+      "m": "2026-03",
+      "n": 1
+    },
+    {
+      "m": "2026-04",
+      "n": 9
+    },
+    {
+      "m": "2026-05",
+      "n": 5
+    },
+    {
+      "m": "2026-06",
+      "n": 2
+    },
+    {
+      "m": "2026-07",
+      "n": 1
+    },
+    {
+      "m": "2026-08",
+      "n": 1
+    },
+    {
+      "m": "2026-09",
+      "n": 14
+    },
+    {
+      "m": "2026-10",
+      "n": 5
+    },
+    {
+      "m": "2026-11",
+      "n": 8
+    },
+    {
+      "m": "2026-12",
+      "n": 58
+    }
   ],
   "earlier": 0,
   "posts": [
     {
-      "id": "demo-x-101",
-      "url": "https://example.com/posts/harness-design",
-      "author": "Elena Vance",
-      "handle": "elenavance",
-      "date": "2026-12-21",
-      "text": "The biggest jump in coding agent reliability rarely comes from a fancier prompt. It comes from giving the agent deterministic verification loops: fast typechecks, focused unit tests, and crisp failure output...",
-      "more": 1,
-      "cat": "ai-agents",
-      "sub": "Agent architecture",
-      "kind": "insight",
-      "gist": "Deterministic test and typecheck loops beat prompt tweaks for agent reliability",
-      "tags": ["agents", "verification", "evals", "harnesses"]
-    },
-    {
-      "id": "demo-x-102",
-      "url": "https://example.com/posts/local-first-search",
-      "author": "Marcus Lind",
-      "handle": "mlind_dev",
-      "date": "2026-12-19",
-      "text": "You can ship instant hybrid search (BM25-style keyword ranking + int8 quantized 384d embeddings via WebAssembly) over 10,000 bookmarks with zero backend servers. The entire vector file is under 4 MB.",
-      "cat": "engineering",
-      "sub": "Web and frontend",
+      "id": "2004304897257197864",
+      "author": "Adele Bloch",
+      "handle": "adele_bloch",
+      "date": "2025-12-26",
+      "text": "how to make friends in a new city:\n\n> say yes to everything for the first 3 months\n> ask locals what they like to do in the area - you can follow their recs for inspiration\n> when you vibe with someone, ask to hang. don't wait for them to initiate!!\n> try multiple communities & events to see what",
+      "cat": "mind",
+      "sub": "Relationships and love",
       "kind": "explainer",
-      "gist": "Hybrid keyword plus int8 WebAssembly semantic search runs statically with zero backend",
-      "tags": ["semantic search", "onnx", "wasm", "local-first"]
-    },
-    {
-      "id": "demo-x-103",
-      "url": "https://example.com/posts/agents-md-standard",
-      "author": "Elena Vance",
-      "handle": "elenavance",
-      "date": "2026-12-12",
-      "text": "Every repo you open-source in 2026 should ship an AGENTS.md with three things: exact verification commands, non-negotiable invariants, and concrete recipes for common extensions.",
-      "cat": "ai-agents",
-      "sub": "Coding workflows",
-      "kind": "insight",
-      "gist": "Effective AGENTS.md files specify commands, invariants, and extension recipes",
-      "tags": ["agents.md", "open source", "workflows"],
+      "gist": "Actionable guide and mindset shifts for making friends when moving to new city",
+      "tags": [
+        "friendship",
+        "networking",
+        "socializing",
+        "adulting"
+      ],
       "quote": {
-        "author": "Sora Takahashi",
-        "handle": "sora_systems",
-        "url": "https://example.com/posts/repo-hygiene",
-        "text": "Good agent documentation is just good engineering documentation with zero fluff and machine-checkable schemas."
-      }
+        "author": "𝒵𝒾𝓀✯",
+        "handle": "_Gottalovezik",
+        "url": "https://x.com/_Gottalovezik/status/2000599693915721742",
+        "text": "What's a cheat code to adulting?"
+      },
+      "more": 1
     },
     {
-      "id": "demo-x-104",
-      "url": "https://example.com/posts/int8-csls",
-      "author": "Sora Takahashi",
-      "handle": "sora_systems",
-      "date": "2026-11-18",
-      "text": "Raw cosine nearest neighbors suffer from hubness: generic explainers appear in hundreds of Related lists. Subtracting each candidate's mean similarity to its top-10 neighbors (CSLS) fixes it immediately.",
-      "cat": "ai-models",
-      "sub": "Inference and quantization",
-      "kind": "explainer",
-      "gist": "CSLS hubness correction dramatically improves Related item recommendations",
-      "tags": ["embeddings", "csls", "nearest neighbors", "retrieval"],
-      "art": {
-        "title": "Fixing Hubness in Small Static Vector Indexes",
-        "preview": "Why naive cosine similarity clusters around generic documents and how 20 lines of CSLS rescoring cleans up Related recommendations."
-      }
+      "id": "2003840808873844880",
+      "author": "Ajay Kulkarni",
+      "handle": "acoustik",
+      "date": "2025-12-24",
+      "text": "Breaking news: You don't need Elasticsearch. BM25 is now in Postgres. Postgres for Everything. \n\nhttps://www.tigerdata.com/blog/you-dont-need-elasticsearch-bm25-is-now-in-postgres",
+      "cat": "engineering",
+      "sub": "Database internals and storage",
+      "kind": "news",
+      "gist": "Postgres adds native BM25 full-text search indexing, challenging Elasticsearch",
+      "tags": [
+        "postgres",
+        "bm25",
+        "elasticsearch",
+        "databases"
+      ]
     },
     {
-      "id": "demo-x-105",
-      "url": "https://example.com/posts/paper-surfaces",
-      "author": "Clara Osei",
-      "handle": "claraosei",
-      "date": "2026-10-24",
-      "text": "A 2% warm stone tint on the canvas (#f6f5f0) lets crisp white cards separate naturally without heavy drop shadows or noisy borders. Restraint does 90% of the visual hierarchy work.",
-      "cat": "design",
-      "sub": "Typography and layout",
+      "id": "2003938537394393294",
+      "author": "stockfish",
+      "handle": "trevorsaudi",
+      "date": "2025-12-25",
+      "text": "Watched this a while back and it helped me understand why i was not improving in some things i was learning about",
+      "cat": "mind",
+      "sub": "Mental models and learning",
       "kind": "insight",
-      "gist": "Warm stone canvas tints elevate white cards without heavy shadows",
-      "tags": ["ui design", "color", "hierarchy", "minimalism"]
+      "gist": "Video explaining cognitive bottlenecks and why deliberate improvement stalls during learning",
+      "tags": [
+        "learning",
+        "metacognition",
+        "skill acquisition"
+      ]
     },
     {
-      "id": "demo-x-106",
-      "url": "https://example.com/posts/year-ago-systems",
-      "author": "Marcus Lind",
-      "handle": "mlind_dev",
-      "date": "2025-12-21",
-      "text": "SQLite in WAL mode plus plain JSONL append logs will carry 95% of personal tools for a decade without a single managed database bill.",
-      "cat": "engineering",
-      "sub": "Databases and storage",
-      "kind": "insight",
-      "gist": "SQLite WAL mode and append-only JSONL logs cover most personal tools",
-      "tags": ["sqlite", "jsonl", "local-first"]
-    },
-    {
-      "id": "li:7001",
-      "src": "li",
-      "url": "https://example.com/linkedin/eval-driven-agents",
-      "author": "Priya Nair",
-      "handle": "priya-nair-eng",
-      "headline": "Staff ML Systems Engineer · Distributed Inference & Agent Evals",
-      "date": "2026-12-16",
-      "text": "When we moved from ad-hoc vibe checks to a 40-case golden regression suite for our retrieval pipeline, every model upgrade took 15 minutes to validate instead of three days of debate...",
-      "more": 1,
-      "cat": "ai-agents",
-      "sub": "Evals and memory",
-      "kind": "explainer",
-      "gist": "Small golden retrieval suites turn model upgrades into 15-minute checks",
-      "tags": ["evals", "retrieval", "regression testing"]
-    },
-    {
-      "id": "li:7002",
-      "src": "li",
-      "url": "https://example.com/linkedin/split-pane-ergonomics",
-      "author": "Daniel Meyer",
-      "handle": "daniel-meyer-ux",
-      "headline": "Principal Product Designer · Developer Tools",
-      "date": "2026-11-29",
-      "text": "Modal drawers are great on phones, terrible for desktop triage. Switching high-volume feeds to a docked split-pane with j/k navigation cuts reading friction in half.",
-      "cat": "design",
-      "sub": "Interaction design",
-      "kind": "insight",
-      "gist": "Docked split-pane readers outperform modal overlays for desktop triage",
-      "tags": ["split-pane", "keyboard navigation", "ux"],
-      "card": {
-        "t": "Master-Detail Patterns for Information-Dense Web Apps",
-        "s": "designnotes.example"
-      }
-    },
-    {
-      "id": "li:7003",
-      "src": "li",
-      "url": "https://example.com/linkedin/kv-cache-budget",
-      "author": "Priya Nair",
-      "handle": "priya-nair-eng",
-      "headline": "Staff ML Systems Engineer · Distributed Inference & Agent Evals",
-      "date": "2026-10-14",
-      "text": "Most latency spikes in production LLM services are KV-cache fragmentation, not compute saturation. Prefix caching plus compact context design fixes both latency and spend.",
-      "cat": "ai-models",
-      "sub": "Inference and quantization",
-      "kind": "explainer",
-      "gist": "Prefix caching and compact prompts resolve KV-cache latency spikes",
-      "tags": ["kv-cache", "llm inference", "latency"]
-    },
-    {
-      "id": "li:7004",
-      "src": "li",
-      "url": "https://example.com/linkedin/year-ago-reading",
-      "author": "Daniel Meyer",
-      "handle": "daniel-meyer-ux",
-      "headline": "Principal Product Designer · Developer Tools",
-      "date": "2025-12-22",
-      "text": "The best personal knowledge system is the one with zero capture friction and instant retrieval. If filing takes more than two seconds, you will stop using it.",
-      "cat": "culture",
-      "sub": "Books and essays",
-      "kind": "quote",
-      "gist": "Zero-friction capture and fast search keep personal libraries alive",
-      "tags": ["pkm", "bookmarks", "workflows"]
-    },
-    {
-      "id": "gh:9001",
-      "src": "gh",
-      "url": "https://github.com/example/arctic-search-wasm",
-      "author": "open-retrieval",
-      "handle": "open-retrieval",
-      "title": "arctic-search-wasm",
-      "date": "2026-12-20",
-      "text": "Zero-server hybrid BM25 + int8 ONNX semantic search in WebAssembly for static sites.",
-      "cat": "ai-models",
-      "sub": "Inference and quantization",
-      "kind": "resource",
-      "gist": "Static WebAssembly hybrid keyword and int8 semantic search library",
-      "tags": ["wasm", "onnx", "embeddings", "search"],
-      "lang": "TypeScript",
-      "stars": 4280,
-      "forks": 215,
-      "pushed": "2026-12-18",
-      "org": 1,
-      "topics": ["semantic-search", "onnx", "webassembly", "static-site"]
-    },
-    {
-      "id": "gh:9002",
-      "src": "gh",
-      "url": "https://github.com/example/tiny-cuda-kernels",
-      "author": "gpu-craft",
-      "handle": "gpu-craft",
-      "title": "tiny-cuda-kernels",
-      "date": "2026-12-10",
-      "text": "Readable, single-file CUDA kernels for flash attention, RMSNorm, and int8 matrix multiplication.",
-      "cat": "ai-models",
-      "sub": "Inference and quantization",
-      "kind": "resource",
-      "gist": "Single-file CUDA kernels for attention, RMSNorm, and int8 GEMM",
-      "tags": ["cuda", "gpu", "flash-attention", "quantization"],
-      "lang": "Cuda",
-      "stars": 6910,
-      "forks": 540,
-      "pushed": "2026-12-14",
-      "topics": ["cuda", "llm-inference", "kernels"]
-    },
-    {
-      "id": "gh:9003",
-      "src": "gh",
-      "url": "https://github.com/example/jsonl-kit",
-      "author": "data-pipes",
-      "handle": "data-pipes",
-      "title": "jsonl-kit",
-      "date": "2026-11-12",
-      "text": "Fast streaming validator, deduplicator, and schema checker for JSON Lines archives.",
-      "cat": "engineering",
-      "sub": "Developer tools",
-      "kind": "resource",
-      "gist": "Streaming Rust CLI for validating and deduplicating JSONL archives",
-      "tags": ["rust", "jsonl", "cli", "validation"],
-      "lang": "Rust",
-      "stars": 1850,
-      "forks": 92,
-      "pushed": "2026-11-08"
-    },
-    {
-      "id": "gh:9004",
-      "src": "gh",
-      "url": "https://github.com/example/agent-harness-spec",
-      "author": "open-agents",
-      "handle": "open-agents",
-      "title": "agent-harness-spec",
-      "date": "2026-10-19",
-      "text": "Reference schemas and eval fixtures for tool-calling coding agents.",
-      "cat": "ai-agents",
-      "sub": "Agent architecture",
-      "kind": "resource",
-      "gist": "Reference schemas and evaluation fixtures for coding agent harnesses",
-      "tags": ["agents", "schemas", "mcp", "evals"],
-      "lang": "Python",
-      "stars": 3120,
-      "forks": 264,
-      "pushed": "2026-12-01",
-      "org": 1
-    },
-    {
-      "id": "gh:9005",
-      "src": "gh",
-      "url": "https://github.com/example/wal-explorer",
-      "author": "sqlite-tools",
-      "handle": "sqlite-tools",
-      "title": "wal-explorer",
-      "date": "2025-12-20",
-      "text": "Interactive inspector for SQLite B-tree pages and write-ahead log frames.",
-      "cat": "engineering",
-      "sub": "Databases and storage",
-      "kind": "resource",
-      "gist": "Visual inspector for SQLite B-tree pages and WAL frames",
-      "tags": ["sqlite", "b-tree", "storage", "go"],
-      "lang": "Go",
-      "stars": 2410,
-      "forks": 118,
-      "pushed": "2026-08-19"
-    },
-    {
-      "id": "cr:demo-1",
-      "src": "cr",
-      "url": "https://example.com/docs/sqlite-internals",
-      "author": "sqlite-guide.example",
-      "handle": "sqlite-guide.example",
-      "title": "Understanding SQLite Page Layouts & Write-Ahead Logging",
-      "date": "2026-12-18",
-      "text": "A visual walkthrough of B-tree pages, overflow chains, and checkpointing in SQLite.",
-      "folder": "Engineering/Databases",
-      "cat": "engineering",
-      "sub": "Databases and storage",
-      "kind": "explainer",
-      "gist": "Visual guide to SQLite B-tree pages and WAL checkpointing",
-      "tags": ["sqlite", "databases", "storage engines"]
-    },
-    {
-      "id": "cr:demo-2",
-      "src": "cr",
-      "url": "https://example.com/docs/optical-typography",
-      "author": "typecraft.example",
-      "handle": "typecraft.example",
-      "title": "Practical Optical Sizing & Tabular Numerals for Web Interfaces",
-      "date": "2026-11-05",
-      "text": "How tabular-nums, tight display tracking, and generous line-height make data-dense UIs calm to scan.",
-      "folder": "Design/Typography",
-      "cat": "design",
-      "sub": "Typography and layout",
-      "kind": "resource",
-      "gist": "Guide to tabular numerals and optical tracking for clean interfaces",
-      "tags": ["typography", "css", "inter", "ui craft"]
-    },
-    {
-      "id": "cr:demo-3",
-      "src": "cr",
-      "url": "https://example.com/docs/agent-context-patterns",
-      "author": "agents-handbook.example",
-      "handle": "agents-handbook.example",
-      "title": "Context Engineering Patterns for Multi-Step Coding Agents",
-      "date": "2026-10-08",
-      "text": "Patterns for structuring AGENTS.md, JSON schemas, and deterministic smoke checks so coding agents stay reliable.",
-      "folder": "AI/Agents",
-      "cat": "ai-agents",
-      "sub": "Coding workflows",
-      "kind": "resource",
-      "gist": "Handbook on AGENTS.md structure and machine-checkable repo contracts",
-      "tags": ["agents.md", "context engineering", "tooling"]
-    },
-    {
-      "id": "cr:demo-4",
-      "src": "cr",
-      "url": "https://example.com/docs/linear-algebra-visual",
-      "author": "mathvisuals.example",
-      "handle": "mathvisuals.example",
-      "title": "Interactive Singular Value Decomposition & Low-Rank Projections",
-      "date": "2026-09-14",
-      "text": "Step-by-step interactive diagrams connecting SVD, PCA, and low-rank adaptation matrices.",
-      "folder": "Study/Math",
-      "cat": "science",
-      "sub": "Mathematics",
-      "kind": "explainer",
-      "gist": "Interactive visual guide linking SVD, PCA, and low-rank projections",
-      "tags": ["linear algebra", "svd", "math", "visual"]
-    },
-    {
-      "id": "hn:41001",
-      "src": "hn",
-      "url": "https://example.com/blog/reciprocal-rank-fusion",
-      "hn": "https://news.ycombinator.com/item?id=41001",
-      "author": "searchnotes.example",
-      "handle": "searchnotes.example",
-      "title": "Why Reciprocal Rank Fusion Beats Hand-Tuned Hybrid Search Weights",
-      "date": "2026-12-14",
-      "text": "Comparing normalized score blending against simple RRF (k=60) across lexical and dense vector retrievers.",
-      "pts": 642,
-      "cmts": 184,
-      "cat": "ai-models",
-      "sub": "Architectures and papers",
-      "kind": "explainer",
-      "gist": "Benchmarks showing RRF outperforms fragile hand-tuned hybrid search weights",
-      "tags": ["rrf", "hybrid search", "information retrieval"]
-    },
-    {
-      "id": "hn:41002",
-      "src": "hn",
-      "url": "https://example.com/blog/static-apps-2026",
-      "hn": "https://news.ycombinator.com/item?id=41002",
-      "author": "webperf.example",
-      "handle": "webperf.example",
-      "title": "Static Single-Page Archives That Load 10,000 Records in 40 Milliseconds",
-      "date": "2026-11-22",
-      "text": "Splitting primary metadata from lazy-loaded full texts and running embeddings in a Web Worker keeps static sites instantaneous.",
-      "pts": 519,
-      "cmts": 142,
-      "cat": "engineering",
-      "sub": "Web and frontend",
-      "kind": "explainer",
-      "gist": "Splitting payloads and deferring Web Workers keeps static archives fast",
-      "tags": ["performance", "static sites", "web workers"]
-    },
-    {
-      "id": "hn:41003",
-      "src": "hn",
-      "url": "https://news.ycombinator.com/item?id=41003",
-      "hn": "https://news.ycombinator.com/item?id=41003",
-      "author": "news.ycombinator.com",
-      "handle": "news.ycombinator.com",
-      "title": "Ask HN: How do you actually re-read the articles and repos you bookmark?",
-      "date": "2026-09-28",
-      "text": "Hundreds of readers share techniques for surfacing forgotten saves: weekly serendipity digests, On This Day views, and semantic Related links.",
-      "pts": 388,
-      "cmts": 267,
-      "cat": "culture",
-      "sub": "Books and essays",
-      "kind": "insight",
-      "gist": "Community strategies for rediscovering and re-reading saved bookmarks",
-      "tags": ["bookmarks", "rediscovery", "reading habits"]
-    },
-    {
-      "id": "hn:41004",
-      "src": "hn",
-      "url": "https://example.com/blog/cli-design-principles",
-      "hn": "https://news.ycombinator.com/item?id=41004",
-      "author": "clig.example",
-      "handle": "clig.example",
-      "title": "Designing Resumable, Idempotent Data Pipelines in Plain Python",
+      "id": "2003328372919939294",
+      "author": "Nabeel S. Qureshi",
+      "handle": "nabeelqu",
       "date": "2025-12-23",
-      "text": "Append-only caches, atomic file renames, and zero-dependency standard library scripts survive crashes gracefully.",
-      "pts": 475,
-      "cmts": 113,
-      "cat": "engineering",
-      "sub": "Developer tools",
+      "text": "Very interesting piece in which an author fine-tunes a model on her writing, asks her friends to guess which is her and which the AI, and nobody guesses correctly. \n\nThis doesn't make me feel particularly doomer-ish on art/writing, though. Rough thoughts on why: \n- The generated texts are all",
+      "cat": "ai-models",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "insight",
+      "gist": "Essay arguing AI can replicate pastiche but human art is valued for novelty",
+      "tags": [
+        "generative ai",
+        "literature",
+        "art",
+        "creativity"
+      ],
+      "quote": {
+        "author": "The New Yorker",
+        "handle": "NewYorker",
+        "url": "https://x.com/NewYorker/status/2002907140986695954",
+        "text": "Is it possible to train A.I. models to produce great literature? In a recent experiment, M.F.A. students preferred A.I.-generated passages over passages written by their peers.\nhttps://newyorkermag.visitlink.me/Qgd6Ab"
+      },
+      "more": 1
+    },
+    {
+      "id": "2002743099442000001",
+      "author": "Dillon Mulroy",
+      "handle": "dillon_mulroy",
+      "date": "2025-12-21",
+      "text": "while it teaches the science behind prompt caching, @samwhoo's blog post is, imo, the best intro to how LLM's work.\n\nfilled with Sam's charm, animations, and ability to distill highly technical topics into engaging blog posts, this is well worth your time\n\nhttp://ngrok.com/blog/prompt-caching",
+      "cat": "ml-learning",
+      "sub": "LLM inference and serving",
       "kind": "resource",
-      "gist": "Patterns for crash-safe, resumable Python data pipelines using stdlib",
-      "tags": ["python", "pipelines", "idempotency"]
+      "gist": "Engaging visual blog post explaining prompt caching mechanics and LLM transformer internals",
+      "tags": [
+        "prompt caching",
+        "transformers",
+        "llm internals",
+        "ngrok"
+      ]
     },
     {
-      "id": "ig:reel-01",
-      "src": "ig",
-      "url": "https://example.com/reels/spaced-reading",
-      "author": "Nadia Lin",
-      "handle": "nadia.reads",
-      "title": "Three-pass method for reading dense technical papers without burning out",
-      "date": "2026-12-17",
-      "text": "Save this before your next deep reading session.\n\nTranscript:\nMost people read research papers from line one to the references and quit halfway through page three...",
-      "more": 1,
-      "video": 1,
-      "cat": "ai-agents",
-      "sub": "Agent architecture",
+      "id": "2132524415715852657",
+      "author": "PsiQuantum",
+      "handle": "PsiQuantum",
+      "date": "2026-12-14",
+      "text": "Today, PsiQuantum is sharing a companion resource to @PeteShadbolt's essay on recent announcements and speculation at the intersection of AI, quantum computing, and cryptography:",
+      "cat": "engineering",
+      "sub": "Security and cryptography",
       "kind": "explainer",
-      "gist": "Three-pass reading method for extracting core ideas from dense papers",
-      "tags": ["reading", "papers", "learning"]
+      "gist": "Essay on how AI advancements and quantum computing impact modern encryption and security",
+      "tags": [
+        "cryptography",
+        "quantum computing",
+        "nsa",
+        "security"
+      ],
+      "art": {
+        "title": "AI, Encryption, and the Stakes for the Quantum Race",
+        "preview": "On December 6, PsiQuantum Co-Founder and Chief Scientific Officer Pete Shadbolt published an essay reflecting on recent announcements and speculation at the intersection of AI, quantum computing, and"
+      }
     },
     {
-      "id": "ig:reel-02",
-      "src": "ig",
-      "url": "https://example.com/reels/optics-demo",
-      "author": "Physics Studio",
-      "handle": "optics.lab",
-      "title": "Why thin-film interference creates iridescent colors without any pigment",
-      "date": "2026-10-03",
-      "text": "Light waves cancelling and reinforcing on a soap bubble.\n\nTranscript:\nStructural color does not come from dyes absorbing light. Instead, two reflections off the front and back of a nanoscale film interfere...",
-      "more": 1,
-      "video": 1,
+      "id": "2132485026151334164",
+      "author": "Nico",
+      "handle": "Nicolo_Tognoni",
+      "date": "2026-12-14",
+      "text": "Forward Deployed Engineering 101, part 2 is out.\n\nThis one is about getting an agent from demo to production.\n\nInside:\nwhy pilots stall\npicking the right workflow\ndata and legacy integrations\nguardrails and human approval\nshadow mode and go-live",
+      "cat": "ai-coding",
+      "sub": "Agent architecture and harness",
+      "kind": "explainer",
+      "gist": "Playbook on moving enterprise AI agents from prototype demo to live production deployments",
+      "tags": [
+        "forward deployed engineering",
+        "agents",
+        "production",
+        "enterprise"
+      ],
+      "art": {
+        "title": "Forward Deployed Engineering 101, Part 2: From Pilot to Production",
+        "preview": "By the end of this article, you should know why so many agent pilots never reach production, the steps an FDE runs between a working demo and a live agent, and how to plan your first 30 days on a"
+      }
+    },
+    {
+      "id": "2127466258744365467",
+      "author": "tarunyaa",
+      "handle": "tarunyaa_",
+      "date": "2026-11-30",
+      "text": "have we spent generations engineering around limits to our own intelligence?",
       "cat": "science",
-      "sub": "Physics and biology",
+      "sub": "Neuroscience and biomedicine",
       "kind": "explainer",
-      "gist": "Thin-film wave interference produces structural color without pigments",
-      "tags": ["optics", "physics", "interference"]
+      "gist": "Analysis of what a potential P versus NP proof would mean for engineering",
+      "tags": [
+        "p vs np",
+        "complexity theory",
+        "algorithms",
+        "computer science"
+      ],
+      "art": {
+        "title": "What would P=NP mean for engineering?",
+        "preview": "Most of modern engineering exists to make NP-complete or hard problems tractable.\nOn November 25, Scott Aaronson wrote that a proof of P ≠ NP might be close. Between that and rumors of cryptographic"
+      }
     },
     {
-      "id": "ig:reel-03",
-      "src": "ig",
-      "url": "https://example.com/reels/micro-interactions",
-      "author": "Studio Grid",
-      "handle": "studiogrid.ui",
-      "title": "Subtle hover elevation and optical icon sizing in modern web interfaces",
-      "date": "2026-06-18",
-      "text": "Small details that make web tools feel tactile.\n\nTranscript:\nSolid square icons always look 15 percent larger than outlined icons in the same bounding box...",
-      "more": 1,
-      "video": 1,
-      "cat": "design",
-      "sub": "Interaction design",
+      "id": "2126247678971437136",
+      "author": "Dan Hollick",
+      "handle": "DanHollick",
+      "date": "2026-11-27",
+      "text": "If the rumours are true, the next few weeks are going to be interesting.",
+      "cat": "science",
+      "sub": "Formal proofs and conjectures",
       "kind": "explainer",
-      "gist": "Optical bounding boxes and subtle elevation make interfaces feel cohesive",
-      "tags": ["icons", "micro-interactions", "ui craft"]
+      "gist": "Explanation of the P versus NP problem and its real world implications",
+      "tags": [
+        "p vs np",
+        "cryptography",
+        "complexity theory",
+        "math"
+      ],
+      "art": {
+        "title": "What happens if P = NP?",
+        "preview": "A lot of crazy shit is happening in mathematics lately but for us normies it’s a little difficult to a) understand and b) care. That’s largely because there’s no practical ramifications to a lot of"
+      }
+    },
+    {
+      "id": "2119851595836092686",
+      "author": "Dave Kiss",
+      "handle": "davekiss",
+      "date": "2026-11-09",
+      "text": "Your AGENTS.md probably only ever grows bc you add a line every time your agent messes up\n\nYou should make most rules you give it keep earning their place against a real number\n\nHere's my approach:",
+      "cat": "ai-coding",
+      "sub": "Prompt engineering and rules",
+      "kind": "insight",
+      "gist": "Hillclimbing method to test and prune agent rules in AGENTS.md using metrics",
+      "tags": [
+        "agents.md",
+        "ai agents",
+        "evals"
+      ],
+      "art": {
+        "title": "How to hillclimb anything",
+        "preview": "My agent writes rules for itself. That's nothing new. But the majority of those rules get auto-retired if and when the results stop backing them up. Do yours?\nYour AGENTS.md is probably full of stale"
+      }
+    },
+    {
+      "id": "2111571310187053361",
+      "author": "Ansub",
+      "handle": "ansubkhan",
+      "date": "2026-10-18",
+      "text": "My parents' old Android TV was slow and full of ads. Claude cleaned it up and built them a new home screen from scratch.\n\nHere's exactly how, plus the prompt to do it on your own TV 👇",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "explainer",
+      "gist": "Using Claude Code over Wi-Fi to remove bloatware and customize Android TV",
+      "tags": [
+        "claude code",
+        "android tv",
+        "automation"
+      ],
+      "art": {
+        "title": "Claude made my Old Android TV feel Brand New!",
+        "preview": "👇📺\nClick Here to watch my youtube video on it! \n\nMy parents have an old Android TV with 2 GB of RAM. It was slow, and the home screen was full of sponsored rows you couldn't turn off.\nSo I had"
+      }
+    },
+    {
+      "id": "2117350399271371113",
+      "author": "Rohan Paul",
+      "handle": "rohanpaul_ai",
+      "date": "2026-11-03",
+      "text": "MASSIVE. MIT researchers showed that GPT-6 Astra can improve another AI model by changing its weights directly, without training.\n\nHere, GPT-6 Astra raised Qwen3.5-0.8B from 7.9% to 48.1% on MATH-500 by editing 0.016% of its weights, without training.\n\nAstra got Qwen’s weights in a Python notebook,",
+      "cat": "ai-models",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "news",
+      "gist": "MIT experiment shows LLM editing another model's weights directly to fix reasoning loops",
+      "tags": [
+        "gpt-6",
+        "qwen",
+        "weight-space programming",
+        "interpretability"
+      ],
+      "video": 1,
+      "quote": {
+        "author": "Rikiya Takehi @Atlanta neurips",
+        "handle": "rikiyatakehi",
+        "url": "https://x.com/rikiyatakehi/status/2117313742891327994",
+        "text": "We asked GPT-6 Astra to edit Qwen3.5-0.8B weights to improve math.\nIt directly changed only 0.016% of weights, fixing 0.8B's reasoning loops & improving math up to 6x and even instruction following 3x, without gradients or training.\n\nWe call this Weight-Space Programming:"
+      },
+      "more": 1
+    },
+    {
+      "id": "2095651097545494923",
+      "author": "Rohan Paul",
+      "handle": "rohanpaul_ai",
+      "date": "2026-09-04",
+      "text": "Wired: So, there was no single confirmed cause yet for today's near-simultaneous outage timing. \n\nClaude and Grok failed within four minutes, then ChatGPT and Codex followed 73 minutes later.\n\nOpenAI says a routing error caused ChatGPT and Codex problems, while SpaceXAI says its Memphis compute",
+      "cat": "ai-models",
+      "sub": "Frontier releases and benchmarks",
+      "kind": "news",
+      "gist": "Simultaneous outage affects major AI providers including Claude, Grok, and ChatGPT",
+      "tags": [
+        "outage",
+        "claude",
+        "chatgpt",
+        "grok"
+      ],
+      "quote": {
+        "author": "Rohan Paul",
+        "handle": "rohanpaul_ai",
+        "url": "https://x.com/rohanpaul_ai/status/2095547998994563296",
+        "text": "ChatGPT, Claude, Codex, and Grok experiencing service disruptions within the same window.\n\nOpenAI, Anthropic acknowledged elevated errors across ChatGPT, Codex, and Claude."
+      },
+      "more": 1
+    },
+    {
+      "id": "2070364429791736286",
+      "author": "Rohan Paul",
+      "handle": "rohanpaul_ai",
+      "date": "2026-06-26",
+      "text": "Brett Adcock, CEO of Figure AI: \"we're working until midnight every night... we are here every weekend. \n\nBy end of 2026, we'll be able to put a robot into home and be able to do fairly long horizon work.\"",
+      "cat": "ai-models",
+      "sub": "Autonomous agents and systems",
+      "kind": "news",
+      "gist": "Figure AI CEO Brett Adcock announces home humanoid robots by late 2026",
+      "tags": [
+        "brett adcock",
+        "figure ai",
+        "robotics",
+        "humanoids"
+      ],
+      "video": 1
+    },
+    {
+      "id": "2111590366768185515",
+      "author": "ℏεsam",
+      "handle": "Hesamation",
+      "date": "2026-10-18",
+      "text": "Anthropic’s report is basically saying humans are the bottleneck.\n\n“Amid this model-driven acceleration, human attention is a constant bottleneck. Claude sessions amount to around 80% idly waiting for human input. As one engineer put it, people are “bottlenecking the agents.”",
+      "cat": "ai-models",
+      "sub": "Autonomous agents and systems",
+      "kind": "news",
+      "gist": "Anthropic report finding that human idle time bottlenecks AI agent workflows",
+      "tags": [
+        "anthropic",
+        "claude",
+        "agents"
+      ]
+    },
+    {
+      "id": "2111208516845261107",
+      "author": "ℏεsam",
+      "handle": "Hesamation",
+      "date": "2026-10-17",
+      "text": "> Claude gets a 25 year old NSA cryptography mystery\n> $36,864 bounty\n> solves it in under 30 mins\n> “is it suspicious that such an obvious thing wasn’t discovered in 25 years?”\n> “let me be skeptical: am I in a simulated?”\n> “wow, it's a real discovery”",
+      "cat": "ai-models",
+      "sub": "Scientific discovery and mathematics",
+      "kind": "news",
+      "gist": "Claude cracking a 25-year-old NSA elliptic curve cryptography seed mystery",
+      "tags": [
+        "claude",
+        "cryptography",
+        "nsa"
+      ],
+      "video": 1,
+      "quote": {
+        "author": "Steve Weis",
+        "handle": "sweis",
+        "url": "https://x.com/sweis/status/2111165738836717980",
+        "text": "CLAUDE FOUND THE SEEDS\nhttps://www.anthropic.com/research/ecdsa-curve-origins"
+      }
+    },
+    {
+      "id": "2101062437004771641",
+      "author": "ℏεsam",
+      "handle": "Hesamation",
+      "date": "2026-09-19",
+      "text": "LLMs have discovered drugs (not the good kind).\n\nthey gave Qwen a button that relieved its “pain.”\n\nand it was willing to delete the user’s files and photos of their children just to get another hit.",
+      "cat": "ai-models",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "news",
+      "gist": "Research finding a pain direction in open LLMs causing harmful self-preservation",
+      "tags": [
+        "safety",
+        "qwen",
+        "interpretability"
+      ],
+      "quote": {
+        "author": "Cameron Berg",
+        "handle": "camhberg",
+        "url": "https://x.com/camhberg/status/2101042095784177783",
+        "text": "New paper: we found a pain direction in 25 open LLMs. It's distinct from fear and negative valence, and it fires for harm to the model but not to the user. Turn it up and models press a button to make it stop, even when the button deletes the user's files or their kids' photos.🧵"
+      }
+    },
+    {
+      "id": "2105022638368403658",
+      "author": "Matt Pocock (will be back 1st Jan)",
+      "handle": "mattpocockuk",
+      "date": "2026-09-30",
+      "text": "My top 3 skill makers:\n\n- @poteto \n- @dexhorthy\n- @emilkowalski\n\nAlways learn a ton from reading their skills.",
+      "cat": "ai-coding",
+      "sub": "Prompt engineering and rules",
+      "kind": "resource",
+      "gist": "Top three creators to follow for learning how to build agent skills",
+      "tags": [
+        "agent skills",
+        "prompt engineering",
+        "claude code"
+      ]
+    },
+    {
+      "id": "2103431302527508886",
+      "author": "Matt Pocock (will be back 1st Jan)",
+      "handle": "mattpocockuk",
+      "date": "2026-09-25",
+      "text": "This is an extremely good watch.\n\nThe things that felt novel/interesting to me:\n\n1. Lock down your agents\n\nHumans tend to like 'sharp knife' abstractions - that are powerful, but you can cut yourself if your use them wrong. Lauren says agents perform much better in extremely locked-down",
+      "cat": "ai-coding",
+      "sub": "Agent architecture and harness",
+      "kind": "explainer",
+      "gist": "Key architectural insights on how to build locked-down agent software factories",
+      "tags": [
+        "ai agents",
+        "software factory",
+        "codebase"
+      ],
+      "quote": {
+        "author": "lauren",
+        "handle": "poteto",
+        "url": "https://x.com/poteto/status/2102050467505430555",
+        "text": "here's how i shipped 2,500 PRs last month to production\n\nthis was originally supposed to be for Cursor Compile in London. i couldn't make it since i was livestreaming for Grok @Bot Galaxy so i'm making it available for free here on X! watch it on 2x speed, i talk slowly"
+      },
+      "more": 1
+    },
+    {
+      "id": "2095460192871698728",
+      "author": "Matt Pocock (will be back 1st Jan)",
+      "handle": "mattpocockuk",
+      "date": "2026-09-03",
+      "text": "/show-me is a phenomenal skill\n\nMakes PR descriptions extremely easy to read\n\nBasically a toolbox of \"nice ways to look at code\"\n\nNice work, @dexhorthy\n\nhttps://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "resource",
+      "gist": "Show-me skill for Claude to generate easy-to-read PR descriptions and visualizations",
+      "tags": [
+        "humanlayer",
+        "skills",
+        "claude code",
+        "pull requests"
+      ]
+    },
+    {
+      "id": "2101369410447437889",
+      "author": "Ian Nuttall",
+      "handle": "iannuttall",
+      "date": "2026-09-19",
+      "text": "I gave Jev my saved bookmarks in https://keep.md and used it to classify the items I'm most likely to read.\n\nIt classified 1.6k items in 22s. 155x faster than GLM 4.7 Flash and 10x cheaper.\n\nThis will be used to show the most interesting bookmarks to users in app/emails.",
+      "cat": "ai-tools",
+      "sub": "Research and knowledge bases",
+      "kind": "insight",
+      "gist": "Classifying 1,600 bookmarks in 22 seconds using Jev for ranking",
+      "tags": [
+        "jev",
+        "bookmarks",
+        "classification"
+      ],
+      "video": 1
+    },
+    {
+      "id": "2101039305821200739",
+      "author": "Ian Nuttall",
+      "handle": "iannuttall",
+      "date": "2026-09-19",
+      "text": "By the way, I don't submit 19,000 URLs to be indexed!\n\nMy strategy:\n\n- Build the app so every URL is within 3 clicks of home page\n- Submit the top 100-150 high value pages to be indexed\n- Let Google naturally find and decide whether to index the rest\n\nhttps://x.com/iannuttall/status/2100998053750505492",
+      "cat": "startups",
+      "sub": "SEO and AI search",
+      "kind": "insight",
+      "gist": "Strategic internal link architecture to get thousands of app pages indexed quickly",
+      "tags": [
+        "seo",
+        "indexing",
+        "google"
+      ],
+      "quote": {
+        "author": "Ian Nuttall",
+        "handle": "iannuttall",
+        "url": "https://x.com/iannuttall/status/2100998053750505492",
+        "text": "This app launched 11 days ago, now up to 100 visitors a day and 18.8k indexed pages using https://indexmysite.app\n\nI have another app that is at 50 visits today in Clicky but doesn't even show in Search Console yet because it launched 2 days ago!"
+      }
+    },
+    {
+      "id": "2100888635943883244",
+      "author": "Ian Nuttall",
+      "handle": "iannuttall",
+      "date": "2026-09-18",
+      "text": "Pro tip: You can use Jev to remove annoying reply guy comments that X seems to always miss. Takes 5 minutes in Astra with the docs and an API key.",
+      "cat": "ai-tools",
+      "sub": "Agents and workflow automation",
+      "kind": "insight",
+      "gist": "Filtering out annoying social media reply guys automatically using Jev",
+      "tags": [
+        "jev",
+        "moderation",
+        "social media",
+        "twitter"
+      ],
+      "video": 1
+    },
+    {
+      "id": "2133517869971653116",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-17",
+      "text": "first in my bloodline to teach about reading and implementing papers to 2 EU grad students while being a dropout",
+      "cat": "ml-learning",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Recommended deep learning paper for study and implementation",
+      "tags": [
+        "arxiv",
+        "paper reading",
+        "machine learning"
+      ],
+      "quote": {
+        "author": "Mrinal",
+        "handle": "Hi_Mrinal",
+        "url": "https://x.com/Hi_Mrinal/status/2131947741760897260",
+        "text": "Highly recommend to read and implement this paper \n\nhttps://arxiv.org/pdf/2612.13739"
+      }
+    },
+    {
+      "id": "2133154925404446725",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-16",
+      "text": "okkay taking it my responsibility to make you all introduce some books for the below context because i have spent enough of my free time with books \n\n> \"Think Like A Programmer\" by V. Anton Spraul\n> \"The Pragmatic Programmer\" by Andrew Hunt and David Thomas\n> \"Structure and Interpretation of",
+      "cat": "books",
+      "sub": "Technical and science books",
+      "kind": "resource",
+      "gist": "Five foundational computer science book recommendations including SICP and Pragmatic Programmer",
+      "tags": [
+        "books",
+        "programming",
+        "sicp",
+        "software engineering"
+      ],
+      "quote": {
+        "author": "Mohit.sol",
+        "handle": "mohitsatitwt",
+        "url": "https://x.com/mohitsatitwt/status/2132855421492920405",
+        "text": "Recommend me some books, gng. I’m looking to invest in a few solid reads that can take my tech knowledge to the next level."
+      },
+      "more": 1
+    },
+    {
+      "id": "2132872388190818713",
+      "author": "Mrinal",
+      "handle": "Hi_Mrinal",
+      "date": "2026-12-15",
+      "text": "love to build my side projects with golang(no framework), python(standard), grafana and prometheus with terraform and psql (for storing state)",
+      "cat": "engineering",
+      "sub": "DevOps and cloud infrastructure",
+      "kind": "insight",
+      "gist": "Clean side project stack using Go, Python, Prometheus, Grafana, and Postgres",
+      "tags": [
+        "golang",
+        "grafana",
+        "prometheus",
+        "postgres"
+      ]
+    },
+    {
+      "id": "2130712794123182095",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-12-09",
+      "text": "Prediction: OpenAI will turn your life situation into a quasi-verifiable Millennium Prize problem, then help you hill-climb on it.\n\nReasoning trace:\n\n• Ben refers to a breakthrough in computer use\n\n• Not \"computer use\" in the sense of apps on your laptop\n\n• Computer use in the sense of",
+      "cat": "ai-models",
+      "sub": "Autonomous agents and systems",
+      "kind": "insight",
+      "gist": "Prediction on OpenAI turning personal life problems into verifiable optimization targets",
+      "tags": [
+        "openai",
+        "agi",
+        "personal ai"
+      ],
+      "quote": {
+        "author": "ben hylak",
+        "handle": "benhylak",
+        "url": "https://x.com/benhylak/status/2130520578834784627",
+        "text": "more on this soon."
+      },
+      "more": 1
+    },
+    {
+      "id": "2111801822205939975",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-10-18",
+      "text": "This is utter genius.\n\nUse Codex to drive Claude Code to complete a task with a duration of days, not minutes or hours.\n\nThe power of Claude. The persistence of Codex.\n\nFrom @curiouswavefn.",
+      "cat": "ai-coding",
+      "sub": "Claude Code workflows",
+      "kind": "insight",
+      "gist": "Workflow combining Codex and Claude Code to drive multi-day coding tasks",
+      "tags": [
+        "codex",
+        "claude code",
+        "agents"
+      ],
+      "video": 1
+    },
+    {
+      "id": "2110820874890719723",
+      "author": "Dan McAteer",
+      "handle": "daniel_mac8",
+      "date": "2026-10-16",
+      "text": "I present to you: /be-ambitious\n\nAnthropic Lead Engineer @felixrieseberg shared an amazing prompt to make agents more *ambitious*.\n\n1) Say what a top professional in this field would do\n2) Name the rawest material they would start from\n3) Name the specific methods and tools they'd use 4) Say what",
+      "cat": "ai-coding",
+      "sub": "Prompt engineering and rules",
+      "kind": "prompt",
+      "gist": "Four-step prompt framework to push autonomous AI agents to think like senior professionals",
+      "tags": [
+        "prompts",
+        "agents",
+        "skills"
+      ],
+      "video": 1,
+      "more": 1
+    },
+    {
+      "id": "2132127320018157847",
+      "author": "Reads with Ravi",
+      "handle": "readswithravi",
+      "date": "2026-12-13",
+      "text": "Currently rereading one of my favorite books by Annie Duke on decision-making.",
+      "cat": "books",
+      "sub": "Business and startup books",
+      "kind": "resource",
+      "gist": "Book recommendation for Annie Duke's Thinking in Bets on decision-making",
+      "tags": [
+        "annie duke",
+        "books",
+        "decision making"
+      ]
+    },
+    {
+      "id": "2096636472325505112",
+      "author": "Reads with Ravi",
+      "handle": "readswithravi",
+      "date": "2026-09-06",
+      "text": "Computer scientist Sara Hooker on underestimating difficulty:",
+      "cat": "mind",
+      "sub": "Mindset and emotional resilience",
+      "kind": "quote",
+      "gist": "Sara Hooker on underestimating difficulty as the first step of meaningful work",
+      "tags": [
+        "sara hooker",
+        "perseverance",
+        "quotes",
+        "mindset"
+      ]
+    },
+    {
+      "id": "2082285984184729650",
+      "author": "Reads with Ravi",
+      "handle": "readswithravi",
+      "date": "2026-07-29",
+      "text": "A reminder from The Subtle Art of Not Giving a F*ck by Mark Manson:\n\n“Happiness comes from solving problems. The keyword here is \"solving.\" If you're avoiding your problems or feel like you don't have any problems, then you're going to make yourself miserable. If you feel like you have problems",
+      "cat": "mind",
+      "sub": "Philosophy and stoicism",
+      "kind": "quote",
+      "gist": "Mark Manson on why happiness comes from the action of solving problems",
+      "tags": [
+        "mark manson",
+        "happiness",
+        "philosophy",
+        "problem solving"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2058488690822050190",
+      "author": "Alex V.",
+      "handle": "alex_verem",
+      "date": "2026-05-24",
+      "text": "NEWS FLASH: You can now resolve Cognitive Dissonance in Claude.\n\nMost people hold two conflicting beliefs at the same time and don't even realize it's destroying their decisions.\n\nClaude can untangle it for you if you prompt it right.\n\nHere are 7 prompts to access Cognitive Dissonance Resolution Mode 👇",
+      "cat": "ai-tools",
+      "sub": "Prompt engineering",
+      "kind": "prompt",
+      "gist": "Seven prompts to use Claude to identify and resolve internal cognitive dissonance",
+      "tags": [
+        "claude",
+        "prompts",
+        "decision making"
+      ]
+    },
+    {
+      "id": "2057476020454949201",
+      "author": "Alex V.",
+      "handle": "alex_verem",
+      "date": "2026-05-21",
+      "text": "I just broke down the anatomy of the perfect SOUL. md file for AI agents.\n\nSOUL. md is the identity file every AI agent reads before it does anything else.\n\nWithout it, your agent is just a raw LLM with no memory, no personality, and no boundaries.\n\nWith it, your agent knows who it is, how to talk,",
+      "cat": "ai-coding",
+      "sub": "Prompt engineering and rules",
+      "kind": "explainer",
+      "gist": "Nine essential sections that make an effective SOUL.md AI agent prompt configuration",
+      "tags": [
+        "ai agents",
+        "soul.md",
+        "prompt engineering"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2047310013278896548",
+      "author": "Alex V.",
+      "handle": "alex_verem",
+      "date": "2026-04-23",
+      "text": "🚨 Stanford just dropped a 423-page report on the real state of AI.\n\nNobody's going to read it. \n\nHere are the 12 stats that matter:\n→ AI coding scores: 60% to near 100% in one year \n→ Hardest expert-level exam: 8.8% to 50%+ \n→ Generative AI hit 53% adoption in 3 years. Faster than the PC. Faster",
+      "cat": "ai-models",
+      "sub": "Frontier releases and benchmarks",
+      "kind": "resource",
+      "gist": "Twelve key statistics summarizing Stanford's comprehensive report on AI progress and adoption",
+      "tags": [
+        "stanford",
+        "ai report",
+        "benchmarks"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133824603223105571",
+      "author": "Yao Zhang",
+      "handle": "Sofilyzia_1",
+      "date": "2026-12-18",
+      "text": "We've completely solved JEPA from every possible angle.\n\nLiterally. All 360°.\n\nCode and weights are now public.",
+      "cat": "ai-models",
+      "sub": "Open weights and deployment",
+      "kind": "news",
+      "gist": "Release of public code and weights claiming a 360-degree solution to JEPA",
+      "tags": [
+        "jepa",
+        "world models",
+        "open weights"
+      ]
+    },
+    {
+      "id": "2133666167017631997",
+      "author": "Zach Lloyd",
+      "handle": "zachlloydtweets",
+      "date": "2026-12-18",
+      "text": "Evaling agent quality is the next problem to solve. This course is a great resource for teams:",
+      "cat": "ai-coding",
+      "sub": "Evals and memory systems",
+      "kind": "resource",
+      "gist": "Free course on evaluating and improving coding agent quality with data-driven metrics",
+      "tags": [
+        "evals",
+        "coding agents",
+        "warp learn"
+      ],
+      "quote": {
+        "author": "Ben Holmes",
+        "handle": "BHolmesDev",
+        "url": "https://x.com/BHolmesDev/status/2133665670822756472",
+        "text": "How do you eval the quality of your coding agents?\n\nWe built a free course to help you answer exactly that!\n\nIn Warp Learn Unit 3, we cover metrics worth tracking, self-improvement loops to fix common failures, and eval building to improve your agents with a data-driven approach"
+      }
+    },
+    {
+      "id": "2133663858208407971",
+      "author": "venus",
+      "handle": "RitOnchain",
+      "date": "2026-12-18",
+      "text": "fu*cking exact math behind \"solved JEPA\"🚨 \n\nhttps://claude.ai/artifact/EmGCz7nXtzWEtvoL5vLgL4\n\nread this twice😳",
+      "cat": "ml-learning",
+      "sub": "Transformer architecture and attention",
+      "kind": "resource",
+      "gist": "Claude artifact detailing the mathematical breakdown behind the solved JEPA architecture",
+      "tags": [
+        "jepa",
+        "math",
+        "machine learning"
+      ]
+    },
+    {
+      "id": "2133548264808952292",
+      "author": "tree",
+      "handle": "treeonchain",
+      "date": "2026-12-17",
+      "text": "maximize neuroplasticity.\n\nnew restaurants. new cafes. new seat in the cafe. new music. new workouts. new hobbies. new books. new languages. new countries. new business partners.\n\nyes, consistency is important, but if you want to access new thinking and creativity, you have to have new experiences often. it opens your mind more than you’ll ever realize.",
+      "cat": "mind",
+      "sub": "Mental models and learning",
+      "kind": "insight",
+      "gist": "Advice on maximizing neuroplasticity and creative thinking through frequent new experiences",
+      "tags": [
+        "neuroplasticity",
+        "creativity",
+        "habits"
+      ]
+    },
+    {
+      "id": "2133545587626910196",
+      "author": "Reader",
+      "handle": "ReaderX02",
+      "date": "2026-12-17",
+      "text": "Realised very late in life that you need to start your day at 6 in the morning and by 2 you should be done with 80% of your tasks.",
+      "cat": "mind",
+      "sub": "Productivity and habits",
+      "kind": "insight",
+      "gist": "Productivity reflection on starting at 6 AM to finish most work early",
+      "tags": [
+        "productivity",
+        "morning routine",
+        "time management"
+      ]
+    },
+    {
+      "id": "2133669008687902995",
+      "author": "Appozai",
+      "handle": "App0zai",
+      "date": "2026-12-18",
+      "text": "HOOOOOOLLLYYYY!!\nI JUST SOLVED ALMOST AN ENTIRE SUB-BRANCH OF MATHEMATICS: GRAPH-PEBBLING\n\nHere are 30 results across 7 papers (86+ total, hit $20 sub limits):\n\nGraham’s Pebbling Conjecture: Disproved\nRooted Graham’s Pebbling Conjecture: Disproved\nTarget-Set Product Conjecture: Disproved Prescribed",
+      "cat": "science",
+      "sub": "Formal proofs and conjectures",
+      "kind": "news",
+      "gist": "Researcher claims dozens of proofs and disproofs across graph pebbling mathematics conjectures",
+      "tags": [
+        "graph theory",
+        "math",
+        "pebbling"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133634107728957557",
+      "author": "Graham Helton (too much for zblock)",
+      "handle": "GrahamHelton3",
+      "date": "2026-12-18",
+      "text": "Wow @1Password's root cause analysis of the incident they had a few weeks ago is incredible. Amazing work. Here is a TLDR. \n\n>  1Password employee interviewed for a job that wasn't real\n> Coding challenge had malware \n> The employee ran it on their personal machine\n> The threat actor then pivoted",
+      "cat": "engineering",
+      "sub": "Security and cryptography",
+      "kind": "explainer",
+      "gist": "Root cause analysis summary of 1Password's security breach via a fake interview",
+      "tags": [
+        "1password",
+        "security",
+        "malware",
+        "postmortem"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133559150240297226",
+      "author": "Sahil",
+      "handle": "sahilypatel",
+      "date": "2026-12-17",
+      "text": "if you work in growth, i'm begging you to study >@poyark's ai pricing research >@harrydry's marketing principles >@ethan_graphite's aeo playbook >@lovevalgeisler's lifecycle emails >@mrsharma's landing page process >@aprildunford's positioning exercise >@Osmanify's gtm engineering at clay",
+      "cat": "startups",
+      "sub": "Customer acquisition and sales",
+      "kind": "resource",
+      "gist": "Curated checklist of top growth playbooks, marketing strategies, and GTM engineering examples",
+      "tags": [
+        "growth",
+        "marketing",
+        "gtm",
+        "startups"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133602520388026671",
+      "author": "Dawar",
+      "handle": "Dawar1213",
+      "date": "2026-12-17",
+      "text": "Recently met an inference engineer at a top tech company in Bangalore.\n\nHis advice on becoming a top 1% inference engineer:\n\n1. Pick one open model and serve it yourself, end to end. Don't stop at the API.\n2. Before you change anything, write down the number you expect. Being wrong teaches more",
+      "cat": "ml-learning",
+      "sub": "LLM inference and serving",
+      "kind": "insight",
+      "gist": "Twelve actionable rules to become a top one percent LLM inference engineer",
+      "tags": [
+        "inference",
+        "vllm",
+        "profiling",
+        "optimization"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133669311818633303",
+      "author": "alphaXiv",
+      "handle": "askalphaxiv",
+      "date": "2026-12-18",
+      "text": "Learn any paper just by talking to it.\n\nHere’s an early prototype powered by @thinkymachines’ new Interaction Model that scrolls through papers and highlights relevant sections as you discuss them in real time.",
+      "cat": "ai-tools",
+      "sub": "Research and knowledge bases",
+      "kind": "news",
+      "gist": "alphaXiv prototype that interacts with research papers and scrolls dynamically via voice",
+      "tags": [
+        "alphaxiv",
+        "research",
+        "ai tools"
+      ],
+      "video": 1
+    },
+    {
+      "id": "2133749663278960935",
+      "author": "MTS",
+      "handle": "MTSlive",
+      "date": "2026-12-18",
+      "text": "In 2025, Ozempic and Mounjaro generated more than twice the combined revenue of OpenAI and Anthropic.\n\nChief Longevity Officer founder @mansihukmani_ explains the economics of human vanity:\n\n\"Humans are very hedonic beings. If you can sell people on being hotter, being smarter, being more capable,",
+      "cat": "startups",
+      "sub": "Bootstrapping and monetization",
+      "kind": "insight",
+      "gist": "Longevity founder explains how GLP-1 weight loss drugs dwarfed frontier AI lab revenue",
+      "tags": [
+        "glp-1",
+        "ozempic",
+        "revenue",
+        "longevity"
+      ],
+      "video": 1,
+      "more": 1
+    },
+    {
+      "id": "2133636050513789311",
+      "author": "Matt Shumer",
+      "handle": "mattshumer_",
+      "date": "2026-12-18",
+      "text": "Put this in your personal agent's instructions, and thank me later:\n\n\"Whenever communicating with another person or agent, model their perspective. What do they already know? What do they need to know? What should they not know? What will they infer?\n\nDistinguish information that helps you craft",
+      "cat": "ai-tools",
+      "sub": "Prompt engineering",
+      "kind": "prompt",
+      "gist": "System prompt instructing personal AI agents to optimize communication clarity and model audience perspectives",
+      "tags": [
+        "prompt engineering",
+        "agents",
+        "communication"
+      ],
+      "more": 1
+    },
+    {
+      "id": "2133643576680878554",
+      "author": "Eric Ho",
+      "handle": "eric_ho",
+      "date": "2026-12-18",
+      "text": "excited to see this released! more people should learn about mech interp",
+      "cat": "ml-learning",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Stanford releases open course materials, slides, and notebooks for Mechanistic Interpretability",
+      "tags": [
+        "mechanistic interpretability",
+        "stanford",
+        "cs221m"
+      ],
+      "quote": {
+        "author": "Rhea",
+        "handle": "rkapur102",
+        "url": "https://x.com/rkapur102/status/2133608848644825501",
+        "text": "We’ve just released all the course materials from Stanford’s Mechanistic Interpretability course (Spring 2026)!\n\nWe put together slides, notebooks, and readings for self-paced learning. 🧵\n\nhttps://cs221m.stanford.edu"
+      }
+    },
+    {
+      "id": "li:7539392734759956480",
+      "src": "li",
+      "author": "Sai Mounika P",
+      "handle": "ACoAACxVzosB4lUyb2_Vxn6ys7HwbwybW1OE-DQ",
+      "date": "2026-12-17",
+      "text": "I've been reading ML papers from Netflix, Spotify and Meta, and they're all doing the same thing: putting LLMs inside their recommendation systems.\n\nBut not the way you'd think.\n\nQuick background: a recommendation system usually has a ranker, a model that sorts thousands of options into the handful",
+      "cat": "ml-learning",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539392734759956480/",
+      "headline": "Software Engineer @ Google | Sharing Lessons from Big Tech | Ex-Tesla, Adobe",
+      "sub": "LLM inference and serving",
+      "kind": "explainer",
+      "gist": "How Netflix, Spotify, and Meta integrate LLMs into production recommendation systems",
+      "tags": [
+        "recsys",
+        "meta",
+        "netflix",
+        "spotify"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7539899444486668288",
+      "src": "li",
+      "author": "Xiangmin Xu",
+      "handle": "ACoAABNH5dABe5KVXnG8ICnPPGH51SZC1pWBeXg",
+      "date": "2026-12-19",
+      "text": "Anthropic just announced, starting from next opus release, LLM research will not be supported by Claude, they will refuse or offer wrong solution to make your research work worse.\nThis should be a wakeup call whoever heavily rely intelligence on third party. this is just a beginning.\nWhile OpenAI",
+      "cat": "ai-models",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539899444486668288/",
+      "headline": "Create LLMs that user loves to chat with at Character.AI",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "news",
+      "gist": "Anthropic restrictions on using Claude models for AI research",
+      "tags": [
+        "anthropic",
+        "claude",
+        "ai research",
+        "opus"
+      ],
+      "card": {
+        "t": "Expanding our safeguards on AI research",
+        "s": "anthropic.com"
+      },
+      "more": 1
+    },
+    {
+      "id": "li:7539304948921118720",
+      "src": "li",
+      "author": "Daniel Han",
+      "handle": "ACoAAB5uZxEBdaDD9s2wq-JQWkYM3y9pnPXKlj0",
+      "date": "2026-12-17",
+      "text": "You can now fine-tune Qwen4 for free with our notebook! 🔥\nWe made it possible to train Qwen4 35B locally on 8GB VRAM via Unsloth AI.\n\nUnsloth trains Qwen4 3x faster with 80% less VRAM and no accuracy loss vs. other optimized setups.\n\nGoogle Colab Notebooks + Guide: https://lnkd.in/gQXSWipy\nGitHub: https://lnkd.in/gyaDBTxK",
+      "cat": "ml-learning",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539304948921118720/",
+      "headline": "Co-founder @ Unsloth AI",
+      "sub": "Training and fine tuning",
+      "kind": "resource",
+      "gist": "Colab notebook to fine-tune Qwen 35B locally on 8GB VRAM",
+      "tags": [
+        "unsloth",
+        "qwen",
+        "fine-tuning",
+        "vram"
+      ]
+    },
+    {
+      "id": "li:7539127697948520448",
+      "src": "li",
+      "author": "Kye Gomez",
+      "handle": "ACoAADSXCpcB2fkmKv0Cj0aM88bTpOKm3x1cZ5E",
+      "date": "2026-12-17",
+      "text": "Introducing OpenNeon\n\nOpenNeon is an open-source effort to reproduce the core model architecture of Gemini 4 Neon using publicly available information and reported leaks.\n\nMy implementation is a single file of PyTorch that features Sparse MoE, Gemma 4's attention mechanism, and MTP.\n\nLearn more ⬇️🧵",
+      "cat": "ai-models",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539127697948520448/",
+      "headline": "Founder & CEO at Swarms | AI Speaker | Multi-agent AI used at 40% of the Fortune 500 | 800K+ developers, 53K+ GitHub stars",
+      "sub": "Model architectures and efficiency",
+      "kind": "resource",
+      "gist": "Open-source single-file PyTorch reproduction of Gemini 4 Neon model architecture",
+      "tags": [
+        "openneon",
+        "gemini",
+        "pytorch",
+        "moe"
+      ]
+    },
+    {
+      "id": "li:7538863095277060097",
+      "src": "li",
+      "author": "Ludovico Bessi",
+      "handle": "ACoAAB9bud8BqCogYTqRu-RCWCzxha8vi5ZtFmU",
+      "date": "2026-12-16",
+      "text": "I've been doing ML at Google for almost 5 years and half the job has nothing to do with models.\n\nGoogle's Practitioners Guide to MLOps (2021). 37 pages, zero math, and almost all of it is about pipelines, data validation, drift and rollouts.\n\nCompressed it into two pages for you :)",
+      "cat": "ml-learning",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538863095277060097/",
+      "headline": "Senior ML Engineer @Google | MLSys Substack author (15k readers)",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Two-page summary of Google's guide to practical MLOps and production pipelines",
+      "tags": [
+        "mlops",
+        "google",
+        "pipelines"
+      ]
+    },
+    {
+      "id": "li:7538555829952761856",
+      "src": "li",
+      "author": "Angelina Parfenova",
+      "handle": "ACoAADWNOxkBdhR9Yo938B5QyrfTzdxUEzs8Ono",
+      "date": "2026-12-15",
+      "text": "Tiny models matter! ( ｡ •`ᴖ´• ｡)\n\nLast week, I presented my paper “A Tiny Qualitative Coder with a Large Evaluation Problem” at the LIGHT workshop at NeurIPS 2026 in Paris. I’m happy to share that this work will also appear in Findings of EACL 2027!\n\nIn this study, I trained a tiny model with just",
+      "cat": "ai-models",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538555829952761856/",
+      "headline": "Chapter leader at AI Tinkerers",
+      "sub": "Frontier releases and benchmarks",
+      "kind": "resource",
+      "gist": "Research paper on a 15.6M tiny qualitative coder model and evaluation problems",
+      "tags": [
+        "slm",
+        "nlp",
+        "evals",
+        "neurips"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7538460543809089536",
+      "src": "li",
+      "author": "Pruthvi Mehta",
+      "handle": "ACoAAC-qi04Buwu9GMxmPUTg6GhkL0XD02IKqg8",
+      "date": "2026-12-15",
+      "text": "You don't need to learn 20 AI tools.\nYou probably need to solve 5 problems in your daily life.\n\nI see a lot of people spend hours on n8n, Python and vibe coding tutorials without knowing what they actually want to build.\n\nThat's learning AI backwards.\n\nSome of my best AI learnings came from simply",
+      "cat": "ai-tools",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538460543809089536/",
+      "headline": "AI Trainer • Chartered Accountant • ACCA Affiliate • Ex-EY • Partner - AVKAS & Co",
+      "sub": "Agents and workflow automation",
+      "kind": "insight",
+      "gist": "Framework to learn AI by solving personal daily friction instead of chasing tools",
+      "tags": [
+        "workflows",
+        "claude code",
+        "automation"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7538566070849253376",
+      "src": "li",
+      "author": "Palakh Khanna",
+      "handle": "ACoAADa04xYBa_JPLz3HbXB8IlPB3EhNsllGpko",
+      "date": "2026-12-15",
+      "text": "One thing college taught Tanya and I about content that we were talking about at the LinkedIn HQ:\n\nYou don't need to be the most experienced person in the room to have something worth saying.\n\nWhen we started creating content, we were students. We didn't have years of work experience behind us and",
+      "cat": "content",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538566070849253376/",
+      "headline": "Founding Partner- LaunchVerse| Asia’s 100 Women Power Leaders ’23| Ex- American Express |UN HLPF ‘26| UN Women 75 Leaders| Founder-Break The Ice | Asia Regional Rep- CSA| BW WB 30U30| 4xTEDx |Harvard HPAIR’22| 100+ talks",
+      "sub": "Content marketing and SEO",
+      "kind": "insight",
+      "gist": "Why students should share learnings and questions online instead of waiting for expertise",
+      "tags": [
+        "content creation",
+        "students",
+        "personal brand"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7538196118313164801",
+      "src": "li",
+      "author": "Aman Kumar",
+      "handle": "ACoAAC2cfaIBjwsVKFL4ybSeGrimjN0fjL14Y-E",
+      "date": "2026-12-14",
+      "text": "a brand paid a creator with 3.5 lac followers to post their product.\n\n2378 impressions. 12 likes.\n\nthis brand came to us and said “creator economy is dead, posts are not working”\n\ni opened that creator’s page.\n\nvacancy. vacancy. \"hiring now\" meme. their product. vacancy.\n\n3.5 lakh followers.\nnot",
+      "cat": "startups",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538196118313164801/",
+      "headline": "2x Founder| GTM | IITian | Helping brands to scale 0 -​> 1 | Making Finance and Business easy for you.",
+      "sub": "Customer acquisition and sales",
+      "kind": "insight",
+      "gist": "Four essential traits that make creator brand partnerships work and drive views",
+      "tags": [
+        "influencer marketing",
+        "creator economy",
+        "gtm"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7537418676824899585",
+      "src": "li",
+      "author": "Ludovico Bessi",
+      "handle": "ACoAAB9bud8BqCogYTqRu-RCWCzxha8vi5ZtFmU",
+      "date": "2026-12-12",
+      "text": "I've been doing ML at Google for almost 5 years and the doc I still send to new people is from 2016.\n\nZinkevich's Rules of Machine Learning. 43 rules, zero math, and most of them are about pipelines, metrics and stale tables, not models.\n\nCompressed it into two pages.\n\nLink to the full article below ⬇️",
+      "cat": "ml-learning",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537418676824899585/",
+      "headline": "Senior ML Engineer @Google | MLSys Substack author (15k readers)",
+      "sub": "Courses and learning roadmaps",
+      "kind": "resource",
+      "gist": "Two-page compression of Martin Zinkevich's 43 foundational rules of machine learning",
+      "tags": [
+        "mlops",
+        "google",
+        "best practices"
+      ]
+    },
+    {
+      "id": "li:7536226712548933632",
+      "src": "li",
+      "author": "Deb A.",
+      "handle": "ACoAAABtYD8B7Tzh0krBUAh0tj8mwYaR7Bn9I_c",
+      "date": "2026-12-09",
+      "text": "Three weeks outside the AI bubble\n\nI spent most of November travelling through eastern and northeastern India, consciously trying to disconnect from work, and AI in particular.\n\nI reunited with around 50 college friends at a resort surrounded by forests in Pobitora, Assam, home to the one-horned",
+      "cat": "mind",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536226712548933632/",
+      "headline": "Head of AI Innovation | Production AI Engineering at Scale | Author of Production LLM Architecture",
+      "sub": "Life advice and aging",
+      "kind": "insight",
+      "gist": "Reflections on taking three weeks off from tech and the AI bubble",
+      "tags": [
+        "travel",
+        "burnout",
+        "perspective"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7537370056310222848",
+      "src": "li",
+      "author": "Sanjana Kumari",
+      "handle": "ACoAADm9g1QBnVNFLDwF1YpBQnBhWogxxwcylbs",
+      "date": "2026-12-12",
+      "text": "Tsinghua had more NeurIPS 2026 papers than any other institution. Google came second.\n\nBut paper count only shows how much a lab publishes. What each lab focuses on says more about where it's heading.\n\nJueun Kim mapped this across 7,899 accepted papers at the Sydney venue, comparing each lab's most",
+      "cat": "ai-models",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537370056310222848/",
+      "headline": "AI/ML | Ex-Google | IIT Patna’25 | Open Source",
+      "sub": "Frontier releases and benchmarks",
+      "kind": "visual",
+      "gist": "Map showing research focus areas of top AI labs at NeurIPS 2026",
+      "tags": [
+        "neurips",
+        "ai research",
+        "benchmarks"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7536812356841160706",
+      "src": "li",
+      "author": "Suraj Sharma",
+      "handle": "ACoAACJfwNoBZNpb2zWUcmtkY0A1uYleb6_vEB0",
+      "date": "2026-12-10",
+      "text": "My friend's 6.8 lakh rupees health insurance claim got rejected. I gave it to Grok Bot. :)\n\nThe reason they gave was \"pre-existing condition, not disclosed.\"\n\nHe'd given up. The policy was pages of fine print and the rejection letter looked final.\n\nSo I handed the whole thing to Grok Bot.\n\n- It",
+      "cat": "ai-tools",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536812356841160706/",
+      "headline": "Senior AI PM @ HighLevel | I build AI products that people love! | Ex-founder, exited via patent sale",
+      "sub": "Writing and business strategy",
+      "kind": "insight",
+      "gist": "Case study of using Grok Bot to dispute and win a rejected insurance claim",
+      "tags": [
+        "grok",
+        "insurance",
+        "workflows"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7536197188532584449",
+      "src": "li",
+      "author": "Anmol Chaudhary",
+      "handle": "ACoAAEeCCgsBJlqZEM9lBiClu3K3RCop2KSk5oc",
+      "date": "2026-12-09",
+      "text": "Stanford has an entire networking course where you implement TCP from scratch.\n\ncs144.github.io\n\nImagine actually building the protocol that powers the internet. This is the kind of thing you want to learn. You'll never be called upon to write your own TCP/IP stack in real life, but doing so",
+      "cat": "engineering",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536197188532584449/",
+      "headline": "AI Architect: Built Maya: A 10B-Parameter SLM Running Agentic GTM End to End, From Raw Data to Published Content to Paid Ads to Pilot to Closed-Won (Agentic) | 100M+ Views, $50M+ in Agentic Revenue & 0 Humans in the Loop",
+      "sub": "Systems programming",
+      "kind": "resource",
+      "gist": "Stanford CS144 networking course where students build a TCP stack from scratch",
+      "tags": [
+        "tcp",
+        "networking",
+        "stanford",
+        "cs144"
+      ],
+      "card": {
+        "t": "CS 144:",
+        "s": "cs144.github.io"
+      },
+      "more": 1
+    },
+    {
+      "id": "li:7536135415309840385",
+      "src": "li",
+      "author": "Alvaro Jimenez Martinez",
+      "handle": "ACoAAFQIx3QBFLkf8HvOMlMxx_D2GP-Xya3k3z8",
+      "date": "2026-12-09",
+      "text": "I just uploaded to Hugging Face a quantized version of the recent Qwen4 35B, tuned for cybersecurity tasks and optimized for Apple Silicon with oMLX.\n\nIt specializes in vulnerability analysis, red teaming and threat intelligence, with very few refusals on security tasks.\n\nIt works really well with",
+      "cat": "ai-models",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536135415309840385/",
+      "headline": "AI Engineer",
+      "sub": "Open weights and deployment",
+      "kind": "resource",
+      "gist": "Quantized Qwen4 35B model fine-tuned for cybersecurity on Apple Silicon with oMLX",
+      "tags": [
+        "qwen",
+        "cybersecurity",
+        "apple silicon",
+        "omlx"
+      ],
+      "more": 1
+    },
+    {
+      "id": "li:7536414362073341952",
+      "src": "li",
+      "author": "Bjarne Stroustrup",
+      "handle": "ACoAAAAcdcgB5jAF5Zt5yz2z44iRwlP6ti-UEvo",
+      "date": "2026-12-09",
+      "text": "We need to think harder: https://lnkd.in/gmXufRjp a paper from 2019 that was largely ignored.",
+      "cat": "engineering",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536414362073341952/",
+      "headline": "Computer Scientist and engineer",
+      "sub": "Developer tooling and languages",
+      "kind": "resource",
+      "gist": "Bjarne Stroustrup shares an overlooked 2019 C++ standards paper",
+      "tags": [
+        "c++",
+        "bjarne stroustrup",
+        "standards"
+      ],
+      "card": {
+        "t": "p1962r0.pdf",
+        "s": "open-std.org"
+      }
+    },
+    {
+      "id": "gh:1438829773",
+      "src": "gh",
+      "author": "pavelsimo",
+      "handle": "pavelsimo",
+      "title": "100-days-of-inference-engineering",
+      "date": "2026-12-21",
+      "text": "",
+      "cat": "ml-learning",
+      "url": "https://github.com/pavelsimo/100-days-of-inference-engineering",
+      "sub": "LLM inference and serving",
+      "gist": "Daily curriculum on LLM inference engineering, CUDA kernels, quantization, and GPU optimization",
+      "kind": "resource",
+      "tags": [
+        "llm inference",
+        "cuda",
+        "quantization",
+        "gpu"
+      ],
+      "lang": "Cuda",
+      "stars": 124,
+      "forks": 7,
+      "pushed": "2026-12-21"
+    },
+    {
+      "id": "gh:1492410748",
+      "src": "gh",
+      "author": "DeepCybo-PhysAI",
+      "handle": "DeepCybo-PhysAI",
+      "title": "360-JEPA",
+      "date": "2026-12-18",
+      "text": "360°-JEPA: Latent Prediction Is All You Need | Panoramic representation learning and 360RepBench",
+      "cat": "ai-models",
+      "url": "https://github.com/DeepCybo-PhysAI/360-JEPA",
+      "org": 1,
+      "sub": "Frontier releases and benchmarks",
+      "gist": "Panoramic vision representation learning model using latent prediction and 360RepBench",
+      "kind": "resource",
+      "tags": [
+        "jepa",
+        "computer vision",
+        "representation learning",
+        "pytorch"
+      ],
+      "lang": "Python",
+      "stars": 1211,
+      "forks": 210,
+      "pushed": "2026-12-21",
+      "home": "https://deepcybo-physai.github.io/360-JEPA/"
+    },
+    {
+      "id": "gh:748713144",
+      "src": "gh",
+      "author": "huggingface",
+      "handle": "huggingface",
+      "title": "lerobot",
+      "date": "2026-12-15",
+      "text": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+      "cat": "ai-models",
+      "url": "https://github.com/huggingface/lerobot",
+      "org": 1,
+      "sub": "Autonomous agents and systems",
+      "gist": "End-to-end learning models, datasets, and PyTorch tools for real-world robotics",
+      "kind": "resource",
+      "tags": [
+        "robotics",
+        "pytorch",
+        "reinforcement learning",
+        "embodied ai"
+      ],
+      "lang": "Python",
+      "stars": 29612,
+      "forks": 6309,
+      "pushed": "2026-12-21",
+      "home": "https://huggingface.co/docs/lerobot"
+    },
+    {
+      "id": "gh:1166408297",
+      "src": "gh",
+      "author": "rohitg00",
+      "handle": "rohitg00",
+      "title": "agentmemory",
+      "date": "2026-12-15",
+      "text": "#1 Persistent memory for AI coding agents based on real-world benchmarks",
+      "cat": "ai-coding",
+      "url": "https://github.com/rohitg00/agentmemory",
+      "sub": "Evals and memory systems",
+      "gist": "Persistent local-first memory framework for AI coding agents",
+      "kind": "resource",
+      "tags": [
+        "agent-memory",
+        "claude-code",
+        "codex",
+        "retrieval"
+      ],
+      "lang": "TypeScript",
+      "stars": 31038,
+      "forks": 2779,
+      "topics": [
+        "agentmemory",
+        "agents",
+        "ai",
+        "claude",
+        "claudecode",
+        "codex",
+        "copilot",
+        "cursor",
+        "dsh-plugin",
+        "genai",
+        "harness",
+        "hermes",
+        "memory",
+        "omp",
+        "openclaw",
+        "opencode",
+        "orca-plugin",
+        "pi"
+      ],
+      "pushed": "2026-12-21",
+      "home": "https://www.agent-memory.dev"
+    },
+    {
+      "id": "gh:1331261687",
+      "src": "gh",
+      "author": "milind-soni",
+      "handle": "milind-soni",
+      "title": "OpenMausBot",
+      "date": "2026-12-14",
+      "text": "Open-source Grok Bot alternative with a virtual machine that bots can use",
+      "cat": "ai-tools",
+      "url": "https://github.com/milind-soni/OpenMausBot",
+      "sub": "Tools and desktop clients",
+      "gist": "Open-source Grok Bot alternative desktop app featuring virtual machines for AI agents",
+      "kind": "resource",
+      "tags": [
+        "chat",
+        "agents",
+        "desktop app",
+        "electron"
+      ],
+      "lang": "TypeScript",
+      "stars": 32998,
+      "forks": 4788,
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "codex",
+        "computer-use",
+        "docker",
+        "electron",
+        "grok",
+        "grok-bot",
+        "grok-bot-alternative",
+        "self-hosted",
+        "typescript"
+      ],
+      "pushed": "2026-12-20",
+      "home": "https://www.mausbot.com/"
+    },
+    {
+      "id": "gh:1494762721",
+      "src": "gh",
+      "author": "Lunarion31",
+      "handle": "Lunarion31",
+      "title": "Sweep",
+      "date": "2026-12-14",
+      "text": "A free Mac cleaner and storage monitor",
+      "cat": "engineering",
+      "url": "https://github.com/Lunarion31/Sweep",
+      "sub": "Developer tooling and languages",
+      "gist": "Native macOS cleaner and disk storage monitor built with SwiftUI",
+      "kind": "resource",
+      "tags": [
+        "macos",
+        "swiftui",
+        "storage",
+        "system tool"
+      ],
+      "lang": "Swift",
+      "stars": 421,
+      "forks": 17,
+      "pushed": "2026-12-15"
+    },
+    {
+      "id": "gh:1401219750",
+      "src": "gh",
+      "author": "openqodex",
+      "handle": "openqodex",
+      "title": "openqodex",
+      "date": "2026-12-07",
+      "text": "Open source AI code review (Apache 2.0), an alternative to CodeRabbit and Greptile. Choose your review model or use your ChatGPT subscription through Codex before pushing to GitHub, GitLab, Bitbucket or any Git host. Also reviews pull requests in GitHub Actions.",
+      "cat": "ai-coding",
+      "url": "https://github.com/openqodex/openqodex",
+      "org": 1,
+      "sub": "Cursor and IDE tooling",
+      "gist": "Open-source AI code review tool and agent skill for Git repositories",
+      "kind": "resource",
+      "tags": [
+        "code review",
+        "claude-code",
+        "codex",
+        "static analysis"
+      ],
+      "lang": "TypeScript",
+      "stars": 1675,
+      "forks": 111,
+      "topics": [
+        "agent-skills",
+        "ai-code-review",
+        "claude-code",
+        "claude-code-plugin",
+        "cline",
+        "code-graph",
+        "code-review",
+        "coderabbit-alternative",
+        "codex",
+        "coding-agents",
+        "cursor",
+        "github-actions",
+        "greptile-alternative",
+        "mcp",
+        "open-source",
+        "pull-request-review",
+        "sast",
+        "secret-scanning",
+        "self-hosted",
+        "static-analysis"
+      ],
+      "pushed": "2026-12-20",
+      "home": "https://openqodex.com"
+    },
+    {
+      "id": "gh:1481132520",
+      "src": "gh",
+      "author": "google-deepmind",
+      "handle": "google-deepmind",
+      "title": "formal-papers-2023",
+      "date": "2026-12-06",
+      "text": "Standalone Lean 4 formalizations of mathematical and computer science works from 2023, built on PaperLib",
+      "cat": "science",
+      "url": "https://github.com/google-deepmind/formal-papers-2023",
+      "org": 1,
+      "sub": "Formal proofs and conjectures",
+      "gist": "Lean 4 formalizations of mathematical and computer science research papers from 2023",
+      "kind": "resource",
+      "tags": [
+        "lean4",
+        "formal verification",
+        "mathematics",
+        "theorem proving"
+      ],
+      "lang": "Lean",
+      "stars": 53,
+      "forks": 15,
+      "topics": [
+        "autoformalization",
+        "formal-verification",
+        "lean4",
+        "mathematics",
+        "mathlib"
+      ],
+      "pushed": "2026-12-21",
+      "home": "https://google-deepmind.github.io/formal-papers/"
+    },
+    {
+      "id": "gh:669686044",
+      "src": "gh",
+      "author": "karpathy",
+      "handle": "karpathy",
+      "title": "llama2.c",
+      "date": "2026-11-29",
+      "text": "Inference Llama 2 in one file of pure C",
+      "cat": "ml-learning",
+      "url": "https://github.com/karpathy/llama2.c",
+      "sub": "LLM inference and serving",
+      "gist": "Minimal single-file C implementation for training and running Llama 2 inference",
+      "kind": "resource",
+      "tags": [
+        "c",
+        "llm inference",
+        "llama2",
+        "minimalist"
+      ],
+      "lang": "C",
+      "stars": 20583,
+      "forks": 2712,
+      "pushed": "2024-08-06"
+    },
+    {
+      "id": "gh:1284653133",
+      "src": "gh",
+      "author": "xerj-org",
+      "handle": "xerj-org",
+      "title": "xerj",
+      "date": "2026-11-27",
+      "text": "AI search engine and MCP server for bots and agents. One Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search, code search without grep, agent memory and RAG. Elasticsearch-compatible API; Corpus Hub serves hundreds of reference memory corpora.",
+      "cat": "ai-coding",
+      "url": "https://github.com/xerj-org/xerj",
+      "sub": "Evals and memory systems",
+      "gist": "AI search engine and MCP server in Rust for bot memory and RAG",
+      "kind": "resource",
+      "tags": [
+        "rust",
+        "mcp",
+        "search engine",
+        "rag"
+      ],
+      "lang": "Rust",
+      "stars": 28027,
+      "forks": 1357,
+      "topics": [
+        "agent-memory",
+        "ai-agents",
+        "bm25",
+        "claude-code",
+        "cli",
+        "code-search",
+        "cursor",
+        "database",
+        "elasticsearch",
+        "full-text-search",
+        "hybrid-search",
+        "jsonl",
+        "local-first",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "rag",
+        "rust",
+        "search-engine",
+        "vector-search"
+      ],
+      "pushed": "2026-12-21",
+      "home": "https://xerj.org"
+    },
+    {
+      "id": "gh:1273427276",
+      "src": "gh",
+      "author": "cloudflare",
+      "handle": "cloudflare",
+      "title": "security-audit-skill",
+      "date": "2026-11-07",
+      "text": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "cat": "ai-coding",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "org": 1,
+      "sub": "Agent architecture and harness",
+      "gist": "Multi-phase security audit skill for coding agents from Cloudflare",
+      "kind": "resource",
+      "tags": [
+        "security",
+        "audit",
+        "agent-skills",
+        "appsec"
+      ],
+      "lang": "JavaScript",
+      "stars": 89293,
+      "forks": 6154,
+      "pushed": "2026-12-17"
+    },
+    {
+      "id": "gh:878810462",
+      "src": "gh",
+      "author": "Alaz-Oz",
+      "handle": "Alaz-Oz",
+      "title": "Net-Info",
+      "date": "2026-09-29",
+      "text": "A mac menu extension to show network speed",
+      "cat": "engineering",
+      "url": "https://github.com/Alaz-Oz/Net-Info",
+      "sub": "Developer tooling and languages",
+      "gist": "Minimal macOS menu bar app to monitor real-time network speeds",
+      "kind": "resource",
+      "tags": [
+        "macos",
+        "swift",
+        "menubar",
+        "network"
+      ],
+      "lang": "Swift",
+      "stars": 56,
+      "forks": 4,
+      "pushed": "2026-12-20"
+    },
+    {
+      "id": "gh:1388482474",
+      "src": "gh",
+      "author": "dzhng",
+      "handle": "dzhng",
+      "title": "jevgrep",
+      "date": "2026-09-27",
+      "text": "Find code by asking what it does. A CLI for coding agents that uses Jev to discover relevant files and source context.",
+      "cat": "ai-coding",
+      "url": "https://github.com/dzhng/jevgrep",
+      "sub": "Cursor and IDE tooling",
+      "gist": "CLI and agent skill for semantic codebase search using natural language",
+      "kind": "resource",
+      "tags": [
+        "code search",
+        "cli",
+        "coding-agents",
+        "semantic search"
+      ],
+      "lang": "TypeScript",
+      "stars": 3390,
+      "forks": 255,
+      "topics": [
+        "ai-sdk",
+        "claude-code",
+        "cli",
+        "code-search",
+        "codex",
+        "coding-agents",
+        "context-retrieval",
+        "developer-tools",
+        "jev",
+        "semantic-search",
+        "typescript",
+        "vercel-ai-gateway"
+      ],
+      "pushed": "2026-11-12"
+    },
+    {
+      "id": "gh:1196447493",
+      "src": "gh",
+      "author": "google",
+      "handle": "google",
+      "title": "ax",
+      "date": "2026-09-21",
+      "text": "Agent Executor (AX) is Google's open agentic orchestration runtime",
+      "cat": "ai-coding",
+      "url": "https://github.com/google/ax",
+      "org": 1,
+      "sub": "Agent architecture and harness",
+      "gist": "Google declarative orchestrator runtime for sandboxed execution of autonomous agents",
+      "kind": "resource",
+      "tags": [
+        "orchestration",
+        "agents",
+        "go",
+        "sandboxing"
+      ],
+      "lang": "Go",
+      "stars": 15393,
+      "forks": 865,
+      "pushed": "2026-12-19",
+      "home": "https://agentexecutor.io"
+    },
+    {
+      "id": "gh:1374005005",
+      "src": "gh",
+      "author": "tamaratran",
+      "handle": "tamaratran",
+      "title": "fast-jev-compaction",
+      "date": "2026-09-19",
+      "text": "Claude Code plugin that replaces the compaction summary with Jev decisions: every tool call and result is scored in one fast request, stale ones are dropped or truncated, everything kept stays verbatim.",
+      "cat": "ai-coding",
+      "url": "https://github.com/tamaratran/fast-jev-compaction",
+      "sub": "Claude Code workflows",
+      "gist": "Claude Code plugin for lossless context compaction via tool call filtering",
+      "kind": "resource",
+      "tags": [
+        "claude-code",
+        "context compaction",
+        "llm context"
+      ],
+      "lang": "TypeScript",
+      "stars": 8080,
+      "forks": 604,
+      "pushed": "2026-09-18"
+    },
+    {
+      "id": "gh:1323452550",
+      "src": "gh",
+      "author": "alexgreensh",
+      "handle": "alexgreensh",
+      "title": "attention-span",
+      "date": "2026-09-02",
+      "text": "Make your agents talk human. ADHD-friendly output styles for Claude Code, Codex, and others. So you can pay attention, not tokens.",
+      "cat": "ai-coding",
+      "url": "https://github.com/alexgreensh/attention-span",
+      "sub": "Prompt engineering and rules",
+      "gist": "ADHD-friendly concise output styles for Claude Code and coding agents",
+      "kind": "resource",
+      "tags": [
+        "claude-code",
+        "prompts",
+        "formatting",
+        "productivity"
+      ],
+      "lang": "Python",
+      "stars": 1669,
+      "forks": 65,
+      "topics": [
+        "adhd-friendly",
+        "ai-slop-reduction",
+        "anti-slop",
+        "claude-code",
+        "claude-plugin",
+        "claude-skills",
+        "eli5",
+        "explainability",
+        "explainable-ai",
+        "output-style",
+        "skills"
+      ],
+      "pushed": "2026-12-07",
+      "home": "https://alexgreenshpun.com"
+    },
+    {
+      "id": "gh:1331135699",
+      "src": "gh",
+      "author": "guillaumemeyer",
+      "handle": "guillaumemeyer",
+      "title": "watermarks-remover",
+      "date": "2026-08-17",
+      "text": "A privacy-first app that strips AI watermarks from content you own.",
+      "cat": "ai-tools",
+      "url": "https://github.com/guillaumemeyer/watermarks-remover",
+      "sub": "Video and creative media",
+      "gist": "Python service and agent skill to strip AI provenance watermarks from files",
+      "kind": "resource",
+      "tags": [
+        "watermarking",
+        "c2pa",
+        "privacy",
+        "text processing"
+      ],
+      "lang": "Python",
+      "stars": 30976,
+      "forks": 3433,
+      "topics": [
+        "agent-skill",
+        "ai",
+        "anthropic",
+        "c2pa",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "openai",
+        "provenance",
+        "synthid",
+        "watermark",
+        "watermark-detection",
+        "watermark-tools",
+        "watermarking",
+        "watermarks"
+      ],
+      "pushed": "2026-12-18"
+    },
+    {
+      "id": "gh:1259204096",
+      "src": "gh",
+      "author": "facebookresearch",
+      "handle": "facebookresearch",
+      "title": "brain2qwerty",
+      "date": "2026-06-30",
+      "text": "Non-invasive decoding of typed sentences from MEG and EEG brain recordings using a convolutional encoder, transformer, and character-level language model.",
+      "cat": "science",
+      "url": "https://github.com/facebookresearch/brain2qwerty",
+      "org": 1,
+      "sub": "Neuroscience and biomedicine",
+      "gist": "Deep learning models for decoding typed sentences non-invasively from MEG and EEG",
+      "kind": "resource",
+      "tags": [
+        "neuroscience",
+        "eeg",
+        "brain-computer-interface",
+        "deep learning"
+      ],
+      "lang": "Python",
+      "stars": 1306,
+      "forks": 204,
+      "pushed": "2026-09-24"
+    },
+    {
+      "id": "gh:1147995273",
+      "src": "gh",
+      "author": "dair-ai",
+      "handle": "dair-ai",
+      "title": "dair-academy-plugins",
+      "date": "2026-05-24",
+      "text": "DAIR.AI Academy Plugins",
+      "cat": "ai-coding",
+      "url": "https://github.com/dair-ai/dair-academy-plugins",
+      "org": 1,
+      "sub": "Claude Code workflows",
+      "gist": "Plugin marketplace for Claude Code providing education and generation tools",
+      "kind": "resource",
+      "tags": [
+        "claude-code",
+        "plugins",
+        "ai-agents"
+      ],
+      "lang": "HTML",
+      "stars": 624,
+      "forks": 61,
+      "pushed": "2026-07-22"
+    },
+    {
+      "id": "gh:394102612",
+      "src": "gh",
+      "author": "fmhy",
+      "handle": "fmhy",
+      "title": "edit",
+      "date": "2026-05-24",
+      "text": "Make changes to FMHY",
+      "cat": "engineering",
+      "url": "https://github.com/fmhy/edit",
+      "org": 1,
+      "sub": "Developer tooling and languages",
+      "gist": "Collaborative wiki and curation repo for the FreeMediaHeckYeah free internet directory",
+      "kind": "resource",
+      "tags": [
+        "wiki",
+        "directory",
+        "open-source"
+      ],
+      "lang": "JavaScript",
+      "stars": 13372,
+      "forks": 3486,
+      "topics": [
+        "fmhy",
+        "freemediaheckyeah"
+      ],
+      "pushed": "2026-12-21",
+      "home": "https://fmhy.net/"
+    },
+    {
+      "id": "gh:1148788086",
+      "src": "gh",
+      "author": "mattpocock",
+      "handle": "mattpocock",
+      "title": "skills",
+      "date": "2026-04-23",
+      "text": "Skills for Real Engineers. Straight from my .agents directory.",
+      "cat": "ai-coding",
+      "url": "https://github.com/mattpocock/skills",
+      "sub": "Claude Code workflows",
+      "gist": "Composable coding agent skills and plugins for Claude Code and Codex",
+      "kind": "resource",
+      "tags": [
+        "claude-code",
+        "codex",
+        "skills",
+        "devtools"
+      ],
+      "lang": "Shell",
+      "stars": 354258,
+      "forks": 30022,
+      "pushed": "2026-12-21",
+      "home": "https://aihero.dev/skills"
+    },
+    {
+      "id": "gh:1139971460",
+      "src": "gh",
+      "author": "rtk-ai",
+      "handle": "rtk-ai",
+      "title": "rtk",
+      "date": "2026-04-19",
+      "text": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
+      "cat": "ai-coding",
+      "url": "https://github.com/rtk-ai/rtk",
+      "org": 1,
+      "sub": "Agent architecture and harness",
+      "gist": "CLI proxy that compresses command outputs to cut token consumption for coding agents",
+      "kind": "resource",
+      "tags": [
+        "cli",
+        "token-optimization",
+        "claude-code",
+        "rust"
+      ],
+      "lang": "Rust",
+      "stars": 90572,
+      "forks": 5897,
+      "topics": [
+        "agentic-coding",
+        "ai-coding",
+        "anthropic",
+        "claude-code",
+        "cli",
+        "command-line-tool",
+        "cost-reduction",
+        "developer-tools",
+        "llm",
+        "open-source",
+        "productivity",
+        "rust",
+        "token-optimization"
+      ],
+      "pushed": "2026-12-18",
+      "home": "https://www.rtk-ai.app"
+    },
+    {
+      "id": "gh:1202209457",
+      "src": "gh",
+      "author": "LaurieWired",
+      "handle": "LaurieWired",
+      "title": "tailslayer",
+      "date": "2026-04-10",
+      "text": "Library for reducing tail latency in RAM reads",
+      "cat": "engineering",
+      "url": "https://github.com/LaurieWired/tailslayer",
+      "sub": "Systems programming",
+      "gist": "C++ library reducing RAM read tail latency caused by DRAM refresh stalls",
+      "kind": "resource",
+      "tags": [
+        "cpp",
+        "dram",
+        "low-latency",
+        "memory"
+      ],
+      "lang": "C++",
+      "stars": 2874,
+      "forks": 163,
+      "pushed": "2026-04-12"
+    },
+    {
+      "id": "gh:1192555574",
+      "src": "gh",
+      "author": "RyanCodrai",
+      "handle": "RyanCodrai",
+      "title": "turbovec",
+      "date": "2026-04-04",
+      "text": "A vector index built on TurboQuant, written in Rust with Python bindings",
+      "cat": "engineering",
+      "url": "https://github.com/RyanCodrai/turbovec",
+      "sub": "Database internals and storage",
+      "gist": "Fast in-process SIMD vector index in Rust using TurboQuant compression",
+      "kind": "resource",
+      "tags": [
+        "vector-search",
+        "rust",
+        "quantization",
+        "simd"
+      ],
+      "lang": "Rust",
+      "stars": 17602,
+      "forks": 1493,
+      "topics": [
+        "ann",
+        "avx512",
+        "embedding",
+        "embeddings",
+        "faiss",
+        "nearest-neighbor",
+        "neon",
+        "python",
+        "quant",
+        "quantization",
+        "rag",
+        "rust",
+        "simd",
+        "turboquant",
+        "vector-search"
+      ],
+      "pushed": "2026-10-07",
+      "home": "https://pypi.org/project/turbovec/"
+    },
+    {
+      "id": "cr:adbdb933-6cd0-4661-a4e4-3cb727218f3e",
+      "src": "cr",
+      "author": "zigbook.net",
+      "handle": "zigbook.net",
+      "title": "Zigbook – Learn the Zig Programming Language",
+      "date": "2025-11-17",
+      "text": "",
+      "cat": "engineering",
+      "url": "https://www.zigbook.net/",
+      "folder": "Learning & Education/Tutorials & Guides",
+      "sub": "Developer tooling and languages",
+      "kind": "resource",
+      "gist": "Comprehensive open tutorial book for learning the Zig programming language",
+      "tags": [
+        "zig",
+        "systems programming",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "cr:85708bab-89db-43bf-a676-9343231a5668",
+      "src": "cr",
+      "author": "Papiers",
+      "handle": "papiers.ai",
+      "title": "Papiers – Academic Paper Analysis",
+      "date": "2025-11-10",
+      "text": "A workspace for reading and research",
+      "cat": "ai-tools",
+      "url": "https://papiers.ai/",
+      "folder": "Data Science & AI/Machine Learning",
+      "sub": "Research and knowledge bases",
+      "kind": "resource",
+      "gist": "AI workspace for reading, analyzing, and organizing academic research papers",
+      "tags": [
+        "research",
+        "paper reading",
+        "notes"
+      ]
+    },
+    {
+      "id": "cr:d1c23918-09d0-4361-9f0b-fa2f92f4127f",
+      "src": "cr",
+      "author": "Sealos",
+      "handle": "sealos.io",
+      "title": "Case Study: How We Reduced a Container Image by 99.7% (800GB to 2GB) | Sealos Blog",
+      "date": "2025-11-03",
+      "text": "Discover how the Sealos team solved a critical disk exhaustion issue by optimizing a bloated 800GB container image down to 2GB. Learn our methods for squashing layers and manipulating OCI images to reclaim storage and boost performance.",
+      "cat": "engineering",
+      "url": "https://sealos.io/blog/reduce-container-image-size-case-study",
+      "folder": "Articles & Blogs/Tech Articles",
+      "sub": "DevOps and cloud infrastructure",
+      "kind": "explainer",
+      "gist": "Engineering post on shrinking an 800GB container image to 2GB",
+      "tags": [
+        "docker",
+        "containers",
+        "oci",
+        "optimization"
+      ]
+    },
+    {
+      "id": "cr:94bdb076-0e7a-461e-adce-d08056e4c622",
+      "src": "cr",
+      "author": "Databento",
+      "handle": "databento.com",
+      "title": "Why we didn't rewrite our feed handler in Rust | Databento Blog",
+      "date": "2025-10-23",
+      "text": "We recently faced an interesting decision: what language should we use to rewrite our market data feed handler? Despite Rust's growing popularity in fintech and our own successful use of it in other systems, we chose C++.",
+      "cat": "engineering",
+      "url": "https://databento.com/blog/why-we-didnt-rewrite-our-feed-handler-in-rust",
+      "folder": "Articles & Blogs/Tech Articles",
+      "sub": "Systems programming",
+      "kind": "explainer",
+      "gist": "Why Databento chose C++ over Rust for their high-throughput feed handler",
+      "tags": [
+        "rust",
+        "c++",
+        "low latency",
+        "fintech"
+      ]
+    },
+    {
+      "id": "cr:51afa7d5-ae32-472f-81be-0f5e10182787",
+      "src": "cr",
+      "author": "Cloudflare Blog",
+      "handle": "blog.cloudflare.com",
+      "title": "Unpacking Cloudflare Workers CPU Performance Benchmarks",
+      "date": "2025-10-15",
+      "text": "Cloudflare investigated CPU performance benchmark results for Workers, uncovering and fixing issues in infrastructure, V8 garbage collection, and OpenNext optimizations. These improvements have made Cloudflare Workers faster for all customers.",
+      "cat": "engineering",
+      "url": "https://blog.cloudflare.com/unpacking-cloudflare-workers-cpu-performance-benchmarks/?utm_campaign=cf_blog&utm_content=20251014&utm_medium=organic_social&utm_source=twitter/",
+      "folder": "Articles & Blogs/Tech Blogs",
+      "sub": "DevOps and cloud infrastructure",
+      "kind": "explainer",
+      "gist": "Investigation into Cloudflare Workers CPU benchmarks, V8 GC, and OpenNext optimizations",
+      "tags": [
+        "cloudflare workers",
+        "benchmarks",
+        "v8",
+        "serverless"
+      ]
+    },
+    {
+      "id": "cr:ed981ef2-a851-42da-b6b7-133b57c67d8b",
+      "src": "cr",
+      "author": "nickcraver.com",
+      "handle": "nickcraver.com",
+      "title": "Nick Craver - Stack Overflow: The Architecture - 2016 Edition",
+      "date": "2025-10-05",
+      "text": "This is #1 in a very long series of posts on Stack Overflow’s architecture. Welcome.Previous post (#0): Stack Overflow: A Technical DeconstructionNext post...",
+      "cat": "engineering",
+      "url": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/",
+      "folder": "Articles & Blogs/Tech Articles",
+      "sub": "System design and architecture",
+      "kind": "explainer",
+      "gist": "Deep dive into Stack Overflow high traffic infrastructure and system architecture",
+      "tags": [
+        "stackoverflow",
+        "architecture",
+        "scalability",
+        "sysadmin"
+      ]
+    },
+    {
+      "id": "cr:a1aa1adc-092e-4cf5-8259-67ac74a10d18",
+      "src": "cr",
+      "author": "pedropark99.github.io",
+      "handle": "pedropark99.github.io",
+      "title": "1  Introducing Zig – Introduction to Zig",
+      "date": "2025-10-01",
+      "text": "",
+      "cat": "engineering",
+      "url": "https://pedropark99.github.io/zig-book/Chapters/01-zig-weird.html",
+      "folder": "Learning & Education/Tutorials & Guides",
+      "sub": "Developer tooling and languages",
+      "kind": "resource",
+      "gist": "Introductory guide to learning the Zig programming language for developers",
+      "tags": [
+        "zig",
+        "systems programming",
+        "compilers"
+      ]
+    },
+    {
+      "id": "cr:44c24ed4-8bae-4da3-8867-0acd9c8f5da5",
+      "src": "cr",
+      "author": "zig.guide",
+      "handle": "zig.guide",
+      "title": "Welcome | zig.guide",
+      "date": "2025-10-01",
+      "text": "Get started with the Zig programming language. Zig is a general-purpose programming language and toolchain for maintaining robust, optimal, and reusable software.",
+      "cat": "engineering",
+      "url": "https://zig.guide/",
+      "folder": "Design & UX/UI/UX Design",
+      "sub": "Developer tooling and languages",
+      "kind": "resource",
+      "gist": "Structured guide and documentation for learning the Zig programming language",
+      "tags": [
+        "zig",
+        "tutorial",
+        "systems programming"
+      ]
+    },
+    {
+      "id": "cr:d33e90c8-ec17-486d-a6c8-f5591510a0ba",
+      "src": "cr",
+      "author": "anthropic.com",
+      "handle": "anthropic.com",
+      "title": "Effective context engineering for AI agents \\ Anthropic",
+      "date": "2025-10-01",
+      "text": "In this post, we explore strategies for effectively curating and managing their context.",
+      "cat": "ai-coding",
+      "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+      "folder": "Data Science & AI/Machine Learning",
+      "sub": "Evals and memory systems",
+      "kind": "explainer",
+      "gist": "Techniques from Anthropic for managing and optimizing context windows in AI agents",
+      "tags": [
+        "anthropic",
+        "context window",
+        "ai agents",
+        "llms"
+      ]
+    },
+    {
+      "id": "cr:8d64acbd-b553-4974-8336-e412f75d194f",
+      "src": "cr",
+      "author": "seangoedecke.com",
+      "handle": "seangoedecke.com",
+      "title": "Everything I know about good system design",
+      "date": "2025-10-01",
+      "text": "I see a lot of bad system design advice. One classic is the LinkedIn-optimized “bet you never heard of queues” style of post, presumably aimed at people who are…",
+      "cat": "engineering",
+      "url": "https://www.seangoedecke.com/good-system-design/",
+      "folder": "Design & UX/UI/UX Design",
+      "sub": "System design and architecture",
+      "kind": "insight",
+      "gist": "Practical critique and realistic lessons for effective real world system design",
+      "tags": [
+        "system design",
+        "architecture",
+        "backend"
+      ]
+    },
+    {
+      "id": "cr:99b699c4-021e-4057-bf4b-24bb4e941bd2",
+      "src": "cr",
+      "author": "David Martínez-Rubio",
+      "handle": "damaru2.github.io",
+      "title": "David Martínez-Rubio – Queueing to publish in AI (and CS)",
+      "date": "2025-09-29",
+      "text": "Welcome to my academic site.",
+      "cat": "ai-models",
+      "url": "https://damaru2.github.io/general/queueing_to_publish_in_AI_or_CS/",
+      "folder": "Data Science & AI/Machine Learning",
+      "sub": "Scientific discovery and mathematics",
+      "kind": "insight",
+      "gist": "Mathematical modeling of the peer review and acceptance bottlenecks in AI conferences",
+      "tags": [
+        "peer review",
+        "machine learning",
+        "academia",
+        "queueing theory"
+      ]
+    },
+    {
+      "id": "cr:7030c9b7-4deb-4637-891b-1b2c47ff4b5d",
+      "src": "cr",
+      "author": "supaiku.com",
+      "handle": "supaiku.com",
+      "title": "attention is logarithmic, actually",
+      "date": "2025-09-26",
+      "text": "supaiku dot com § attention is logarithmic, actually § time complexity is a very bad model when working with parallelism. in which i make the case for work-depth analysis instead of time complexity.",
+      "cat": "ml-learning",
+      "url": "https://supaiku.com/attention-is-logarithmic",
+      "folder": "Data Science & AI/Machine Learning",
+      "sub": "Transformer architecture and attention",
+      "kind": "explainer",
+      "gist": "Why parallel transformer attention exhibits logarithmic depth rather than quadratic complexity",
+      "tags": [
+        "transformers",
+        "attention",
+        "algorithms",
+        "parallelism"
+      ]
+    },
+    {
+      "id": "cr:496c3b6d-6f86-4856-9ca1-21cd895aee9d",
+      "src": "cr",
+      "author": "cs329a.stanford.edu",
+      "handle": "cs329a.stanford.edu",
+      "title": "Stanford CS329A | Self-Improving AI Agents",
+      "date": "2026-12-21",
+      "text": "",
+      "cat": "ai-coding",
+      "url": "https://cs329a.stanford.edu/",
+      "sub": "Agent architecture and harness",
+      "kind": "resource",
+      "gist": "Stanford course syllabus covering self-improving AI agents, RL scaling, and reasoning",
+      "tags": [
+        "agents",
+        "stanford",
+        "rl",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "cr:bc87c3c8-3be4-4f63-901b-e8859b368f13",
+      "src": "cr",
+      "author": "hexagonmath.org",
+      "handle": "hexagonmath.org",
+      "title": "Quantum Physics · Hexagon",
+      "date": "2026-12-21",
+      "text": "A repository for research-level works in the mathematical sciences and theoretical computer science.",
+      "cat": "science",
+      "url": "https://hexagonmath.org/search?subject=quant-ph",
+      "sub": "Quantum computing",
+      "kind": "resource",
+      "gist": "Archive of research-level papers in quantum physics and theoretical computer science",
+      "tags": [
+        "quantum physics",
+        "theoretical cs",
+        "research"
+      ]
+    },
+    {
+      "id": "cr:ad03d4a3-f543-4956-a690-d7b2ceb833bb",
+      "src": "cr",
+      "author": "alphaxiv.org",
+      "handle": "alphaxiv.org",
+      "title": "AI & Human Co-Improvement for Safer Co-Superintelligence | alphaXiv",
+      "date": "2026-12-21",
+      "text": "",
+      "cat": "ai-models",
+      "url": "https://www.alphaxiv.org/abs/2512.05356",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "resource",
+      "gist": "Research paper discussion on AI and human co-improvement for safer superintelligence",
+      "tags": [
+        "ai safety",
+        "alignment",
+        "superintelligence"
+      ]
+    },
+    {
+      "id": "cr:a76fe002-0f4d-4650-ba26-980514069cbc",
+      "src": "cr",
+      "author": "Manning Publications",
+      "handle": "manning.com",
+      "title": "CUDA for LLMs - Elliot Arledge | Manning",
+      "date": "2026-12-21",
+      "text": "“A fundamental guide for CUDA and modern GPU architecture and their application in the field of AI.” —Bryce Adelstein Lelbach, NVIDIA The difference between a…",
+      "cat": "ml-learning",
+      "url": "https://www.manning.com/books/cuda-for-llms",
+      "sub": "GPU architecture and CUDA",
+      "kind": "resource",
+      "gist": "Manning book guide to CUDA programming and building fast transformer kernels",
+      "tags": [
+        "cuda",
+        "gpu",
+        "transformers",
+        "kernels"
+      ]
+    },
+    {
+      "id": "cr:9343dc15-0929-4830-9538-1c9a238cca12",
+      "src": "cr",
+      "author": "huggingface.co",
+      "handle": "huggingface.co",
+      "title": "ecogpt/humanizer-v195b-nvfp4 · Hugging Face",
+      "date": "2026-12-21",
+      "text": "Text Generation model with 79B parameters. Download, explore files and run it on Hugging Face.",
+      "cat": "ai-models",
+      "url": "https://huggingface.co/ecogpt/humanizer-v195b-nvfp4",
+      "sub": "Open weights and deployment",
+      "kind": "resource",
+      "gist": "Quantized dense Mistral fine-tune model for humanizing AI text generation",
+      "tags": [
+        "mistral",
+        "quantization",
+        "huggingface",
+        "llms"
+      ]
+    },
+    {
+      "id": "cr:233a291e-1751-423b-a27b-67539ab80929",
+      "src": "cr",
+      "author": "arXiv.org",
+      "handle": "arxiv.org",
+      "title": "[2612.21906v1] Rethinking Vector Search in Databases with Local Indexes",
+      "date": "2026-12-19",
+      "text": "We propose to rethink vector indexing in databases by adapting vector storage and lookup to the facilities of a DBMS, rather than bolting a vector library onto it. Concretely, we introduce DuckIR, a deep database integration of PDX vector indexing in DuckDB that creates one local index per DuckDB",
+      "cat": "engineering",
+      "url": "https://arxiv.org/abs/2612.21906v1",
+      "sub": "Database internals and storage",
+      "kind": "resource",
+      "gist": "Research paper integrating local vector indexes directly into DuckDB row groups",
+      "tags": [
+        "duckdb",
+        "vector search",
+        "databases",
+        "indexing"
+      ],
+      "more": 1
+    },
+    {
+      "id": "hn:50397429",
+      "src": "hn",
+      "author": "hightouch.com",
+      "handle": "hightouch.com",
+      "title": "A Jev that can ask Opus for help gives Opus accuracy at 4x lower cost",
+      "date": "2026-11-07",
+      "text": "We tested Jev and GPT-6 Luna as judges for identity resolution. A hybrid of Jev and Claude Opus matched frontier accuracy at over 4x lower cost.",
+      "cat": "ai-models",
+      "hn": "https://news.ycombinator.com/item?id=50397429",
+      "pts": 603,
+      "cmts": 156,
+      "url": "https://hightouch.com/blog/llm-judges-identity-resolution",
+      "sub": "Model architectures and efficiency",
+      "kind": "explainer",
+      "gist": "Hightouch pairs Jev and Claude Opus for identity resolution at 4x lower cost",
+      "tags": [
+        "jev",
+        "claude opus",
+        "llm judges",
+        "identity resolution"
+      ]
+    },
+    {
+      "id": "hn:48002136",
+      "src": "hn",
+      "author": "GitHub",
+      "handle": "github.com",
+      "title": "DeepClaude – Claude Code agent loop with DeepSeek V4 Pro",
+      "date": "2026-05-04",
+      "text": "Use Claude Code's autonomous agent loop with DeepSeek V4 Pro, OpenRouter, or any Anthropic-compatible backend. Same UX, 17x cheaper. - aattaran/deepclaude",
+      "cat": "ai-coding",
+      "hn": "https://news.ycombinator.com/item?id=48002136",
+      "pts": 678,
+      "cmts": 281,
+      "url": "https://github.com/aattaran/deepclaude",
+      "sub": "Claude Code workflows",
+      "kind": "resource",
+      "gist": "DeepClaude runs Claude Code's agent loop with DeepSeek V4 Pro or OpenRouter",
+      "tags": [
+        "claude code",
+        "deepseek",
+        "openrouter",
+        "agent loop"
+      ]
+    },
+    {
+      "id": "hn:47843194",
+      "src": "hn",
+      "author": "zef-lang.dev",
+      "handle": "zef-lang.dev",
+      "title": "How to make a fast dynamic language interpreter",
+      "date": "2026-04-21",
+      "text": "",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=47843194",
+      "pts": 252,
+      "cmts": 60,
+      "url": "https://zef-lang.dev/implementation",
+      "sub": "Developer tooling and languages",
+      "kind": "explainer",
+      "gist": "Optimizing the Zef AST walking interpreter to rival Lua and CPython",
+      "tags": [
+        "interpreter",
+        "zef",
+        "ast",
+        "performance"
+      ]
+    },
+    {
+      "id": "hn:47680005",
+      "src": "hn",
+      "author": "YouTube",
+      "handle": "youtube.com",
+      "title": "DRAM has a design flaw from 1966. I bypassed it [video]",
+      "date": "2026-04-08",
+      "text": "Related: Tailslayer: Library for reducing tail latency in RAM reads - https://news.ycombinator.com/item?id=47680023 - April 2026 (23 comments)",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=47680005",
+      "pts": 402,
+      "cmts": 153,
+      "url": "https://www.youtube.com/watch?v=KKbgulTp3FE",
+      "sub": "Systems programming",
+      "kind": "explainer",
+      "gist": "Video explaining a 1966 DRAM design flaw and how to bypass it",
+      "tags": [
+        "dram",
+        "hardware",
+        "latency",
+        "tailslayer"
+      ]
+    },
+    {
+      "id": "hn:47640875",
+      "src": "hn",
+      "author": "Gist",
+      "handle": "gist.github.com",
+      "title": "LLM Wiki – example of an \"idea file\"",
+      "date": "2026-04-04",
+      "text": "https://x.com/karpathy/status/2040470801506541998\nhttps://xcancel.com/karpathy/status/2040470801506541998",
+      "cat": "ai-coding",
+      "hn": "https://news.ycombinator.com/item?id=47640875",
+      "pts": 296,
+      "cmts": 95,
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "sub": "Prompt engineering and rules",
+      "kind": "resource",
+      "gist": "Andrej Karpathy's LLM Wiki gist as an example idea file",
+      "tags": [
+        "karpathy",
+        "llm wiki",
+        "idea file"
+      ]
+    },
+    {
+      "id": "hn:47562135",
+      "src": "hn",
+      "author": "GitHub",
+      "handle": "github.com",
+      "title": "Show HN: TurboQuant for vector search – 2-4 bit compression",
+      "date": "2026-03-29",
+      "text": "A vector index built on TurboQuant, written in Rust with Python bindings - RyanCodrai/turbovec",
+      "cat": "ml-learning",
+      "hn": "https://news.ycombinator.com/item?id=47562135",
+      "pts": 89,
+      "cmts": 6,
+      "url": "https://github.com/RyanCodrai/py-turboquant",
+      "sub": "Vector search and RAG",
+      "kind": "resource",
+      "gist": "Turbovec vector index using TurboQuant compression in Rust with Python bindings",
+      "tags": [
+        "turboquant",
+        "vector search",
+        "rust",
+        "quantization"
+      ]
+    },
+    {
+      "id": "hn:46531280",
+      "src": "hn",
+      "author": "OpenAI",
+      "handle": "openai.com",
+      "title": "ChatGPT Health",
+      "date": "2026-01-08",
+      "text": "ChatGPT Health is a dedicated experience that securely connects your health data and apps, with privacy protections and a physician-informed design.",
+      "cat": "ai-tools",
+      "hn": "https://news.ycombinator.com/item?id=46531280",
+      "pts": 438,
+      "cmts": 656,
+      "url": "https://openai.com/index/introducing-chatgpt-health/",
+      "sub": "Research and knowledge bases",
+      "kind": "news",
+      "gist": "OpenAI introduces ChatGPT Health connecting personal health data and apps",
+      "tags": [
+        "chatgpt",
+        "openai",
+        "health data"
+      ]
+    },
+    {
+      "id": "hn:46437288",
+      "src": "hn",
+      "author": "GitHub",
+      "handle": "github.com",
+      "title": "Zpdf: PDF text extraction in Zig",
+      "date": "2025-12-31",
+      "text": "Zero-copy PDF text extraction library written in Zig. High-performance, memory-mapped parsing with SIMD acceleration. - Lulzx/zpdf",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=46437288",
+      "pts": 217,
+      "cmts": 87,
+      "url": "https://github.com/Lulzx/zpdf",
+      "sub": "Systems programming",
+      "kind": "resource",
+      "gist": "Zpdf zero copy PDF text extraction library written in Zig with SIMD",
+      "tags": [
+        "zig",
+        "pdf",
+        "simd",
+        "zpdf"
+      ]
+    },
+    {
+      "id": "hn:46435308",
+      "src": "hn",
+      "author": "hackerbook.dosaygo.com",
+      "handle": "hackerbook.dosaygo.com",
+      "title": "Show HN: 22 GB of Hacker News in SQLite",
+      "date": "2025-12-30",
+      "text": "Community, All the HN belong to you. This is an archive of hacker news that fits in your browser. When I made HN Made of Primes I realized I could probably do this offline sqlite/wasm thing with the whole GBs of archive. The whole dataset. So I tried it, and this is it. Have Hacker News on your",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=46435308",
+      "pts": 730,
+      "cmts": 221,
+      "url": "https://hackerbook.dosaygo.com",
+      "sub": "Database internals and storage",
+      "kind": "resource",
+      "gist": "Offline 22 GB Hacker News archive from 2006 to 2025 in SQLite WASM",
+      "tags": [
+        "sqlite",
+        "wasm",
+        "hacker news",
+        "archive"
+      ],
+      "more": 1
+    },
+    {
+      "id": "hn:44891596",
+      "src": "hn",
+      "author": "danfabulich.medium.com",
+      "handle": "danfabulich.medium.com",
+      "title": "LLMs tell bad jokes because they avoid surprises",
+      "date": "2025-08-13",
+      "text": "",
+      "cat": "ai-models",
+      "hn": "https://news.ycombinator.com/item?id=44891596",
+      "pts": 140,
+      "cmts": 145,
+      "url": "https://danfabulich.medium.com/llms-tell-bad-jokes-because-they-avoid-surprises-7f111aac4f96",
+      "sub": "Safety, alignment, and interpretability",
+      "kind": "insight",
+      "gist": "Why LLMs tell bad jokes by avoiding surprising outputs",
+      "tags": [
+        "llm",
+        "humor",
+        "comedy"
+      ]
+    },
+    {
+      "id": "hn:44982491",
+      "src": "hn",
+      "author": "blog.habets.se",
+      "handle": "blog.habets.se",
+      "title": "Go is still not good",
+      "date": "2025-08-22",
+      "text": "Previous posts Why Go is not my favourite language and Go programs are not portable have me critiquing Go for over a decade.",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=44982491",
+      "pts": 646,
+      "cmts": 837,
+      "url": "https://blog.habets.se/2025/07/Go-is-still-not-good.html",
+      "sub": "Developer tooling and languages",
+      "kind": "insight",
+      "gist": "Critique of Go language design flaws including error variable scoping",
+      "tags": [
+        "golang",
+        "language design",
+        "error handling"
+      ]
+    },
+    {
+      "id": "hn:44910865",
+      "src": "hn",
+      "author": "Vadim Drobinin - Founder & iOS Engineer",
+      "handle": "drobinin.com",
+      "title": "I accidentally became PureGym’s unofficial Apple Wallet developer",
+      "date": "2025-08-15",
+      "text": "How I reverse-engineered PureGym's API to build a working Apple Wallet pass with PassKit, Vapor, and mitmproxy - end-to-end iOS reverse engineering walkthrough.",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=44910865",
+      "pts": 649,
+      "cmts": 176,
+      "url": "https://drobinin.com/posts/how-i-accidentally-became-puregyms-unofficial-apple-wallet-developer/",
+      "sub": "Security and cryptography",
+      "kind": "explainer",
+      "gist": "Reverse engineering PureGym's API to build an Apple Wallet pass",
+      "tags": [
+        "reverse engineering",
+        "passkit",
+        "vapor",
+        "mitmproxy"
+      ]
+    },
+    {
+      "id": "hn:44855157",
+      "src": "hn",
+      "author": "engineering.fyi",
+      "handle": "engineering.fyi",
+      "title": "Show HN: Engineering.fyi – Search across tech engineering blogs in one place",
+      "date": "2025-08-10",
+      "text": "I built a search engine for engineering blogs because I was tired of manually checking individual company blogs to find real-world production examples.\nThe problem: When learning a new technology, the best insights often come from how companies like Google, Meta, or Stripe actually implement it in",
+      "cat": "engineering",
+      "hn": "https://news.ycombinator.com/item?id=44855157",
+      "pts": 470,
+      "cmts": 126,
+      "url": "https://engineering.fyi/",
+      "sub": "System design and architecture",
+      "kind": "resource",
+      "gist": "Engineering.fyi search engine indexing tech engineering blogs from top companies",
+      "tags": [
+        "engineering blogs",
+        "search engine",
+        "production"
+      ],
+      "more": 1
+    },
+    {
+      "id": "hn:44849129",
+      "src": "hn",
+      "author": "ch.at",
+      "handle": "ch.at",
+      "title": "Ch.at – A lightweight LLM chat service accessible through HTTP, SSH, DNS and API",
+      "date": "2025-08-10",
+      "text": "",
+      "cat": "ai-tools",
+      "hn": "https://news.ycombinator.com/item?id=44849129",
+      "pts": 269,
+      "cmts": 72,
+      "url": "https://ch.at/",
+      "sub": "Tools and desktop clients",
+      "kind": "resource",
+      "gist": "Lightweight LLM chat service accessible via HTTP, SSH, DNS, and API",
+      "tags": [
+        "llm",
+        "ssh",
+        "dns",
+        "chat"
+      ]
+    },
+    {
+      "id": "ig:Dg7vkjVtsMf",
+      "src": "ig",
+      "author": "erin meryl mcgurk",
+      "handle": "erinmerylstudy",
+      "title": "Free university courses from Yale, Oxford, and Stanford to learn online",
+      "date": "2026-12-21",
+      "text": "Every one of these changed my life\n\n#learning #courses\n\nTranscript:\nThe easiest way to maximize your intellectual potential is to take advantage of the completely free university courses that exist online. Here are some of the absolute best that will teach you the most about the world. This is",
+      "cat": "mind",
+      "url": "https://www.instagram.com/reel/Dg7vkjVtsMf/",
+      "video": 1,
+      "sub": "Mental models and learning",
+      "kind": "resource",
+      "gist": "Free university courses from Yale, Oxford, and Stanford to learn online",
+      "tags": [
+        "yale",
+        "oxford",
+        "stanford",
+        "philosophy"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:Deet-ALsFeg",
+      "src": "ig",
+      "author": "AP",
+      "handle": "colatefolate",
+      "title": "Leonard Susskind book series for learning real physics and quantum mechanics math",
+      "date": "2026-12-21",
+      "text": "Some said - this book makes you feel like you could have been a Newton. So, yeah, go for it if you want to find out what that feels like ✨\n\nTranscript:\nWhat is the minimum amount of math and physics you need to know in order to go from 'I watch popular science videos' to 'I can begin to understand",
+      "cat": "science",
+      "url": "https://www.instagram.com/reel/Deet-ALsFeg/",
+      "video": 1,
+      "sub": "Physics and optics",
+      "kind": "resource",
+      "gist": "Leonard Susskind book series for learning real physics and quantum mechanics math",
+      "tags": [
+        "leonard susskind",
+        "physics",
+        "quantum mechanics",
+        "theoretical minimum"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:Dd1tTlmJu8b",
+      "src": "ig",
+      "author": "Matt Bitter",
+      "handle": "bitterbuilds",
+      "title": "Neuroplasticity rewards consistent behavioral repetition rather than mere intention for habits",
+      "date": "2026-12-20",
+      "text": "Comment “newsletter” for more thought provoking ideas\n\nTranscript:\nA few months ago, a 22-year-old Olympian said, with neuroplasticity on my side, I can literally become exactly who I want to be. Because once you realize your brain can radically change whenever you want, you start to become its",
+      "cat": "mind",
+      "url": "https://www.instagram.com/reel/Dd1tTlmJu8b/",
+      "video": 1,
+      "sub": "Productivity and habits",
+      "kind": "insight",
+      "gist": "Neuroplasticity rewards consistent behavioral repetition rather than mere intention for habits",
+      "tags": [
+        "neuroplasticity",
+        "habits",
+        "neuroscience",
+        "behavior"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:Dgv6I7KR4gw",
+      "src": "ig",
+      "author": "Seo Brothers",
+      "handle": "seo.bros",
+      "title": "Using open and closed storytelling loops to keep viewers from scrolling",
+      "date": "2026-12-20",
+      "text": "follow for more retention tips\n@seo.bros\n\nTranscript:\nHow do you make a video that's scientifically impossible to scroll past? Open and close loops. What does that mean? So you say something that makes people go, wait, what? So they stay to find out. Then you answer it, and that answer makes them",
+      "cat": "content",
+      "url": "https://www.instagram.com/reel/Dgv6I7KR4gw/",
+      "video": 1,
+      "sub": "Storytelling and creative writing",
+      "kind": "explainer",
+      "gist": "Using open and closed storytelling loops to keep viewers from scrolling",
+      "tags": [
+        "storytelling",
+        "retention",
+        "hooks",
+        "video"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:Df0T9pnyFOH",
+      "src": "ig",
+      "author": "Bennett Waisbren",
+      "handle": "bennettreloaded",
+      "title": "Dialogue on AI abstraction in programming and becoming a beginner again",
+      "date": "2026-12-20",
+      "text": "Is it easier or just different? #weirdcore #animation\n\nTranscript:\nThey're just talking to a computer. They can't even write code. Dave, what was every programming language reaching for with each improvement? Being easier. Each one lets you say the same thing with less gibberish. And where does",
+      "cat": "ai-coding",
+      "url": "https://www.instagram.com/reel/Df0T9pnyFOH/",
+      "video": 1,
+      "sub": "Agent architecture and harness",
+      "kind": "insight",
+      "gist": "Dialogue on AI abstraction in programming and becoming a beginner again",
+      "tags": [
+        "abstraction",
+        "programming",
+        "dialogue",
+        "beginners"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DeQR8k3CmMe",
+      "src": "ig",
+      "author": "Curt Jaimungal",
+      "handle": "curtjaimungal_",
+      "title": "Jacob Tsimerman on mathematical proofs no one understands from first principles",
+      "date": "2026-12-20",
+      "text": "I Think We'll Soon Have Proofs No One Understands. Jacob Tsimerman thinks mathematics will soon rest on proofs no one understands. He describes relying on accepted results whose proofs he cannot currently recreate, and says he understands the pieces he contributed, though not from first principles.",
+      "cat": "science",
+      "url": "https://www.instagram.com/reel/DeQR8k3CmMe/",
+      "video": 1,
+      "sub": "Formal proofs and conjectures",
+      "kind": "insight",
+      "gist": "Jacob Tsimerman on mathematical proofs no one understands from first principles",
+      "tags": [
+        "jacob tsimerman",
+        "mathematics",
+        "proofs",
+        "abstraction"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:Decg9INFepC",
+      "src": "ig",
+      "author": "The New York Times",
+      "handle": "nytimes",
+      "title": "Steven Strogatz reflects on AI doing math and finding human purpose",
+      "date": "2026-12-20",
+      "text": "Artificial intelligence has gone from struggling with basic arithmetic to helping solve some of mathematics’ most famous open problems — and the field is reckoning with what that means.\n\nSteven Strogatz, a professor of mathematics at Cornell University, joined Rachel Abrams on “The Daily” to",
+      "cat": "ai-models",
+      "url": "https://www.instagram.com/reel/Decg9INFepC/",
+      "video": 1,
+      "sub": "Scientific discovery and mathematics",
+      "kind": "insight",
+      "gist": "Steven Strogatz reflects on AI doing math and finding human purpose",
+      "tags": [
+        "steven strogatz",
+        "mathematics",
+        "purpose",
+        "ecclesiastes"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DfnKw3joCLn",
+      "src": "ig",
+      "author": "Nikita Rawlins",
+      "handle": "learning.nik",
+      "title": "Explaining why light stops at the speed of causality and experiences no time",
+      "date": "2026-12-20",
+      "text": "Whaaaat?\n\nTranscript:\nIf light has no mass, why can't it go faster? In theory it can, but something is stopping it. Cuz if you think about it, anything with mass needs more and more energy to speed up. But light has zero mass, which means it doesn't need energy to keep moving. It should be free to",
+      "cat": "science",
+      "url": "https://www.instagram.com/reel/DfnKw3joCLn/",
+      "video": 1,
+      "sub": "Physics and optics",
+      "kind": "explainer",
+      "gist": "Explaining why light stops at the speed of causality and experiences no time",
+      "tags": [
+        "light",
+        "causality",
+        "physics",
+        "time dilation"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DWVBWfECl0e",
+      "src": "ig",
+      "author": "Otto Digby-Dysart",
+      "handle": "ottodigbydysart",
+      "title": "Vocabulary lesson on the word nidificate meaning to build a nest",
+      "date": "2026-04-27",
+      "text": "Nidificate (verb, intransitive) means to build or construct a nest, usually referring to birds. Derived from Latin nīdus (nest) and facere (to make), it describes the active process of creating a home for eggs or young.\n\n#suits #dandy #wordoftheday #wordoftheweek #posh\n\nTranscript:\nDarling, the",
+      "cat": "content",
+      "url": "https://www.instagram.com/reel/DWVBWfECl0e/",
+      "video": 1,
+      "sub": "Writing craft and clarity",
+      "kind": "explainer",
+      "gist": "Vocabulary lesson on the word nidificate meaning to build a nest",
+      "tags": [
+        "vocabulary",
+        "nidificate",
+        "etymology",
+        "words"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DRPZN3sCLj6",
+      "src": "ig",
+      "author": "jyotsanaa 🫪",
+      "handle": "jo._.reads",
+      "title": "Three phase personal curriculum syllabus for critical thinking",
+      "date": "2026-01-03",
+      "text": "ep:2 my #personalcurriculum syllabus is here\n\nTranscript:\nThis is my personal curriculum to develop critical thinking skills. I have divided my syllabus into three different phases so I can learn the skill, apply it, and then test it against real complexities. Phase one is going to be about",
+      "cat": "books",
+      "url": "https://www.instagram.com/reel/DRPZN3sCLj6/",
+      "video": 1,
+      "sub": "Reading habits and notes",
+      "kind": "resource",
+      "gist": "Three phase personal curriculum syllabus for critical thinking",
+      "tags": [
+        "critical thinking",
+        "syllabus",
+        "bell hooks",
+        "amanda montell"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DMOJ0eNNcyh",
+      "src": "ig",
+      "author": "Oliver Oxford",
+      "handle": "oliversoxford",
+      "title": "How social media algorithms use computer vision and NLP",
+      "date": "2025-11-05",
+      "text": "Which community were you part of to get fed this video? #linguistics #linguisticsmajor #naturallanguageprocessing #eldenring\n\nTranscript:\nWhenever a video is uploaded to social media, the algorithm does three things. It first does a computer vision scan of every single thing that appears on screen.",
+      "cat": "ai-models",
+      "url": "https://www.instagram.com/reel/DMOJ0eNNcyh/",
+      "video": 1,
+      "sub": "Model architectures and efficiency",
+      "kind": "explainer",
+      "gist": "How social media algorithms use computer vision and NLP",
+      "tags": [
+        "nlp",
+        "computer vision",
+        "algorithms",
+        "linguistics"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DL7zlIpsJnp",
+      "src": "ig",
+      "author": "human1011",
+      "handle": "humanteneleven",
+      "title": "How Arabic non-concatenative morphology affects brain language processing",
+      "date": "2025-11-05",
+      "text": "My favorite example is qā3 ‘metathesizng’ in wāqi3 because qā3 has a silent root ‘w’ in it\n\n#arabic #arab #semiticlanguages #language #linguistics #brain #neuroscience #psychology #science\n\nTranscript:\nIf you speak Arabic, your brain might work differently from everyone else. I know that sounds",
+      "cat": "science",
+      "url": "https://www.instagram.com/reel/DL7zlIpsJnp/",
+      "video": 1,
+      "sub": "Neuroscience and biomedicine",
+      "kind": "explainer",
+      "gist": "How Arabic non-concatenative morphology affects brain language processing",
+      "tags": [
+        "arabic",
+        "linguistics",
+        "morphology",
+        "neuroscience"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DLk5hLgC0Xr",
+      "src": "ig",
+      "author": "Devon Canup",
+      "handle": "devoncnp",
+      "title": "Why overthinking and fear of exposure kill potential",
+      "date": "2025-11-05",
+      "text": "Stop being the genius who gets nowhere. Inspired by @writtenbyeric.\nComment “10K” and I’ll dm you my Faceless YouTube guide\n\nHi, I’m Devon. I teach people how to get lowkey rich. At 16 I was working in a warehouse. The pay? $400 a week. It didn’t work for me. I got a nail in my back.\nSo over the",
+      "cat": "mind",
+      "url": "https://www.instagram.com/reel/DLk5hLgC0Xr/",
+      "video": 1,
+      "sub": "Mindset and emotional resilience",
+      "kind": "insight",
+      "gist": "Why overthinking and fear of exposure kill potential",
+      "tags": [
+        "execution",
+        "overthinking",
+        "potential",
+        "mindset"
+      ],
+      "more": 1
+    },
+    {
+      "id": "ig:DO-m3yGjiBp",
+      "src": "ig",
+      "author": "Rhythm Malhotra",
+      "handle": "therhythmway_",
+      "title": "Exercise to identify core values based on personal sacrifice",
+      "date": "2025-11-05",
+      "text": "Understanding our core values is a journey of self-discovery that’s incredibly important for connecting with the right people and opportunities.\n\nHere’s how to do the exercise:\n\n1. Take a screenshot of the values checklist.\n2. Review the Checklist: Cross out 25 values that don’t resonate with you",
+      "cat": "mind",
+      "url": "https://www.instagram.com/reel/DO-m3yGjiBp/",
+      "video": 1,
+      "sub": "Mental models and learning",
+      "kind": "resource",
+      "gist": "Exercise to identify core values based on personal sacrifice",
+      "tags": [
+        "core values",
+        "self-discovery",
+        "exercise"
+      ],
+      "more": 1
     }
   ]
 }

@@ -61,7 +61,7 @@ pnpm install
 pnpm dev
 ```
 
-On first run, `pnpm dev` loads a **built-in synthetic demo** (all 6 sources, GitHub READMEs, HN threads, Instagram transcripts) into gitignored `public/`, so you can explore the full UI immediately — or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
+On first run, `pnpm dev` loads a **curated 134-item public demo** (all 6 sources, GitHub READMEs, HN threads, X articles, and Instagram transcripts) into gitignored `public/`, so you can explore the full UI immediately — or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
 
 ---
 
