@@ -1,7 +1,7 @@
 {
   "name": "shelf",
   "version": "0.1.0",
-  "description": "Local-first, static personal knowledge shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram saves — with hybrid keyword + in-browser semantic search.",
+  "description": "Local-first personal RAG & knowledge engine across 6 sources — hybrid in-browser ONNX semantic search (RRF), CSLS similarity graph, LLM categorization, and stdio MCP server for AI coding agents.",
   "license": "MIT",
   "homepage": "https://monkfromearth.github.io/shelf/",
   "repository": {

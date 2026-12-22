@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f0" />
-    <title>Shelf — Documentation &amp; Live Demo</title>
-    <meta name="description" content="Stop losing what you save across the internet. One local-first static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — organized by AI and searchable in your browser." />
+    <title>Shelf — Local-First Personal RAG, Semantic Search &amp; MCP Docs</title>
+    <meta name="description" content="A local-first personal RAG &amp; knowledge engine for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — with in-browser ONNX semantic search, RRF, CSLS graphs, LLM enrichment, and stdio MCP." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
@@ -56,10 +56,10 @@
         <section id="overview" class="hero">
           <div class="hero-dots" aria-hidden="true"></div>
           <div class="hero-inner">
-            <span class="eyebrow"><span class="eyebrow-dot"></span>Built for digital hoarders · AI-organized · Zero backend · MIT</span>
-            <h1>Stop losing the things you save across the internet.</h1>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>Personal RAG · In-Browser ONNX · Stdio MCP · Agent-Native · MIT</span>
+            <h1>A local-first personal RAG engine for everything you save.</h1>
             <p class="lead">
-              If you hoard bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> — don't just star this repo and add it to the pile. Paste one prompt into your coding agent and have your own private, searchable Shelf running in minutes.
+              Shelf compiles your bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a calm static app — with client-side ONNX semantic retrieval, Reciprocal Rank Fusion, CSLS similarity graphs, structured LLM enrichment, and a local MCP server for your coding agents.
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./demo/">Open Live Interactive Demo →</a>
@@ -73,24 +73,24 @@
         </section>
 
         <section id="why-ai" class="doc">
-          <h2>How AI makes your life easier here</h2>
-          <p>Shelf uses AI aggressively where it actually removes tedium — and keeps your reading experience calm, fast, and 100% private.</p>
+          <h2>AI &amp; Retrieval Stack (Zero Server)</h2>
+          <p>Built for digital hoarders who want real retrieval engineering — without cloud vector DB bills, backend maintenance, or cluttered UI.</p>
           <div class="grid-2">
             <div class="card">
-              <div class="card-title">1. AI sets it up for you</div>
-              <p>Ships with <code>AGENTS.md</code>, <code>DESIGN.md</code>, and composable <code>SKILL.md</code> files. Hand the repo to Claude Code, Codex, Cursor, or Antigravity to import your saves and tailor your topics.</p>
+              <div class="card-title">1. In-Browser ONNX Semantic Retrieval</div>
+              <p>Runs <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, 384d) inside a browser Web Worker over int8-quantized vectors (<code>384 bytes/item</code>) fused with lexical IDF via <strong>Reciprocal Rank Fusion</strong>.</p>
             </div>
             <div class="card">
-              <div class="card-title">2. AI organizes the chaos</div>
-              <p><code>pipeline/categorise.py</code> reads thousands of messy bookmarks and assigns clean topics, subtopics, plain-English 1-line gists, and tags — resumable and cached.</p>
+              <div class="card-title">2. Structured LLM Enrichment</div>
+              <p><code>pipeline/categorise.py</code> runs resumable batch extraction (Gemini, OpenAI, or local Ollama) to produce clean topics, subtopics, plain-English gists, and tags across raw posts, READMEs, and transcripts.</p>
             </div>
             <div class="card">
-              <div class="card-title">3. Local in-browser semantic search</div>
-              <p>Search for what you <em>remember</em>, not just exact words. A 23 MB ONNX model runs inside a browser Web Worker — zero cloud APIs or servers needed.</p>
+              <div class="card-title">3. CSLS Similarity Graph</div>
+              <p><code>pipeline/embed.mjs</code> builds a 6-nearest-neighbor graph using Cross-Domain Similarity Local Scaling to eliminate embedding hubness and connect related saves across platforms.</p>
             </div>
             <div class="card">
-              <div class="card-title">4. Your coding agent can read your Shelf</div>
-              <p>Connect the built-in zero-dependency MCP server (<code>mcp/server.mjs</code>) so your coding agent can search your saved repos, articles, and transcripts while you work.</p>
+              <div class="card-title">4. Local MCP Server &amp; Agent Skills</div>
+              <p>Connect <code>mcp/server.mjs</code> so Claude Code, Codex, or Cursor can query your saved library directly, or use <code>AGENTS.md</code>, <code>DESIGN.md</code>, and <code>SKILL.md</code> to set up Shelf with one prompt.</p>
             </div>
           </div>
         </section>

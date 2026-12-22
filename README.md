@@ -5,16 +5,17 @@
 <h1 align="center">Shelf</h1>
 
 <p align="center">
-  <strong>Stop losing the things you save across the internet.</strong><br />
-  One calm, local-first static site for your bookmarks from X, LinkedIn, GitHub stars, Chrome, Hacker News, and Instagram — organized by AI, searchable by meaning right in your browser, and queryable by your coding agent via MCP.
+  <strong>A local-first personal RAG &amp; knowledge engine for everything you save across the internet.</strong><br />
+  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — powered by in-browser ONNX semantic search, Reciprocal Rank Fusion, CSLS similarity graphs, LLM enrichment, and a local MCP server for your coding agents.
 </p>
 
 <p align="center">
   <a href="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml"><img src="https://github.com/monkfromearth/shelf/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://monkfromearth.github.io/shelf/"><img src="https://img.shields.io/badge/Docs-GitHub%20Pages-181715?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation" /></a>
   <a href="https://monkfromearth.github.io/shelf/demo/"><img src="https://img.shields.io/badge/Live%20Demo-Open%20Shelf-d87528?style=flat-square&logo=sparkles&logoColor=white" alt="Live Demo" /></a>
-  <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-3b3759?style=flat-square" alt="AGENTS.md" /></a>
-  <a href="./DESIGN.md"><img src="https://img.shields.io/badge/Design%20Spec-DESIGN.md-66625b?style=flat-square" alt="DESIGN.md" /></a>
+  <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Stdio%20Server-3b3759?style=flat-square" alt="MCP Server" /></a>
+  <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/RAG-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
+  <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-66625b?style=flat-square" alt="AGENTS.md" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-181715?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -26,24 +27,26 @@
 
 ## Don't just star this repo and add it to the pile
 
-If you have thousands of bookmarks scattered across X, Chrome folders, GitHub stars, LinkedIn saves, Hacker News favorites, and Instagram reels — **you already know the problem**: you save great things every day and almost never find them again.
+If you hoard thousands of great links, repos, posts, and reels across six different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
 
-**Shelf is built to be set up by AI in minutes, not configured by hand for a weekend.**
-Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a clean topic list for your interests, generate local semantic search vectors, and launch your Shelf.
+Shelf turns that chaos into a **personal, local-first retrieval engine** that stays calm to read and takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local vector embeddings, and wire up MCP memory.
 
-> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite bookmark source (Reddit, YouTube, Readwise, Raindrop, Pocket), a better ranking trick, or a UX idea? Open an issue or send a PR — human-written or agent-assisted.
+> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, YouTube, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR — human-written or agent-assisted.
 
 ---
 
-## How AI makes Shelf effortless
+## AI & Retrieval Architecture
 
-| Layer | What AI does for you | Runs where? |
+Shelf uses modern retrieval and agent engineering where it genuinely removes friction — with **zero cloud vector databases** and **zero inference API calls at query time**:
+
+| Capability | Under the hood | Runs where? |
 |---|---|---|
-| **Setup & extensions** | [`AGENTS.md`](./AGENTS.md), [`DESIGN.md`](./DESIGN.md), and composable [`skills/`](./skills/) let any coding agent import your data or add a new source connector cleanly | Your local coding agent |
-| **Auto-organization** | `pipeline/categorise.py` sorts thousands of messy saves into clean topics, subtopics, 1-line summaries, and tags (resumable, cached) | Gemini or any OpenAI-compatible API *(optional)* |
-| **Search by meaning** | A tiny 23 MB ONNX model (`snowflake-arctic-embed-xs`) runs right inside a browser Web Worker — type what you *remember*, not just exact words | **100% in your browser** (zero server / API calls) |
-| **Related saves** | Precomputes 6 genuinely related items per save across all 6 sources using CSLS hubness correction | Offline during `pnpm embed` |
-| **Agent memory (MCP)** | Built-in zero-dependency [`mcp/server.mjs`](./mcp/server.mjs) lets your coding agent search your bookmarks and read saved READMEs/transcripts while you work | Local stdio MCP |
+| **In-Browser Dense Retrieval** | Runs `Snowflake/snowflake-arctic-embed-xs` (q8 ONNX, 384d CLS embeddings) via `onnxruntime-web` inside a lazy ES Web Worker over int8-quantized vectors (`384 bytes/item`) | **100% client-side (WASM)** |
+| **Hybrid RRF Search** | Fuses instant lexical word-start IDF ranking (title/gist/tag boosted) with dense cosine scores via **Reciprocal Rank Fusion (`k = 60`)** | Browser main thread + Worker |
+| **CSLS Similarity Graph** | Precomputes 6 `Related` items per save using **Cross-Domain Similarity Local Scaling** + metadata rescoring to suppress embedding hubness | Offline (`pnpm embed`) |
+| **LLM Enrichment Pipeline** | Resumable batch structured extraction (`pipeline/categorise.py`) producing constrained topics, subtopics, concise gists, and tags — supports Gemini, OpenAI, or local Ollama endpoints | Offline (`categorise.py`) |
+| **Agent Memory (MCP)** | Zero-dependency stdio **Model Context Protocol** server (`mcp/server.mjs`) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` to coding agents | Local stdio MCP |
+| **Agent-Native Repo Specs** | Ships [`AGENTS.md`](./AGENTS.md), [`DESIGN.md`](./DESIGN.md), composable [`skills/*/SKILL.md`](./skills/), Draft 2020-12 [`schemas/data.schema.json`](./schemas/data.schema.json), and [`llms.txt`](https://monkfromearth.github.io/shelf/llms.txt) | Any AI coding harness |
 
 ---
 
@@ -64,7 +67,7 @@ On first run, `pnpm dev` loads a **built-in synthetic demo** (all 6 sources, Git
 
 ## Set up with YOUR saves (1 prompt)
 
-Don't want to read pipeline flags? Open this folder in **Claude Code, Codex, Cursor, or Antigravity** and paste:
+Don't want to configure pipeline flags by hand? Open this folder in **Claude Code, Codex, Cursor, or Antigravity** and paste:
 
 > *"Read `AGENTS.md` and `skills/shelf-setup/SKILL.md`, then help me import my GitHub stars, Chrome bookmarks, and Hacker News favorites into Shelf, build a topic taxonomy tailored to my saves, run local embeddings, and verify with `pnpm check`."*
 
@@ -82,14 +85,14 @@ python3 pipeline/sources/hacker_news.py --user <your-hn-username>
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
 python3 pipeline/sources/import_jsonl.py --source ig --input /path/to/ig-export.jsonl
 
-# 2. Optional: AI topic / gist / tag labeling (Gemini or OpenAI-compatible)
+# 2. Optional: structured LLM topic / gist / tag labeling (Gemini, OpenAI, or local Ollama)
 python3 pipeline/categorise.py
 
-# 3. Export static bundle & validate
+# 3. Export static bundle & validate against JSON Schema
 python3 pipeline/export.py
 python3 pipeline/validate.py --dir public
 
-# 4. Optional: build local semantic search vectors + Related graph
+# 4. Optional: build local int8 embeddings + CSLS Related graph + browser ONNX assets
 pnpm embed
 
 # 5. Launch locally or build static dist/
@@ -139,9 +142,9 @@ Want to add **Reddit, YouTube, Readwise, Raindrop, or Pocket**? Point your agent
 
 ---
 
-## Give Your AI Coding Agent Access via MCP
+## Connect Your Coding Agent via MCP
 
-Shelf includes a **zero-dependency local MCP server** ([`mcp/server.mjs`](./mcp/server.mjs)) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` over stdio using the exact same ranking engine as the web app.
+Shelf includes a **zero-dependency local MCP server** ([`mcp/server.mjs`](./mcp/server.mjs)) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` over stdio — sharing the exact `src/search.ts` retrieval engine as the web app.
 
 Add it to Claude Code, Cursor, Codex, or any MCP client:
 
@@ -156,33 +159,33 @@ Add it to Claude Code, Cursor, Codex, or any MCP client:
 }
 ```
 
-Then ask your agent things like *"Check my Shelf for that CUDA kernel repo or SQLite WAL article I saved."*
+Ask your agent *"Search my Shelf for that CUDA kernel repo or SQLite WAL guide I saved"* and it retrieves the exact item, README excerpt, or reel transcript directly into context.
 
 ---
 
-## How It Works (Zero Backend)
+## System Pipeline (Zero Backend)
 
 ```mermaid
 flowchart LR
-  S["6 Sources<br/>(X · LinkedIn · GitHub · Chrome · HN · IG)"] --> J["data/*.jsonl<br/>(gitignored)"]
-  J --> C["pipeline/categorise.py<br/>(Optional AI labeling)"]
+  S["6 Sources<br/>(X · LinkedIn · GitHub · Chrome · HN · IG)"] --> J["data/*.jsonl<br/>(append-only store)"]
+  J --> C["pipeline/categorise.py<br/>(Structured LLM Enrichment)"]
   C --> E["pipeline/export.py<br/>(data · text · articles · WebP)"]
-  E --> V["pipeline/embed.mjs<br/>(arctic-embed-xs int8 + CSLS)"]
-  V --> B["Static dist/<br/>(React 19 + Web Worker RRF)"]
-  E --> M["mcp/server.mjs<br/>(Local AI Agent Memory)"]
+  E --> V["pipeline/embed.mjs<br/>(ONNX int8 + CSLS Graph)"]
+  V --> B["Static dist/<br/>(Web Worker RRF Retrieval)"]
+  E --> M["mcp/server.mjs<br/>(Local Stdio MCP Memory)"]
 ```
 
 `pnpm build` outputs a plain static folder (`dist/`) — host it locally, over **Tailscale + Caddy** (recommended for private bookmarks), or on GitHub Pages / Cloudflare Pages (`SHELF_BASE_PATH=/shelf/ pnpm build`).
 
 ### Storage (Plain JSONL + Static JSON, no database required)
 - **Source of truth**: append-only `data/*.jsonl` files (one JSON object per line, human-inspectable, crash-safe, zero schema migrations).
-- **Runtime bundle**: split static `data.json` (trimmed 300-char previews) + lazy `text.json` + lazy `articles.json` + compact binary `vectors-*.i8` (`384 bytes/item`). Loads ~10,000 saves in milliseconds with zero SQLite server or WASM cold-start.
+- **Runtime bundle**: split static `data.json` (trimmed 300-char previews) + lazy `text.json` + lazy `articles.json` + compact binary `vectors-*.i8` (`384 bytes/item`). Loads ~10,000 saves in tens of milliseconds with zero vector DB or SQLite WASM cold-start.
 
 ---
 
 ## Roadmap, Ideas & Bugs
 
-See the full **[ROADMAP.md](./ROADMAP.md)** for what's coming next (hybrid semantic MCP search, Reddit/YouTube/Readwise/Raindrop connectors, Quick Capture, and scale-up storage options).
+See the full **[ROADMAP.md](./ROADMAP.md)** for what's next (hybrid semantic MCP search, Reddit/YouTube/Readwise/Raindrop connectors, Quick Capture, and scale-up storage options).
 
 - **[Request a feature →](https://github.com/monkfromearth/shelf/issues/new?template=feature_request.yml)**
 - **[Suggest a new source connector →](https://github.com/monkfromearth/shelf/issues/new?template=new_source.yml)**
@@ -192,7 +195,7 @@ See the full **[ROADMAP.md](./ROADMAP.md)** for what's coming next (hybrid seman
 
 ## Docs, Skills & Contributing
 
-- **Documentation & Live Demo**: [monkfromearth.github.io/shelf](https://monkfromearth.github.io/shelf/) (`llms.txt` available at `/llms.txt`)
+- **Documentation & Live Demo**: [monkfromearth.github.io/shelf](https://monkfromearth.github.io/shelf/) (`llms.txt` at `/llms.txt`)
 - **For AI agents**: [`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`skills/shelf-setup/SKILL.md`](./skills/shelf-setup/SKILL.md) · [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md)
 - **Deep dives**: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`pipeline/README.md`](./pipeline/README.md) · [`schemas/data.schema.json`](./schemas/data.schema.json)
 - **Verify locally**: `pnpm check` (TypeScript + native Node tests + Vite build) & `python3 pipeline/validate.py --dir demo`
