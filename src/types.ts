@@ -21,7 +21,7 @@ export type Post = {
   author: string
   handle: string
   headline?: string
-  card?: { t: string; s?: string }
+  card?: { t: string; s?: string; u?: string; d?: string }
   av?: 1 // avatar at media/a/<handle lowercased>.webp (X), media/la/<handle>.webp (LinkedIn), media/ga/<owner lowercased>.webp (GitHub)
   date: string // YYYY-MM-DD, the post's own date
   text: string

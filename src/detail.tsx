@@ -373,10 +373,24 @@ function Body({
             {p.video && !p.imgs && <p className="mt-3 text-[13.5px] text-muted-foreground">This post has a video. Open it on {site} to watch.</p>}
 
             {p.card && (
-              <div className="mt-5 rounded-xl border border-[var(--card-line)] bg-[#faf9f5] px-4 py-3 text-[14.5px] leading-5">
-                <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
-                {p.card.s && <p className="truncate text-[13px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
-              </div>
+              p.card.u ? (
+                <a
+                  href={p.card.u}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-5 block rounded-xl border border-[var(--card-line)] bg-[#faf9f5] px-4 py-3 text-[14.5px] leading-5 transition-colors hover:border-[#bdbdbd]"
+                >
+                  <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
+                  {p.card.d && <p className="mt-1 text-[13.5px] leading-5 text-[#4a4a4a]">{hl(p.card.d, re, "cd")}</p>}
+                  {p.card.s && <p className="mt-1 truncate text-[13px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
+                </a>
+              ) : (
+                <div className="mt-5 rounded-xl border border-[var(--card-line)] bg-[#faf9f5] px-4 py-3 text-[14.5px] leading-5">
+                  <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
+                  {p.card.d && <p className="mt-1 text-[13.5px] leading-5 text-[#4a4a4a]">{hl(p.card.d, re, "cd")}</p>}
+                  {p.card.s && <p className="mt-1 truncate text-[13px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
+                </div>
+              )
             )}
 
             {p.art && <ArticleBlock a={p.art} body={body} open re={re} handle={p.handle} onImage={onImage} />}

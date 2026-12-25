@@ -38,7 +38,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/cache/hf-models
-          key: shelf-hf-arctic-embed-xs-v1
+          key: shelf-hf-arctic-embed-s-v1
 
       - name: Build documentation & live demo
         env:

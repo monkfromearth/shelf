@@ -12,7 +12,7 @@ Shelf is a **static web app** backed by four generated artifacts in `public/` (o
 ## Pipeline stages
 
 ```text
-sources/*.py  -->  data/<source>.jsonl  -->  categorise.py  -->  export.py  -->  embed.mjs  -->  public/
+sources/*.py  -->  data/<source>.jsonl  -->  enrich_links.py  -->  categorise.py  -->  export.py  -->  embed.mjs  -->  public/
 ```
 
 1. **Ingest** one or more sources into `data/<source>.jsonl`:
@@ -20,13 +20,15 @@ sources/*.py  -->  data/<source>.jsonl  -->  categorise.py  -->  export.py  --> 
    - Hacker News favorites: `python3 pipeline/sources/hacker_news.py --user <hn_username>`
    - Chrome bookmarks: `python3 pipeline/sources/chrome_bookmarks.py` (auto-detects local Chrome profile or pass `--file`)
    - X / LinkedIn / Instagram / custom JSON or CSV: `python3 pipeline/sources/import_jsonl.py --source x --input export.json`
-2. **Categorize** *(optional)*:
-   - Copy `.env.example` to `.env` and set `GEMINI_API_KEY` or `OPENAI_API_KEY`.
+2. **Enrich external links** *(optional)*:
+   - Run `python3 pipeline/enrich_links.py` to fetch titles, descriptions, and excerpts for external links inside posts (arXiv API + HTML fallback, YouTube oEmbed, general HTML pages). Cached in `data/cache/links-url.jsonl` and written to `data/links.jsonl`.
+3. **Categorize** *(optional)*:
+   - Uses file-batched Claude Code CLI (`claude -p`, auto-detected when installed; defaults to `opus` with `effort=medium` in isolated temp dirs), or set `GEMINI_API_KEY` or `OPENAI_API_KEY` in `.env` (or pass `--provider claude|gemini|openai`).
    - Customize `data/taxonomy.json` (start from `schemas/taxonomy.example.json`).
    - Run `python3 pipeline/categorise.py`. Labels are cached incrementally in `data/categories.jsonl`.
-3. **Export** static JSON bundle:
-   - `python3 pipeline/export.py` (add `--embed` to also rebuild local semantic vectors).
-4. **Validate**:
+4. **Export** static JSON bundle:
+   - `python3 pipeline/export.py` (attaches link cards from `data/links.jsonl`, normalizes canonical umbrella tags unless `--no-umbrella-tags` is passed; add `--embed` to also rebuild local semantic vectors).
+5. **Validate**:
    - `python3 pipeline/validate.py --dir public`
-5. **Embed** *(optional, enables local semantic search + Related items)*:
-   - `pnpm embed` (runs `node pipeline/embed.mjs`, downloads `Snowflake/snowflake-arctic-embed-xs` once into `data/cache/hf-models`, and copies the browser ONNX runtime into `public/media/`).
+6. **Embed** *(optional, enables local semantic search + Related items)*:
+   - `pnpm embed` (runs `node pipeline/embed.mjs`, downloads `Snowflake/snowflake-arctic-embed-s` once into `data/cache/hf-models`, builds multi-chunk int8 vectors + CSLS Related graph, and copies the browser ONNX runtime into `public/media/`).

@@ -23,12 +23,13 @@ Search in `src/search.ts` combines two independent retrievers using **Reciprocal
 
 1. **Lexical half (instant, main thread)**:
    - Word-start regex matching (`lean` matches `Lean 4`, not `cleaner`).
-   - Stopword filtering (`keyTerms`) + inverse document frequency weighting (`log(1 + N / df)`), doubled for matches in `title`, `gist`, `tags`, `author`, or `subtopic`.
-   - Full query matches come first, followed by top partial matches.
+   - Stopword filtering (`keyTerms`) + inverse document frequency weighting (`log(1 + N / df)`), doubled for matches in `title`, `gist`, `tags`, `card.t`, `author`, or `subtopic`.
+   - Full query matches come first, followed by top partial matches weighted by `share^2` in fusion so partial single-word overlaps do not crowd out full semantic hits.
 2. **Semantic half (lazy, Web Worker)**:
    - On the first search box focus or query (`>= 3` chars), `src/semantic.ts` spawns `src/semantic.worker.ts`.
-   - The worker loads self-hosted `Snowflake/snowflake-arctic-embed-xs` (q8 ONNX) + `onnxruntime-web` from `media/` and an int8-quantized matrix `media/vec/vectors-*.i8` (`384 bytes/item`).
-   - Queries are embedded with the model's asymmetric retrieval prefix (`QUERY_PREFIX`) and scored against every normalized int8 item vector via dot product.
+   - The worker loads self-hosted `Snowflake/snowflake-arctic-embed-s` (q8 ONNX) + `onnxruntime-web` from `media/` and an int8-quantized matrix `media/vec/vectors-*.i8` (`384 bytes/vector`).
+   - Long documents (X Articles, GitHub READMEs, Instagram transcripts) are split into up to 3 overlapping extra chunks (`chunkParent` in `index.json`). At query time, `meaningTop` max-pools chunk scores back to their parent item, and `meaningSelect` applies a dynamic cosine floor (`>= 0.44` and within `0.14` of the best hit) instead of a noisy fixed cutoff.
+   - Queries are embedded with the model's asymmetric retrieval prefix (`QUERY_PREFIX`) and scored against every normalized int8 vector via dot product.
    - Because `src/search.ts` has zero browser globals, `tests/search.test.ts` and external evaluation harnesses run the exact same ranking code as the browser.
 
 ## 3. CSLS-corrected Related items

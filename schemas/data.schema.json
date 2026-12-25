@@ -114,7 +114,9 @@
           "required": ["t"],
           "properties": {
             "t": { "type": "string" },
-            "s": { "type": "string" }
+            "s": { "type": "string" },
+            "u": { "type": "string" },
+            "d": { "type": "string" }
           },
           "additionalProperties": false
         },

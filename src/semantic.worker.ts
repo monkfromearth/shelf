@@ -2,7 +2,7 @@
 // embedding model named in media/vec/index.json, the ONNX runtime and the item vectors, all from this hub (media/), nothing
 // from a CDN or Hugging Face. Then each query: embed it, score every item, send back the best ids.
 import { env, pipeline, type FeatureExtractionPipeline } from "@huggingface/transformers"
-import { MEANING_K, QUERY_PREFIX, meaningTop } from "./search.ts"
+import { MEANING_MAX, QUERY_PREFIX, meaningSelect, meaningTop } from "./search.ts"
 
 type In = { type: "init" } | { type: "query"; q: string }
 export type Out =
@@ -27,6 +27,7 @@ if (onnx.wasm) {
 let model: FeatureExtractionPipeline
 let vecs: Int8Array
 let ids: string[]
+let chunkParent: number[] = []
 let dims = 384
 let loading: Promise<void> | null = null
 let pending: string | null = null
@@ -44,6 +45,7 @@ function load() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const index = await res.json()
     ids = index.ids
+    chunkParent = index.chunkParent ?? []
     dims = index.dims
     // Check that self-hosted ONNX weights are actually present before booting transformers.js
     // (fresh clones ship vec/ for CSLS Related items without committing the 22 MB model binary).
@@ -79,8 +81,9 @@ async function run() {
       pending = null
       const t = performance.now()
       const out = await model(QUERY_PREFIX + q, { pooling: "cls", normalize: true })
-      const top = meaningTop(vecs, dims, out.data as Float32Array, MEANING_K * 2)
-      post({ type: "result", q, ids: top.idx.map((i) => ids[i]), ms: Math.round(performance.now() - t) })
+      const top = meaningTop(vecs, dims, out.data as Float32Array, MEANING_MAX, chunkParent)
+      const picked = meaningSelect(top)
+      post({ type: "result", q, ids: picked.map((i) => ids[i]), ms: Math.round(performance.now() - t) })
     }
   } catch (e) {
     const err = e as { message?: string }

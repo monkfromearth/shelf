@@ -17,7 +17,7 @@ pnpm install
 [ -f .env ] || cp .env.example .env
 mkdir -p data
 ```
-Ask the user (only if unknown) which sources they want to import and whether they want LLM categorization (Gemini or OpenAI-compatible key in `.env`).
+Ask the user (only if unknown) which sources they want to import and whether they want LLM categorization (file-batched Claude Code CLI `claude -p`, or Gemini/OpenAI-compatible key in `.env`).
 
 ## 3. Ingest requested sources
 - **GitHub stars** (check `gh auth status` first):
@@ -29,9 +29,10 @@ Ask the user (only if unknown) which sources they want to import and whether the
 - **X / LinkedIn / Instagram / CSV / JSON exports**:
   `python3 pipeline/sources/import_jsonl.py --source <x|li|ig> --input <file>`
 
-## 4. Tailor taxonomy & categorize (optional)
-1. Copy `schemas/taxonomy.example.json` to `data/taxonomy.json` and adapt topics/subtopics to match the user's saved content.
-2. Run `python3 pipeline/categorise.py --dry-run` to report unlabelled counts, then `python3 pipeline/categorise.py`.
+## 4. Enrich links, tailor taxonomy & categorize (optional)
+1. Optional: run `python3 pipeline/enrich_links.py` to fetch arXiv, YouTube, and HTML titles/excerpts for link-heavy posts.
+2. Copy `schemas/taxonomy.example.json` to `data/taxonomy.json` and adapt topics/subtopics to match the user's saved content.
+3. Run `python3 pipeline/categorise.py --dry-run` to report unlabelled counts, then `python3 pipeline/categorise.py`.
 
 ## 5. Export, validate, embed, verify
 ```bash

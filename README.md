@@ -41,10 +41,11 @@ Shelf uses modern retrieval and agent engineering where it genuinely removes fri
 
 | Capability | Under the hood | Runs where? |
 |---|---|---|
-| **In-Browser Dense Retrieval** | Runs `Snowflake/snowflake-arctic-embed-xs` (q8 ONNX, 384d CLS embeddings) via `onnxruntime-web` inside a lazy ES Web Worker over int8-quantized vectors (`384 bytes/item`) | **100% client-side (WASM)** |
-| **Hybrid RRF Search** | Fuses instant lexical word-start IDF ranking (title/gist/tag boosted) with dense cosine scores via **Reciprocal Rank Fusion (`k = 60`)** | Browser main thread + Worker |
+| **In-Browser Dense Retrieval** | Runs `Snowflake/snowflake-arctic-embed-s` (q8 ONNX, 384d CLS embeddings) via `onnxruntime-web` inside a lazy ES Web Worker over multi-chunk int8-quantized vectors (`384 bytes/vector`) with max-pooling across chunks and dynamic cosine cutoff | **100% client-side (WASM)** |
+| **Hybrid RRF Search** | Fuses instant lexical word-start IDF ranking (title/gist/tag/card boosted, `share^2` partial-match scaling) with dense cosine scores via **Reciprocal Rank Fusion (`k = 60`)** | Browser main thread + Worker |
 | **CSLS Similarity Graph** | Precomputes 6 `Related` items per save using **Cross-Domain Similarity Local Scaling** + metadata rescoring to suppress embedding hubness | Offline (`pnpm embed`) |
-| **LLM Enrichment Pipeline** | Resumable batch structured extraction (`pipeline/categorise.py`) producing constrained topics, subtopics, concise gists, and tags — supports Gemini, OpenAI, or local Ollama endpoints | Offline (`categorise.py`) |
+| **External Link Enrichment** | Stdlib-only SSRF-safe fetcher (`pipeline/enrich_links.py`) resolves arXiv papers, YouTube oEmbed, and HTML titles/excerpts for link-heavy posts into clickable cards and search text | Offline (`enrich_links.py`) |
+| **LLM Enrichment Pipeline** | Resumable batch structured extraction (`pipeline/categorise.py`) producing constrained topics, subtopics, concise gists, and normalized tags (supports file-batched Claude Code CLI `claude -p`, Gemini, OpenAI, or local Ollama) | Offline (`categorise.py`) |
 | **MCP Server** | Zero-dependency stdio **Model Context Protocol** server (`mcp/server.mjs`) exposing `search_shelf`, `get_shelf_item`, and `list_shelf_topics` so coding agents can look up your bookmarks | Local stdio MCP |
 | **Agent-Native Repo Specs** | Ships [`AGENTS.md`](./AGENTS.md), [`DESIGN.md`](./DESIGN.md), composable [`skills/*/SKILL.md`](./skills/), Draft 2020-12 [`schemas/data.schema.json`](./schemas/data.schema.json), and [`llms.txt`](https://monkfromearth.github.io/shelf/llms.txt) | Any AI coding harness |
 
@@ -85,17 +86,20 @@ python3 pipeline/sources/hacker_news.py --user <your-hn-username>
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
 python3 pipeline/sources/import_jsonl.py --source ig --input /path/to/ig-export.jsonl
 
-# 2. Optional: structured LLM topic / gist / tag labeling (Gemini, OpenAI, or local Ollama)
+# 2. Optional: fetch external link metadata (arXiv, YouTube, web pages) for link-heavy posts
+python3 pipeline/enrich_links.py
+
+# 3. Optional: structured LLM topic / gist / tag labeling (Claude Code CLI, Gemini, OpenAI, or Ollama)
 python3 pipeline/categorise.py
 
-# 3. Export static bundle & validate against JSON Schema
+# 4. Export static bundle & validate against JSON Schema
 python3 pipeline/export.py
 python3 pipeline/validate.py --dir public
 
-# 4. Optional: build local int8 embeddings + CSLS Related graph + browser ONNX assets
+# 5. Optional: build local multi-chunk int8 embeddings + CSLS Related graph + browser ONNX assets
 pnpm embed
 
-# 5. Launch locally or build static dist/
+# 6. Launch locally or build static dist/
 pnpm dev
 pnpm build
 ```
@@ -168,9 +172,10 @@ Ask your agent *"Search my Shelf for that CUDA kernel repo or SQLite WAL guide I
 ```mermaid
 flowchart LR
   S["6 Sources<br/>(X · LinkedIn · GitHub · Chrome · HN · IG)"] --> J["data/*.jsonl<br/>(append-only store)"]
-  J --> C["pipeline/categorise.py<br/>(Structured LLM Enrichment)"]
+  J --> L["pipeline/enrich_links.py<br/>(External Link Metadata)"]
+  L --> C["pipeline/categorise.py<br/>(Claude Code · Gemini · OpenAI)"]
   C --> E["pipeline/export.py<br/>(data · text · articles · WebP)"]
-  E --> V["pipeline/embed.mjs<br/>(ONNX int8 + CSLS Graph)"]
+  E --> V["pipeline/embed.mjs<br/>(Multi-Chunk ONNX int8 + CSLS)"]
   V --> B["Static dist/<br/>(Web Worker RRF Retrieval)"]
   E --> M["mcp/server.mjs<br/>(Local Stdio MCP Server)"]
 ```

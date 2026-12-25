@@ -9,7 +9,8 @@ Have an idea that isn't listed here? [Request a feature](https://github.com/monk
 ## Shipped (`v0.1`)
 
 - **6 native sources**: X, LinkedIn, GitHub stars (with README excerpts & language dots), Chrome bookmarks (with folder hierarchy), Hacker News favorites (`▲` scores & discussions), and Instagram reels (with copyable transcripts).
-- **Hybrid search & discovery**: instant lexical word-start IDF ranking + local `Snowflake/snowflake-arctic-embed-xs` int8 ONNX Web Worker via Reciprocal Rank Fusion, plus CSLS-corrected 6-nearest `Related` items.
+- **Hybrid search & discovery**: instant lexical word-start IDF ranking + local `Snowflake/snowflake-arctic-embed-s` int8 ONNX Web Worker with multi-chunk max-pooling, dynamic cosine cutoff, and `share^2` Reciprocal Rank Fusion, plus CSLS-corrected 6-nearest `Related` items.
+- **External link & LLM enrichment**: SSRF-safe link metadata fetcher (`pipeline/enrich_links.py` for arXiv, YouTube, and HTML pages), file-batched Claude Code CLI (`claude -p`) alongside Gemini/OpenAI/Ollama categorization, and canonical umbrella tags.
 - **Editorial UI**: warm stone-and-ink design, Browse hero + 6-source bento + Rediscover spotlight + Topic directory, `List · Compact · Grid` density modes, docked desktop split-pane reader (`>= 1280px`), `⌘K` command palette, and full keyboard navigation (`j`/`k`/`o`/`Enter`/`Esc`/`?`).
 - **Agent-native repo**: `AGENTS.md`, `DESIGN.md`, `skills/*/SKILL.md`, Draft 2020-12 `schemas/data.schema.json`, zero-dependency local MCP server (`mcp/server.mjs`), and GitHub Pages docs + live demo.
 

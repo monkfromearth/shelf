@@ -7,7 +7,7 @@ Instructions for AI coding agents working on **Shelf**. Read this file first bef
 Shelf is a **zero-backend, local-first static web application** for browsing, searching, and rediscovering saved items across six sources (`x`, `li`, `gh`, `cr`, `hn`, `ig`). It ships with:
 - A React 19 + TypeScript + Vite 8 + Tailwind CSS v4 frontend (`src/`)
 - A resumable Python + Node static data pipeline (`pipeline/`)
-- Local in-browser hybrid search (lexical ranking + `Snowflake/snowflake-arctic-embed-xs` int8 ONNX Web Worker via Reciprocal Rank Fusion)
+- Local in-browser hybrid search (lexical ranking + `Snowflake/snowflake-arctic-embed-s` int8 ONNX Web Worker with multi-chunk max-pooling, dynamic cosine cutoff, and Reciprocal Rank Fusion)
 - A synthetic 6-source demo dataset (`demo/`) so the app boots with zero private data
 
 ## Verification commands
@@ -39,9 +39,10 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 | `src/semantic.ts` / `src/semantic.worker.ts` | Lazy Web Worker loading self-hosted ONNX model + `media/vec/vectors-*.i8` |
 | `src/types.ts` | TypeScript contract matching `schemas/data.schema.json` |
 | `schemas/data.schema.json` | Draft 2020-12 JSON Schema for `data.json` |
-| `pipeline/export.py` | Normalizes `data/*.jsonl` + `categories.jsonl` into `{data,text,articles}.json` + WebP thumbnails |
-| `pipeline/categorise.py` | Provider-agnostic resumable LLM categorizer (Gemini or OpenAI-compatible) |
-| `pipeline/embed.mjs` | Computes int8 vectors + CSLS hubness-corrected 6-nearest `Related` graph + copies ONNX browser assets |
+| `pipeline/enrich_links.py` | SSRF-safe external link fetcher (arXiv API + HTML fallback, YouTube oEmbed, HTML meta/excerpts) writing `data/links.jsonl` |
+| `pipeline/export.py` | Normalizes `data/*.jsonl`, `links.jsonl`, and `categories.jsonl` into `{data,text,articles}.json` + umbrella tags + WebP thumbnails |
+| `pipeline/categorise.py` | Resumable LLM categorizer: file-batched Claude Code CLI (`claude -p`), Gemini, or OpenAI-compatible APIs |
+| `pipeline/embed.mjs` | Computes multi-chunk int8 vectors (`chunkParent`) + CSLS hubness-corrected 6-nearest `Related` graph + copies ONNX browser assets |
 | `pipeline/validate.py` | Schema and referential-integrity validator for exported bundles |
 | `pipeline/sources/` | Independent connectors (`github_stars.py`, `hacker_news.py`, `chrome_bookmarks.py`, `import_jsonl.py`) |
 | `DESIGN.md` | Visual tokens, warm stone-and-ink palette, contrast rules, typography, and layout spec |
@@ -55,7 +56,7 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 1. **Zero private data in git**: `data/`, `.env`, `public/data.json`, `public/text.json`, `public/articles.json`, and `public/media/` are gitignored. Never commit user exports, personal handles, API keys, or local paths.
 2. **Zero backend / static-only**: Never introduce a required server, database, or third-party runtime CDN call. Fonts (`@fontsource-variable/inter`), ONNX runtime (`media/ort/`), and embedding weights (`media/models/`) are self-hosted.
 3. **Node-safe pure modules**: Keep `src/order.ts` and `src/search.ts` free of `window`, `document`, and `import.meta.env` so `pnpm test` and external evaluation scripts can execute the exact ranking code the browser runs.
-4. **Vector & worker alignment**: `pipeline/embed.mjs` and `src/semantic.worker.ts` MUST agree on pooling (`cls`), normalization (`true`), int8 scaling (`* 127`), and `QUERY_PREFIX` (`src/search.ts`).
+4. **Vector & worker alignment**: `pipeline/embed.mjs` and `src/semantic.worker.ts` MUST agree on pooling (`cls`), normalization (`true`), int8 scaling (`* 127`), `chunkParent` layout, and `QUERY_PREFIX` (`src/search.ts`).
 5. **Hash URL contract**: All navigation state lives in `location.hash` (`a`, `f`, `t`, `s`, `k`, `m`, `q`, `o`, `v`, `p`, `u`, `g`, `w` in `src/lib.ts`). Do not break existing query keys.
 6. **Accessibility & ergonomics**:
    - Preserve keyboard shortcuts: `Cmd/Ctrl+K`, `/`, `j`/`k`, `Enter`, `o`, `Esc`, `?`.

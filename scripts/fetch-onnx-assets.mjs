@@ -5,7 +5,7 @@
 // search directly from GitHub Pages with zero third-party requests at runtime.
 //
 // Usage:
-//   node scripts/fetch-onnx-assets.mjs [--out public/media] [--model Snowflake/snowflake-arctic-embed-xs] [--cache data/cache/hf-models]
+//   node scripts/fetch-onnx-assets.mjs [--out public/media] [--model Snowflake/snowflake-arctic-embed-s] [--cache data/cache/hf-models]
 
 import { createRequire } from "node:module"
 import fs from "node:fs"
@@ -20,7 +20,7 @@ const opt = (flag, fallback) => {
 }
 
 const OUT_DIR = path.resolve(ROOT, opt("--out", "public/media"))
-const MODEL = opt("--model", "Snowflake/snowflake-arctic-embed-xs")
+const MODEL = opt("--model", "Snowflake/snowflake-arctic-embed-s")
 const CACHE_DIR = path.resolve(ROOT, opt("--cache", "data/cache/hf-models"))
 const MODEL_FILES = ["config.json", "tokenizer.json", "tokenizer_config.json", "onnx/model_quantized.onnx"]
 

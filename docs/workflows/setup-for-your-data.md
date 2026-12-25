@@ -50,9 +50,15 @@ Run whichever connectors apply to you:
   python3 pipeline/sources/import_jsonl.py --source ig --input /path/to/ig-reels.jsonl
   ```
 
-## Step 4: Categorize items *(optional)*
+## Step 4: Enrich external links & categorize items *(optional)*
 
-Set `GEMINI_API_KEY` (or `OPENAI_API_KEY`) in `.env`, then run:
+Fetch titles and excerpts for external links in posts (arXiv, YouTube, HTML pages):
+
+```bash
+python3 pipeline/enrich_links.py
+```
+
+Categorize with Claude Code CLI (`claude -p`, auto-detected when installed), or set `GEMINI_API_KEY` / `OPENAI_API_KEY` in `.env`:
 
 ```bash
 python3 pipeline/categorise.py --dry-run   # preview unlabelled count

@@ -1,15 +1,16 @@
 // Build local int8 embeddings and CSLS-corrected "Related" lists for Shelf.
 //
 // Reads `{data,text,articles}.json` from `--in` (default: ./public), embeds only new or changed
-// items with Snowflake/snowflake-arctic-embed-xs (q8 ONNX, 384 dims, CLS pooling) using the same
+// items (plus overlapping chunks for long articles, READMEs, and transcripts) with
+// Snowflake/snowflake-arctic-embed-s (q8 ONNX, 384 dims, CLS pooling) using the same
 // @huggingface/transformers package the browser worker loads, and writes:
-//   <out>/index.json           {model, dims, n, vec, ids, rel}
-//   <out>/vectors-<hash>.i8    n * dims int8 vectors (unit-normalised * 127)
+//   <out>/index.json           {model, dims, n, chunks, vec, ids, chunkParent, rel}
+//   <out>/vectors-<hash>.i8    (n + chunks) * dims int8 vectors (unit-normalised * 127)
 //   <media>/models/<model>/    self-hosted model weights + tokenizer (unless --no-assets)
 //   <media>/ort/               self-hosted onnxruntime-web CPU wasm + glue (unless --no-assets)
 //
 // Usage:
-//   node pipeline/embed.mjs [--in public] [--out public/media/vec] [--cache data/cache] [--model Snowflake/snowflake-arctic-embed-xs] [--no-assets]
+//   node pipeline/embed.mjs [--in public] [--out public/media/vec] [--cache data/cache] [--model Snowflake/snowflake-arctic-embed-s] [--no-assets]
 
 import { createHash } from "node:crypto"
 import { createRequire } from "node:module"
@@ -30,10 +31,12 @@ const OUT_DIR = path.resolve(ROOT, opt("--out", path.join(IN_DIR, "media/vec")))
 const MEDIA_DIR = path.dirname(OUT_DIR)
 const CACHE_DIR = path.resolve(ROOT, opt("--cache", path.join(process.env.SHELF_DATA_DIR || path.join(ROOT, "data"), "cache")))
 const MODELS_DIR = path.join(CACHE_DIR, "hf-models")
-const MODEL = opt("--model", "Snowflake/snowflake-arctic-embed-xs")
+const MODEL = opt("--model", "Snowflake/snowflake-arctic-embed-s")
 const ASSETS = !args.includes("--no-assets")
 const NEAR = 6
-const CHARS = 1000
+const CHARS = 1200
+const CHUNK_STRIDE = 1000
+const MAX_EXTRA_CHUNKS = 3
 const BATCH = 32
 
 env.cacheDir = MODELS_DIR
@@ -54,14 +57,14 @@ const texts = readJson("text.json", {})
 const arts = readJson("articles.json", {})
 const topics = new Map((data.taxonomy ?? []).map((t) => [t.slug, t.label]))
 
-function docText(p) {
+function itemDocs(p) {
   let body = texts[p.id] ?? p.text ?? ""
   if (p.src === "gh") body = [p.text, (p.topics ?? []).join(", "), p.lang, arts[p.id]].filter(Boolean).join("\n")
   if (p.art) body = [body, p.art.title, arts[p.id] ?? p.art.preview].filter(Boolean).join("\n")
-  if (p.quote) body = [body, p.quote.text, p.quote.art?.title].filter(Boolean).join("\n")
-  if (p.card) body = [body, p.card.t].join("\n")
+  if (p.quote) body = [body, p.quote.text, p.quote.art?.title, arts[`${p.id}:q`]].filter(Boolean).join("\n")
+  if (p.card) body = [body, p.card.t, p.card.d].filter(Boolean).join("\n")
   if (p.src === "cr" && p.folder) body = [body, p.folder].join("\n")
-  body = body.replace(/https?:\/\/\S+/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim().slice(0, CHARS)
+  const clean = body.replace(/https?:\/\/\S+/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim()
   const by =
     p.src === "li"
       ? p.author
@@ -70,9 +73,19 @@ function docText(p) {
         : p.src === "cr" || p.src === "hn"
           ? p.author
           : `${p.author} @${p.handle}`
-  return [p.title, p.gist, body, by, (p.tags ?? []).join(", "), [topics.get(p.cat), p.sub].filter(Boolean).join(" / ")]
-    .filter(Boolean)
-    .join("\n")
+  const meta = [by, (p.tags ?? []).join(", "), [topics.get(p.cat), p.sub].filter(Boolean).join(" / ")].filter(Boolean).join("\n")
+  const head = [p.title, p.gist].filter(Boolean).join("\n")
+  const primary = [head, clean.slice(0, CHARS), meta].filter(Boolean).join("\n")
+
+  const extras = []
+  if (clean.length > CHARS + 150) {
+    for (let pos = CHUNK_STRIDE; pos < clean.length && extras.length < MAX_EXTRA_CHUNKS; pos += CHUNK_STRIDE) {
+      const slice = clean.slice(pos, pos + CHARS).trim()
+      if (slice.length < 150) break
+      extras.push([head, slice, (p.tags ?? []).join(", ")].filter(Boolean).join("\n"))
+    }
+  }
+  return { primary, extras }
 }
 
 // ---- incremental cache ----
@@ -89,9 +102,24 @@ if (fs.existsSync(cacheFile)) {
 }
 
 const posts = data.posts
-const docs = posts.map(docText)
-const hashes = docs.map((d) => createHash("sha1").update(MODEL).update("\0").update(d).digest("hex").slice(0, 16))
-const todo = posts.map((_, i) => i).filter((i) => cache.get(posts[i].id)?.h !== hashes[i])
+const docs = []
+const chunkIds = []
+const chunkTexts = []
+const chunkParent = []
+for (let i = 0; i < posts.length; i++) {
+  const { primary, extras } = itemDocs(posts[i])
+  docs.push(primary)
+  extras.forEach((txt, k) => {
+    chunkIds.push(`${posts[i].id}#c${k + 1}`)
+    chunkTexts.push(txt)
+    chunkParent.push(i)
+  })
+}
+
+const allIds = [...posts.map((p) => p.id), ...chunkIds]
+const allTexts = [...docs, ...chunkTexts]
+const hashes = allTexts.map((d) => createHash("sha1").update(MODEL).update("\0").update(d).digest("hex").slice(0, 16))
+const todo = allIds.map((_, i) => i).filter((i) => cache.get(allIds[i])?.h !== hashes[i])
 
 const t0 = Date.now()
 if (todo.length) {
@@ -99,34 +127,36 @@ if (todo.length) {
   for (let s = 0; s < todo.length; s += BATCH) {
     const idx = todo.slice(s, s + BATCH)
     const out = await extractor(
-      idx.map((i) => docs[i]),
+      idx.map((i) => allTexts[i]),
       { pooling: "cls", normalize: true },
     )
     const dims = out.dims[1]
     idx.forEach((i, k) => {
       const v = Float32Array.from(out.data.subarray(k * dims, (k + 1) * dims))
-      cache.set(posts[i].id, { id: posts[i].id, h: hashes[i], v: Buffer.from(v.buffer).toString("base64") })
+      cache.set(allIds[i], { id: allIds[i], h: hashes[i], v: Buffer.from(v.buffer).toString("base64") })
     })
     if ((s / BATCH) % 10 === 0) process.stdout.write(`\rembedded ${Math.min(s + BATCH, todo.length)}/${todo.length}`)
   }
   process.stdout.write("\n")
-  const keep = new Set(posts.map((p) => p.id))
+  const keep = new Set(allIds)
   const lines = [...cache.values()].filter((r) => keep.has(r.id)).map((r) => JSON.stringify(r))
   fs.writeFileSync(`${cacheFile}.tmp`, `${lines.join("\n")}\n`)
   fs.renameSync(`${cacheFile}.tmp`, cacheFile)
 }
 const embedMs = Date.now() - t0
 
-// ---- int8 quantization ----
-const vecs = posts.map((p) => {
-  const b = Buffer.from(cache.get(p.id).v, "base64")
+// ---- int8 quantization (primary n items first, then extra chunk vectors) ----
+const allVecs = allIds.map((id) => {
+  const b = Buffer.from(cache.get(id).v, "base64")
   return new Float32Array(b.buffer, b.byteOffset, b.byteLength / 4)
 })
-const n = vecs.length
+const n = posts.length
+const vecs = allVecs.slice(0, n)
+const totalVecs = allVecs.length
 const dims = vecs[0].length
-const i8 = new Int8Array(n * dims)
-for (let i = 0; i < n; i++) {
-  const v = vecs[i]
+const i8 = new Int8Array(totalVecs * dims)
+for (let i = 0; i < totalVecs; i++) {
+  const v = allVecs[i]
   let norm = 0
   for (let d = 0; d < dims; d++) norm += v[d] * v[d]
   norm = Math.sqrt(norm) || 1
@@ -192,7 +222,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true })
 const vh = createHash("sha1").update(Buffer.from(i8.buffer)).digest("hex").slice(0, 10)
 const vecName = `vectors-${vh}.i8`
 fs.writeFileSync(path.join(OUT_DIR, vecName), Buffer.from(i8.buffer))
-const index = { model: MODEL, dims, n, vec: vecName, ids: posts.map((p) => p.id), rel }
+const index = { model: MODEL, dims, n, chunks: chunkParent.length, vec: vecName, ids: posts.map((p) => p.id), chunkParent, rel }
 fs.writeFileSync(path.join(OUT_DIR, "index.json.tmp"), JSON.stringify(index))
 fs.renameSync(path.join(OUT_DIR, "index.json.tmp"), path.join(OUT_DIR, "index.json"))
 for (const f of fs.readdirSync(OUT_DIR)) {
@@ -222,7 +252,7 @@ if (ASSETS) {
 
 const kb = (f) => Math.round(fs.statSync(path.join(OUT_DIR, f)).size / 1024)
 console.log(
-  `embed: ${MODEL}, ${n} items, ${todo.length} embedded (${(embedMs / 1000).toFixed(1)}s), ${n - todo.length} cached; ` +
+  `embed: ${MODEL}, ${n} items + ${chunkParent.length} chunks, ${todo.length} embedded (${(embedMs / 1000).toFixed(1)}s), ${allIds.length - todo.length} cached; ` +
     `related in ${(relMs / 1000).toFixed(1)}s; ${vecName} ${kb(vecName)} KB` +
     (ASSETS ? `; ${copied} runtime/model files copied` : ""),
 )

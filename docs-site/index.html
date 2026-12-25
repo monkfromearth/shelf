@@ -91,11 +91,11 @@
           <div class="grid-2">
             <div class="card">
               <div class="card-title">1. In-Browser ONNX Semantic Retrieval</div>
-              <p>Runs <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, 384d) inside a browser Web Worker over int8-quantized vectors (<code>384 bytes/item</code>) fused with lexical IDF via <strong>Reciprocal Rank Fusion</strong>.</p>
+              <p>Runs <code>Snowflake/snowflake-arctic-embed-s</code> (q8 ONNX, 384d) inside a browser Web Worker over multi-chunk int8 vectors (<code>384 bytes/vector</code>) with max-pooling, dynamic cosine cutoff, and <strong>Reciprocal Rank Fusion</strong>.</p>
             </div>
             <div class="card">
-              <div class="card-title">2. Structured LLM Enrichment</div>
-              <p><code>pipeline/categorise.py</code> runs resumable batch extraction (Gemini, OpenAI, or local Ollama) to produce clean topics, subtopics, plain-English gists, and tags across raw posts, READMEs, and transcripts.</p>
+              <div class="card-title">2. Link &amp; LLM Enrichment</div>
+              <p><code>pipeline/enrich_links.py</code> fetches arXiv, YouTube, and web metadata for link-only posts; <code>pipeline/categorise.py</code> runs resumable file-batched Claude Code CLI, Gemini, OpenAI, or Ollama to generate topics, gists, and canonical tags.</p>
             </div>
             <div class="card">
               <div class="card-title">3. CSLS Similarity Graph</div>
@@ -237,10 +237,11 @@ python3 pipeline/sources/github_stars.py
 python3 pipeline/sources/hacker_news.py --user &lt;hn-username&gt;
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
 
-python3 pipeline/categorise.py       # optional LLM topics, gists, tags
+python3 pipeline/enrich_links.py     # optional external link metadata (arXiv, YouTube, HTML)
+python3 pipeline/categorise.py       # optional LLM topics, gists, tags (Claude Code, Gemini, OpenAI)
 python3 pipeline/export.py           # writes public/{data,text,articles}.json
 python3 pipeline/validate.py --dir public
-pnpm embed                           # optional local ONNX embeddings + Related</code></pre>
+pnpm embed                           # optional local multi-chunk ONNX embeddings + Related</code></pre>
           </div>
           <div class="table-wrap">
             <table>
@@ -251,7 +252,8 @@ pnpm embed                           # optional local ONNX embeddings + Related<
                 <tr><td><code>SHELF_DATA_DIR</code></td><td><code>./data</code></td><td>Input source JSONL files, categories, taxonomy, and caches</td></tr>
                 <tr><td><code>SHELF_OUT_DIR</code></td><td><code>./public</code></td><td>Output static bundle (<code>data.json</code>, <code>text.json</code>, <code>articles.json</code>, <code>media/</code>)</td></tr>
                 <tr><td><code>SHELF_BASE_PATH</code></td><td><code>/</code></td><td>Base URL subpath for Vite builds (e.g. <code>/shelf/</code>)</td></tr>
-                <tr><td><code>GEMINI_API_KEY</code></td><td>—</td><td>Enables Gemini categorization in <code>pipeline/categorise.py</code></td></tr>
+                <tr><td><code>SHELF_CLAUDE_MODEL</code></td><td><code>opus</code></td><td>Claude Code CLI model for file-batched <code>pipeline/categorise.py</code> (with <code>SHELF_CLAUDE_EFFORT=medium</code>)</td></tr>
+                <tr><td><code>GEMINI_API_KEY</code></td><td>-</td><td>Enables Gemini categorization in <code>pipeline/categorise.py</code></td></tr>
                 <tr><td><code>OPENAI_API_KEY</code></td><td>—</td><td>Alternative OpenAI-compatible endpoint (<code>OPENAI_BASE_URL</code>, <code>OPENAI_MODEL</code>)</td></tr>
               </tbody>
             </table>
@@ -268,7 +270,7 @@ pnpm embed                           # optional local ONNX embeddings + Related<
             </div>
             <div class="card">
               <div class="card-title">Hybrid RRF Search</div>
-              <p>Instant lexical word-start IDF ranking merges via Reciprocal Rank Fusion (<code>k=60</code>) with <code>Snowflake/snowflake-arctic-embed-xs</code> (q8 ONNX, int8 vectors) in a lazy Web Worker.</p>
+              <p>Instant lexical word-start IDF ranking merges via Reciprocal Rank Fusion (<code>k=60</code>, <code>share^2</code> partial scaling) with <code>Snowflake/snowflake-arctic-embed-s</code> (q8 ONNX, multi-chunk int8 vectors) in a lazy Web Worker.</p>
             </div>
             <div class="card">
               <div class="card-title">CSLS Related Items</div>

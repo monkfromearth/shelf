@@ -420,10 +420,24 @@ export function ListCard({
       {p.imgs && <MediaGrid imgs={p.imgs} by={by} alt={p.gist} video={!!p.video} onOpen={(i, from) => onImage({ imgs: p.imgs!, i, by, alt: p.gist, from })} />}
 
       {p.card && (
-        <div className="mt-4 rounded-xl border border-[var(--card-line)] px-4 py-3 text-[14px] leading-5">
-          <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
-          {p.card.s && <p className="truncate text-[13px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
-        </div>
+        p.card.u ? (
+          <a
+            href={p.card.u}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 block rounded-xl border border-[var(--card-line)] px-4 py-3 text-[14px] leading-5 transition-colors hover:border-[#bdbdbd] hover:bg-[#faf9f5]"
+          >
+            <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
+            {p.card.d && <p className="mt-1 line-clamp-2 text-[13px] text-[#555]">{hl(p.card.d, re, "cd")}</p>}
+            {p.card.s && <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
+          </a>
+        ) : (
+          <div className="mt-4 rounded-xl border border-[var(--card-line)] px-4 py-3 text-[14px] leading-5">
+            <p className="font-medium [overflow-wrap:anywhere]">{hl(p.card.t, re, "ct")}</p>
+            {p.card.d && <p className="mt-1 line-clamp-2 text-[13px] text-[#555]">{hl(p.card.d, re, "cd")}</p>}
+            {p.card.s && <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">{hl(p.card.s, re, "cs")}</p>}
+          </div>
+        )
       )}
 
       {p.art && <ArticleBlock a={p.art} open={false} re={re} handle={p.handle} onImage={onImage} />}

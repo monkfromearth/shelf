@@ -7,6 +7,7 @@ Reads from SHELF_DATA_DIR (default: ./data):
   chrome.jsonl        Chrome bookmarks (optional; produced by sources/chrome_bookmarks.py)
   hn.jsonl            Hacker News favorites (optional; produced by sources/hacker_news.py)
   instagram.jsonl     Instagram saves/reels (optional)
+  links.jsonl         Optional fetched external link metadata (produced by enrich_links.py)
   categories.jsonl    Optional LLM labels {"id","cat","sub","kind","gist","tags"}
   taxonomy.json       Optional custom topic taxonomy (falls back to schemas/taxonomy.example.json)
 
@@ -18,12 +19,13 @@ Writes to SHELF_OUT_DIR (default: ./public):
   media/f/*           Full-size image copies (when source images exist)
 
 Usage:
-  python3 pipeline/export.py [--data ./data] [--out ./public] [--embed]
+  python3 pipeline/export.py [--data ./data] [--out ./public] [--embed] [--no-umbrella-tags]
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +52,64 @@ SOURCE_FILES = [
     ("ig", "instagram.jsonl"),
 ]
 DEFAULT_KINDS = ["resource", "explainer", "insight", "news", "prompt", "quote", "visual", "meme"]
+
+TAG_NORM = {
+    "gpus": "gpu",
+    "llms": "llm",
+    "ai agent": "ai agents",
+    "mcp server": "mcp",
+    "mcp servers": "mcp",
+    "kv-cache": "kv cache",
+    "system-design": "system design",
+    "claude-code": "claude code",
+    "fine-tuning": "fine tuning",
+    "post-training": "post training",
+    "open-source": "open source",
+}
+
+UMBRELLA_RULES = [
+    (
+        "inference engineering",
+        {"LLM inference and serving", "GPU architecture and CUDA"},
+        re.compile(
+            r"\b(vllm|sglang|tensorrt|kv cache|pagedattention|flashattention|speculative decoding|"
+            r"llama\.cpp|gguf|mlx|triton kernel|cuda kernel|inference engine|inference engineering|"
+            r"llm serving|llm inference|continuous batching|quantization|awq|gptq|fp8|int4|nvfp4)\b",
+            re.I,
+        ),
+    ),
+    ("gpu & cuda", {"GPU architecture and CUDA"}, re.compile(r"\b(cuda|triton|gpu kernel|ptx|blackwell|h100|b200|tensor core|rocm|webgpu)\b", re.I)),
+    ("agent engineering", {"Agent architecture and harness", "Claude Code workflows", "MCP integrations", "Evals and memory systems"}, re.compile(r"\b(agent harness|coding agent|claude code|model context protocol|multi-agent|tool calling|agentic|agent evals)\b", re.I)),
+    ("llm training", {"Training and fine tuning", "Reinforcement learning and RLHF", "Transformer architecture and attention"}, re.compile(r"\b(pretraining|fine tuning|fine-tuning|rlhf|grpo|dpo|ppo|lora|qlora|post training|post-training|scaling laws)\b", re.I)),
+    ("rag & search", {"Vector search and RAG"}, re.compile(r"\b(rag|vector search|vector database|reranking|hybrid search|bm25|semantic search|knowledge graph)\b", re.I)),
+    ("system design", {"System design and architecture", "System design interviews"}, re.compile(r"\b(system design|distributed systems|raft|kafka|load balancing|sharding|rate limiter)\b", re.I)),
+    ("databases", {"Database internals and storage"}, re.compile(r"\b(postgres|postgresql|sqlite|duckdb|clickhouse|redis|b-tree|lsm|mvcc|query optimizer|database internals)\b", re.I)),
+    ("evals", {"Evals and memory systems"}, re.compile(r"\b(llm eval|agent eval|evals|llm-as-a-judge|llm judge)\b", re.I)),
+    ("security", {"Security and cryptography"}, re.compile(r"\b(cybersecurity|cryptography|csrf|xss|zero-day|vulnerability|pentest|prompt injection)\b", re.I)),
+    ("interview prep", {"Coding interview prep", "System design interviews"}, re.compile(r"\b(leetcode|coding interview|system design interview|behavioral interview)\b", re.I)),
+]
+
+
+def enrich_tags(post: dict[str, Any], full_text: str | None = None) -> None:
+    """Normalize trivial tag variants and add canonical umbrella tags for high-recall topic search."""
+    out: list[str] = []
+    for t in post.get("tags") or []:
+        t = TAG_NORM.get(str(t).strip().lower(), str(t).strip().lower())
+        if t and t not in out:
+            out.append(t)
+    sub = str(post.get("sub") or "")
+    card = post.get("card") or {}
+    hay = " ".join(filter(None, [
+        post.get("title"), post.get("gist"), full_text or post.get("text"),
+        card.get("t"), card.get("d"), " ".join(out),
+    ]))
+    for tag, subs, pat in UMBRELLA_RULES:
+        if tag in out:
+            continue
+        if sub in subs or pat.search(hay):
+            out.append(tag)
+    if out:
+        post["tags"] = out[:6]
 
 
 def load_categories(data_dir: Path) -> dict[str, dict[str, Any]]:
@@ -159,7 +219,11 @@ def normalize_post(
     if isinstance(raw.get("topics"), list) and raw["topics"]:
         post["topics"] = [str(t) for t in raw["topics"]]
     if isinstance(raw.get("card"), dict) and raw["card"].get("t"):
-        post["card"] = {"t": str(raw["card"]["t"]), **({"s": str(raw["card"]["s"])} if raw["card"].get("s") else {})}
+        card: dict[str, str] = {"t": str(raw["card"]["t"])}
+        for ck in ("s", "u", "d"):
+            if raw["card"].get(ck):
+                card[ck] = str(raw["card"][ck])
+        post["card"] = card
     if isinstance(raw.get("quote"), dict):
         post["quote"] = raw["quote"]
     if isinstance(raw.get("art"), dict):
@@ -243,11 +307,13 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=OUT_DIR, help="Output directory (e.g. ./public)")
     ap.add_argument("--taxonomy", type=Path, default=TAXONOMY_PATH, help="Taxonomy JSON file")
     ap.add_argument("--embed", action="store_true", help="Also run pipeline/embed.mjs after export")
+    ap.add_argument("--no-umbrella-tags", action="store_true", help="Disable canonical domain umbrella tag enrichment")
     args = ap.parse_args()
 
     taxo_cfg = json.loads(args.taxonomy.read_text(encoding="utf-8"))
     valid_slugs = {t["slug"] for t in taxo_cfg}
     cat_map = load_categories(args.data)
+    links_map = {str(r["id"]): r.get("links") or [] for r in load_jsonl(args.data / "links.jsonl") if r.get("id")}
 
     posts: list[dict[str, Any]] = []
     texts: dict[str, str] = {}
@@ -267,6 +333,22 @@ def main() -> None:
             post = normalize_post(src_key, raw, cat_map, valid_slugs, texts, articles, args.data, out_media)
             if post["id"] in seen_ids:
                 continue
+            if "art" not in post and "card" not in post:
+                links = links_map.get(post["id"]) or links_map.get(str(raw["id"])) or []
+                for lk in links:
+                    if isinstance(lk, dict) and lk.get("title"):
+                        card: dict[str, str] = {"t": str(lk["title"])[:160]}
+                        if lk.get("site"):
+                            card["s"] = str(lk["site"])[:80]
+                        if lk.get("url"):
+                            card["u"] = str(lk["url"])
+                        desc = str(lk.get("desc") or lk.get("excerpt") or "").strip()
+                        if desc:
+                            card["d"] = desc[:240]
+                        post["card"] = card
+                        break
+            if not args.no_umbrella_tags:
+                enrich_tags(post, texts.get(post["id"]))
             seen_ids.add(post["id"])
             posts.append(post)
             count += 1
