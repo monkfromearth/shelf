@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/browse-desktop.png" alt="Shelf Browse home with 6-source bento deck and recently saved cards" width="100%" />
+  <img src="./docs/assets/browse-desktop.png" alt="Shelf Browse home with 8-source bento deck and recently saved cards" width="100%" />
 </p>
 
 ---
@@ -125,11 +125,11 @@ pnpm build
   <tr>
     <td width="65%" valign="top">
       <img src="./docs/assets/split-pane-desktop.png" alt="Compact scan view with docked split-pane reader and Instagram transcript" width="100%" />
-      <br /><sub><strong>Compact scan view + docked split-pane reader</strong> — triage all 6 sources side-by-side with <code>j</code>/<code>k</code>, GitHub language dots, HN <code>▲</code> badges, and copyable Instagram transcripts.</sub>
+      <br /><sub><strong>Compact scan view + docked split-pane reader</strong>: triage all 8 sources side-by-side with <code>j</code>/<code>k</code>, GitHub language dots, YouTube course badges, HN <code>▲</code> scores, and copyable Instagram transcripts.</sub>
     </td>
     <td width="35%" valign="top">
       <img src="./docs/assets/mobile-browse.png" alt="Shelf mobile Browse view" width="100%" />
-      <br /><sub><strong>Mobile-first ergonomics</strong> — responsive 2×3 source deck, swipeable shelves, and slide-over reader sheet.</sub>
+      <br /><sub><strong>Mobile-first ergonomics</strong>: responsive 2×4 source deck, swipeable shelves, and slide-over reader sheet.</sub>
     </td>
   </tr>
   <tr>

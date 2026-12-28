@@ -1148,7 +1148,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
         open={cmd}
         onOpenChange={setCmd}
         topics={topics}
-        total={data.posts.length}
+        total={own.length}
         sources={sources}
         src={src}
         onBrowse={onBrowse}
