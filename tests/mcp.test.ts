@@ -6,7 +6,7 @@ import { getShelfItem, loadShelf, searchShelf } from "../mcp/server.mjs"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-test("MCP server searches demo Shelf items across sources and retrieves full transcripts", () => {
+test("MCP server searches demo Shelf items across sources and retrieves full transcripts and newsletters", () => {
   const shelf = loadShelf(path.join(ROOT, "demo"))
   const cudaHits = searchShelf(shelf, { query: "cuda", source: "gh" })
   assert.ok(cudaHits.length >= 1, "expected at least one GitHub CUDA hit")
@@ -17,4 +17,14 @@ test("MCP server searches demo Shelf items across sources and retrieves full tra
   const igItem = getShelfItem(shelf, igHits[0].id)
   assert.ok(igItem)
   assert.ok(igItem.fullText.includes("Transcript:"), "expected full Instagram transcript in text.json")
+
+  const ytHits = searchShelf(shelf, { query: "stanford", source: "yt", limit: 5 })
+  assert.ok(ytHits.length >= 1, "expected YouTube playlist hits in demo")
+  assert.equal(ytHits[0].source, "yt")
+
+  const nlHits = searchShelf(shelf, { query: "inference", source: "nl", limit: 5 })
+  assert.ok(nlHits.length >= 1, "expected Newsletter hits in demo")
+  const nlItem = getShelfItem(shelf, nlHits[0].id)
+  assert.ok(nlItem)
+  assert.ok(nlItem.fullText.length > 500, "expected full newsletter body from media/nl/*.txt")
 })

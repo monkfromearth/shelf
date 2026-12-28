@@ -3,8 +3,8 @@ import { ChevronDown, ChevronUp, ExternalLink, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { SourceIcon } from "./icons"
-import { authorKey, byLine, fmtDate, isCr, isGh, isHn, isIg, isLi, nf, postUrl, siteName } from "./lib"
-import { LinkBody, folderText } from "./link"
+import { authorKey, byLine, fmtDate, isCr, isGh, isHn, isIg, isLi, isNl, isYt, nf, postUrl, siteName } from "./lib"
+import { LinkBody, folderText, monoWho, openLabel, whoOf } from "./link"
 import { ArticleBlock, CopyBtn, Face, IconBtn, MediaGrid, RichText, hl, trimEnd, type Box } from "./post"
 import { RepoBody, RepoName } from "./repo"
 import type { Post, Topic } from "./types"
@@ -144,7 +144,9 @@ function Body({
   const cr = isCr(p)
   const hn = isHn(p)
   const ig = isIg(p)
-  const link = cr || hn || ig
+  const nl = isNl(p)
+  const yt = isYt(p)
+  const link = cr || hn || ig || nl || yt
   const site = siteName(p)
   const text = full ?? (p.more ? trimEnd(p.text) + "…" : p.text)
   const sameName = li || !p.author || p.author.toLowerCase() === p.handle.toLowerCase()
@@ -269,7 +271,7 @@ function Body({
               <a href={url} target="_blank" rel="noreferrer">
                 <ExternalLink className="size-4" aria-hidden />
                 {link ? (
-                  hn && p.hn === url ? "Open on HN" : ig ? "Open on Instagram" : "Open page"
+                  openLabel(p, url)
                 ) : (
                   <>
                     Open<span className="max-sm:sr-only"> on {site}</span>
@@ -296,7 +298,7 @@ function Body({
             <header className="px-5 pt-6 sm:px-7 sm:pt-7">
               <p className="flex min-w-0 items-center gap-1.5 text-[13px] leading-5 text-muted-foreground">
                 <SourceIcon src={p.src} className="size-3.5 shrink-0 text-[#66625b]" />
-                <span className={`truncate ${!ig ? "font-mono text-[12.5px]" : ""}`}>{hl(ig ? `@${p.handle}` : p.handle, re, "dm")}</span>
+                <span className={`truncate ${monoWho(p) ? "font-mono text-[12.5px]" : ""}`}>{hl(whoOf(p), re, "dm")}</span>
               </p>
               <TitleSlot inSheet={inSheet} className="mt-1.5 text-[19px] leading-[1.35] font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">
                 {hl(p.title ?? p.handle, re, "n")}
@@ -313,6 +315,14 @@ function Body({
                     {p.cmts ? <span className="font-mono text-[12px]">{p.cmts} comments</span> : null}
                     {p.date ? <time dateTime={p.date} className="font-mono text-[12px]">{fmtDate(p.date)}</time> : !p.pts && !p.cmts ? "Hacker News" : null}
                   </>
+                ) : yt ? (
+                  <>
+                    {p.pltype ? <span className="inline-flex items-center rounded-md bg-[#fdeceb] px-1.5 py-0.5 text-[11.5px] font-medium text-[#a31616]">{p.pltype}</span> : null}
+                    {p.vids ? <span className="font-mono text-[12px]">{p.vids}</span> : null}
+                    {p.date ? <time dateTime={p.date} className="font-mono text-[12px]">Synced {fmtDate(p.date)}</time> : !p.vids ? "YouTube playlist" : null}
+                  </>
+                ) : nl ? (
+                  <>{p.date ? <>Received <time dateTime={p.date} className="font-mono text-[12px]">{fmtDate(p.date)}</time></> : "Newsletter"}</>
                 ) : ig ? (
                   <>
                     {p.date ? <>Saved <time dateTime={p.date} className="font-mono text-[12px]">{fmtDate(p.date)}</time></> : "Instagram"}
@@ -433,7 +443,7 @@ function Body({
   )
 }
 
-const fromLabel = (p: Post) => (p.src === "li" ? p.author : p.src === "gh" ? p.handle : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`)
+const fromLabel = (p: Post) => (p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? p.handle : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`)
 
 function Related({ items, onOpen }: { items?: Post[]; onOpen: (p: Post) => void }) {
   if (items && !items.length) return null
@@ -442,10 +452,11 @@ function Related({ items, onOpen }: { items?: Post[]; onOpen: (p: Post) => void 
       <h3 id="related-h" className="text-[12.5px] font-semibold tracking-[0.03em] text-muted-foreground uppercase">
         Related
       </h3>
+      {/* grid-cols-1 (minmax(0, 1fr)): prevents a long non-wrapping byline from causing horizontal overflow on mobile. */}
       {!items ? (
         <p className="mt-3 text-[13.5px] text-muted-foreground">Finding related items</p>
       ) : (
-        <ul className="mt-2 grid gap-1">
+        <ul className="mt-2 grid grid-cols-1 gap-1">
           {items.map((r) => (
             <li key={r.id}>
               <button type="button" onClick={() => onOpen(r)} className="flex w-[calc(100%+1rem)] -mx-2 cursor-pointer items-start gap-3 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-[#f5f3ec]">
@@ -469,4 +480,4 @@ function Related({ items, onOpen }: { items?: Post[]; onOpen: (p: Post) => void 
   )
 }
 
-const relTitle = (r: Post) => (r.src === "gh" ? `${r.title}: ${r.gist ?? r.text}` : r.src === "cr" || r.src === "hn" || r.src === "ig" ? (r.title ?? r.gist ?? r.handle) : r.gist || r.art?.title || r.text.slice(0, 120))
+const relTitle = (r: Post) => (r.src === "gh" ? `${r.title}: ${r.gist ?? r.text}` : r.src === "cr" || r.src === "hn" || r.src === "ig" || r.src === "nl" || r.src === "yt" ? (r.title ?? r.gist ?? r.handle) : r.gist || r.art?.title || r.text.slice(0, 120))

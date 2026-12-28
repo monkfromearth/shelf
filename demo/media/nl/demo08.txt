@@ -1,0 +1,36 @@
+Get my Full-Stack JavaScript Architect Bundle for FREE on newsletter signup:
+Take a small expense-approval service. It has one enum, a class with a parameter property, and a tsconfig path alias. tsc checks it with exit code 0.
+Then run it with node src/main.ts, no build step and no tsx. It crashes five times on Node 24.18.0, one error per restart, before it prints APPROVED. Every error comes from code that TypeScript accepts.
+Plain node runs .ts files now, by default, from v22.18.0 and on every 24.x release. It runs a stricter TypeScript than most of us write, though. It also finds each problem only when it loads the file. For code behind await import, that's the first request that needs it, after the deploy has rolled out, and an unhandled rejection there restarts the whole process.
+The Senior JavaScript Interview
+Got a senior interview coming up?
+660+ questions across React, Node.js and system design, each with a senior answer to compare yours against.
+Join 30,000+ engineers getting one practical issue a week on production-grade React, Node, Architecture, and real AI systems, and leveling up from Mid → Senior → Architect.
+Node deletes your types and runs what's left
+Node doesn't compile TypeScript. The Node docs say it replaces the type syntax with whitespace and runs the JavaScript that's left.
+Two design choices explain every crash. Node deletes types without knowing what they mean, and it never reads tsconfig.json. It can delete an annotation like : number. It can't delete an enum, because TypeScript turns it into a runtime object. That's why Node rejects any syntax that needs code generated for it, and resolves imports the way plain JavaScript does.
+Here are the five crashes in order. The service is an ES module, and Node 22.22.3, 24.18.0 and 26.12.1 give the same sequence.
+ERR_MODULE_NOT_FOUND for ./approval-service. Relative imports need the full file name, ./approval-service.ts. Under nodenext, tsc suggests .js, and that file doesn't exist when you don't compile.
+Parameter property not supported in strip-only mode. constructor(private readonly limit: number) generates the this.limit = limit line. Declare the field and assign it yourself.
+Cannot find package '@domain/expense'. Node never reads tsconfig.json, so paths aliases are gone. Use subpath imports in package.json instead, "imports": { "#domain/*": "./src/domain/*" }, then import '#domain/expense.ts'. Delete paths from tsconfig.json too, or an alias written with .ts passes tsc and still crashes Node.
+Enum not supported in strip-only mode. A const enum fails the same way.
+does not provide an export named 'Expense'. Expense is a type. Node only strips an import it knows is a type, so write import type { Expense }.
+For the enum, an as const object keeps every ExpenseStatus.Approved value as it is:
+export const ExpenseStatus = {
+Approved: 'APPROVED',
+NeedsReview: 'NEEDS_REVIEW',
+} as const;
+
+export type ExpenseStatus = (typeof ExpenseStatus)[keyof typeof ExpenseStatus];
+I did this migration on an error-message map in a production codebase, and it paid off twice. Once each error code was a key of a plain object, I could give every code its own params type. Pass the wrong params for a code and tsc fails, and add a code without a message and the map stops compiling.
+Where you used a member as a type, in a union like { status: ExpenseStatus.Approved }, write typeof ExpenseStatus.Approved, or tsc fails with TS2702.
+Make the compiler find them before Node does
+You get one error per start. The compiler shows them in one run, if you tell it what to check:
+
+"compilerOptions": {
+"noEmit": true,
+"module": "nodenext",
+"allowImportingTsExtensions": true,
+"erasableSyntaxOnly": true,
+"verbatimModuleSyntax": true,
+"types": ["node"]

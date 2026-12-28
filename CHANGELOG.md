@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to Shelf are documented here.
+
+## [0.1.0] - 2026-12-28
+
+### Added
+- **YouTube playlists (`yt`) as a native source**: YouTube icon and `#cc0000` accent, `Course` / `Podcast` and video-count badges (`29 lessons`), cover thumbnails, dedicated YouTube shelf on Browse home, and stdlib connector [`pipeline/sources/youtube_playlists.py`](./pipeline/sources/youtube_playlists.py).
+- **Newsletters (`nl`) as a native source**: dedicated Newsletters shelf and source filter kept separate from All, topics, tags, recent, a year ago, and shuffle so deliberate saves stay uncluttered, while staying fully searchable by keywords and meaning. Full email text lazy-loads from `media/nl/<id>.txt` with clickable link rendering (`NlText`) and optional Gmail thread deep links.
+- **Local CPU Instagram reel transcription**: added [`pipeline/sources/instagram_transcribe.py`](./pipeline/sources/instagram_transcribe.py) with PyAV 19+ 16 kHz decoding and parallel int8 `faster-whisper` workers to turn saved reels into copyable Transcript cards without paid API calls.
+- **External link enrichment**: added SSRF-safe [`pipeline/enrich_links.py`](./pipeline/enrich_links.py) (arXiv API + HTML fallback, YouTube oEmbed, and web page titles/excerpts) and clickable link cards (`card.u` / `card.d`) in list and reader views.
+- **File-batched Claude Code categorization**: [`pipeline/categorise.py`](./pipeline/categorise.py) now supports resumable file-batched `claude -p` (default `opus` with `medium` effort in isolated temp directories) alongside Gemini, OpenAI, and Ollama, plus canonical umbrella tag enrichment in [`pipeline/export.py`](./pipeline/export.py).
+- **MCP support for all 8 sources**: [`mcp/server.mjs`](./mcp/server.mjs) now filters `yt` and `nl` in `search_shelf` and loads full newsletter bodies from `media/nl/*.txt` in `get_shelf_item`.
+- **Refreshed 8-source public demo (171 items)**: expanded `demo/` from 134 to 171 curated public items across all 8 sources (adding 16 public YouTube courses, 14 scrubbed technical newsletters, 3 public tech IG reels with transcripts, and 4 X link-card posts) and rebuilt local int8 embeddings (`171 items + 93 chunks`, 99 KB).
+
+### Changed
+- **Upgraded in-browser semantic retrieval**: switched default embedding model from `Snowflake/snowflake-arctic-embed-xs` to `Snowflake/snowflake-arctic-embed-s` (q8 ONNX, 384d), added multi-chunk max-pooling (`chunkParent`) for long articles, READMEs, transcripts, and newsletters, dynamic cosine cutoff (`meaningSelect`), and `share^2` partial-word scaling in Reciprocal Rank Fusion (`src/search.ts`).
+- **Responsive 8-source Browse deck**: `SourcesDeck` adapts to a balanced 4-column grid when more than 6 sources are present, and `Related` list prevents mobile horizontal overflow on long sender names.
+- **Data schema & validation**: updated [`schemas/data.schema.json`](./schemas/data.schema.json), [`pipeline/validate.py`](./pipeline/validate.py), [`pipeline/sources/import_jsonl.py`](./pipeline/sources/import_jsonl.py), and [`scripts/sync-demo.mjs`](./scripts/sync-demo.mjs) for `yt`, `nl`, `vids`, `pltype`, `gm`, and `media/nl/`.
+
+## [0.0.1] - 2026-12-22
+
+### Added
+- Initial public release of Shelf across 6 native sources (X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels).
+- Warm stone-and-ink static web app (Browse home, List / Compact / Grid views, docked desktop split-pane reader, `Cmd/Ctrl+K` command palette, keyboard shortcuts).
+- In-browser ONNX int8 semantic search Web Worker (`snowflake-arctic-embed-xs`), CSLS 6-nearest Related items graph, zero-dependency stdio MCP server, `AGENTS.md`, `DESIGN.md`, Agent Skills, and GitHub Pages docs + live demo.

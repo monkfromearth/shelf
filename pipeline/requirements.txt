@@ -1,3 +1,9 @@
 # Optional: only required if you want pipeline/export.py to generate 480px WebP thumbnails.
 # All connectors, categorise.py, export.py (JSON), and validate.py run on Python 3.10+ stdlib alone.
 Pillow>=11.0.0
+
+# Optional: only required if you want local CPU transcription of Instagram reels via
+# pipeline/sources/instagram_transcribe.py:
+# faster-whisper>=1.2.0
+# av>=19.0.0
+# numpy>=2.0.0

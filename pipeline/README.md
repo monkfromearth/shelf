@@ -7,6 +7,7 @@ Shelf is a **static web app** backed by four generated artifacts in `public/` (o
 | `data.json` | Primary index (`updatedAt`, `taxonomy`, `months`, trimmed `posts[]` with texts cut at 300 chars) |
 | `text.json` | `{ [id]: fullText }` for long posts & Instagram transcripts (`more: 1`), lazy-loaded after first paint |
 | `articles.json` | `{ [id]: markdown }` for X Article bodies and GitHub README excerpts, lazy-loaded |
+| `media/nl/*.txt` | Full plain text for newsletter issues (`src: "nl"`), lazy-loaded when opened |
 | `media/vec/index.json` + `vectors-*.i8` | Optional int8 embeddings + CSLS-corrected `Related` graph for local in-browser semantic search |
 
 ## Pipeline stages
@@ -19,7 +20,9 @@ sources/*.py  -->  data/<source>.jsonl  -->  enrich_links.py  -->  categorise.py
    - GitHub stars: `python3 pipeline/sources/github_stars.py` (requires authenticated `gh` CLI)
    - Hacker News favorites: `python3 pipeline/sources/hacker_news.py --user <hn_username>`
    - Chrome bookmarks: `python3 pipeline/sources/chrome_bookmarks.py` (auto-detects local Chrome profile or pass `--file`)
-   - X / LinkedIn / Instagram / custom JSON or CSV: `python3 pipeline/sources/import_jsonl.py --source x --input export.json`
+   - YouTube playlists: `python3 pipeline/sources/youtube_playlists.py --input data/yt-playlists-raw.json` (downloads cover thumbnails from `i.ytimg.com`)
+   - Newsletters: `python3 pipeline/sources/import_jsonl.py --source nl --input newsletters.jsonl` (`export.py` writes full bodies to `public/media/nl/<id>.txt` and keeps a 280-char preview in `data.json`)
+   - X / LinkedIn / Instagram / custom JSON or CSV: `python3 pipeline/sources/import_jsonl.py --source x --input export.json` (for X tweet/quote/article enrichment, `api.fxtwitter.com` is a reliable public fallback when X syndication returns HTTP 403; for local CPU transcription of saved Instagram reels, see `python3 pipeline/sources/instagram_transcribe.py`)
 2. **Enrich external links** *(optional)*:
    - Run `python3 pipeline/enrich_links.py` to fetch titles, descriptions, and excerpts for external links inside posts (arXiv API + HTML fallback, YouTube oEmbed, general HTML pages). Cached in `data/cache/links-url.jsonl` and written to `data/links.jsonl`.
 3. **Categorize** *(optional)*:

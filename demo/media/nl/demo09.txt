@@ -1,0 +1,40 @@
+Watch above, or listen on Spotify and Apple Podcasts. Timestamps are at the bottom.
+A bank wants an AI agent to vet loan applications, and a magic box has already solved every AI security problem in front of it. The bank still can’t ship the agent, because step five is a KYC check, and if the agent skips the follow-up steps the regulator comes calling.
+In this episode, I sit down with Brian Soby, co-founder and CEO at Resilient Cyber partner Pretxt, to dig into agent supervision and why keeping agents on task is a different problem than keeping attackers out.
+Brian has spent his whole career in security. He started in defense, helped build the security function at Salesforce during its boom years, worked in fintech and started a security consultancy.
+He then co-founded AppOmni, the SaaS security posture management company, which put him close to the SaaS platforms and the agents now running inside them.
+Pretxt came out of stealth on November 17 with $5 million in seed funding to build what it calls AI supervision, runtime oversight that checks agents against the job they were given.
+We start with how supervision differs from security and Brian’s magic box thought experiment. From there we get into who should own supervision, why kill switches belong at the end of the playbook, and where generic guardrails, sandboxes and LLM as a judge fall short.
+We close on legacy permissions, desktop and browser agents, MCP and skills, and the proof leaders should ask for before an agent goes to production.
+Thanks for reading the Resilient Cyber Newsletter! Subscribe for FREE and join 22,000+ readers to receive weekly updates with the latest news across AppSec, Leadership, AI, Supply Chain, and more for Cybersecurity.
+Prefer to listen?
+Apple Podcasts
+Spotify
+Please be sure to subscribe and leave a rating/review, as it truly helps the show!
+We discuss:
+Brian’s path from defense and Salesforce to AppOmni and founding Pretxt
+How supervision differs from security, and why prompt injection is only one reason an agent goes off task
+Supervising agents the way we supervise people, across inputs, proposed actions, actual actions and outputs
+Where supervision fits next to discovery, gateways, evals and runtime controls
+The magic box thought experiment and the bank loan agent that still can’t ship
+Who owns agent supervision when security, IT and the deploying teams all have a stake
+Airline chatbots, the WAF era and why kill switches should be plan B
+Why generic guardrails end up too loose to matter or too tight to tolerate
+Sandboxes that are misaligned with the agent’s mission, and tool permissions that depend on timing
+The cost and reliability limits of LLM as a judge
+Broad OAuth scopes, missing record level access control and the limits of least privilege
+Supervision as a bridge while organizations work down legacy permission debt
+Desktop and browser agents acting through a person’s session, and the friction with banks
+MCP, skills and how agents reach the outside world
+The proof leaders should ask for before putting an agent into production
+Key Takeaways
+Most agent failures have no attacker
+“The vast majority are just logical drift or it just not doing a good job following its instructions.”
+Brian’s point is that most agents go off task on their own, through logical drift or by failing to follow their instructions. Anyone who has used an AI tool has watched it do the thing it was told eight times not to do.
+That is why he frames supervision around the agent’s specific job. Its inputs, what it proposes, what it actually does and what comes out all get checked against that job.
+Agents are non-deterministic, and they’re going to behave in ways we didn’t anticipate. Whatever lands in the context window can steer them, whether or not anyone meant harm.
+So I don’t see this as either/or. We still need posture, hygiene, visibility and governance, and we also need runtime detection and response.
+Kill switches should be the last resort
+“If you were in a factory and you had to go stop the line and your answer to everything is stop the line... you’re not gonna have a very long tenure in that factory.”
+I wrote recently that there is no single big red button for AI agents. There will be many mechanisms across network, identity, permissions and model access.
+If security gets into the business of being the office of no and blocking everything, it won’t go well for us. We’ll need to steer and reorient agents, and save disrupting the business for real emerge

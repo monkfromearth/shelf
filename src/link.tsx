@@ -1,8 +1,8 @@
-import { useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
+import { useEffect, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
 import { Check, Copy, ExternalLink, PanelRight, Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SourceIcon } from "./icons"
-import { fmtDate, postUrl, thumbUrl } from "./lib"
+import { fmtDate, gmailUrl, postUrl, thumbUrl } from "./lib"
 import { Clamped, CopyBtn, IconBtn, Mark, MediaGrid, copyText, hl, type Box } from "./post"
 import { splitTranscript } from "./transcript"
 import type { Post } from "./types"
@@ -10,10 +10,15 @@ import type { Post } from "./types"
 export { splitTranscript } from "./transcript"
 
 /*
- * Chrome bookmarks, Hacker News favorites, and Instagram saves. Each is rendered with its own
- * source glyph, crisp metadata (folder path, HN points/comments, or IG reel/transcript info),
- * and structured detail view (including separated IG captions and transcripts).
+ * Chrome bookmarks, Hacker News favorites, Instagram saves, YouTube playlists, and newsletters.
+ * Each is rendered with its own source glyph, crisp metadata (folder path, HN points/comments,
+ * IG reel/transcript info, playlist badges, or newsletter date), and structured detail view
+ * (separated IG captions and transcripts; lazy-loaded full newsletter text).
  */
+
+/** Who the card names: @handle on Instagram, the channel/sender on YouTube/newsletters, else the domain (in mono). */
+export const whoOf = (p: Post) => (p.src === "ig" ? `@${p.handle}` : p.src === "nl" || p.src === "yt" ? p.author : p.handle)
+export const monoWho = (p: Post) => p.src !== "ig" && p.src !== "nl" && p.src !== "yt"
 
 /** "Development/Databases" as the page shows it: "Development / Databases". */
 export const folderText = (f?: string) => (f ? f.split("/").join(" / ") : "")
@@ -36,7 +41,8 @@ function igPreview(p: Post): { body: string; hasTranscript: boolean } {
   return { body: caption, hasTranscript }
 }
 
-const openLabel = (p: Post, url: string) => (p.src === "hn" && p.hn === url ? "Open on HN" : p.src === "ig" ? "Open on Instagram" : "Open page")
+export const openLabel = (p: Post, url: string) =>
+  p.src === "hn" && p.hn === url ? "Open on HN" : p.src === "ig" ? "Open on Instagram" : p.src === "yt" ? "Open on YouTube" : p.src === "nl" && url === gmailUrl(p) ? "Open in Gmail" : "Open page"
 
 /** When it was added and where it is filed (or HN points/comments, or IG reel/transcript info). */
 function Added({ p, short, interactive, hasTranscript, className = "" }: { p: Post; short?: boolean; interactive?: boolean; hasTranscript?: boolean; className?: string }) {
@@ -66,6 +72,29 @@ function Added({ p, short, interactive, hasTranscript, className = "" }: { p: Po
             {short ? shortDate(p.date) : fmtDate(p.date)}
           </time>
         ) : null}
+      </p>
+    )
+  }
+  if (p.src === "yt") {
+    return (
+      <p className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground ${className}`}>
+        {p.pltype ? (
+          <span className="inline-flex shrink-0 items-center rounded-md bg-[#fdeceb] px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-[#a31616]">{p.pltype}</span>
+        ) : null}
+        {p.vids ? (
+          <span className="inline-flex shrink-0 items-center rounded-md bg-[#f1efe8] px-1.5 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap text-[#4a463f] tnum">{p.vids}</span>
+        ) : null}
+      </p>
+    )
+  }
+  if (p.src === "nl") {
+    return (
+      <p className={`flex min-w-0 items-baseline gap-x-1.5 text-muted-foreground ${className}`}>
+        {p.date && (
+          <time dateTime={p.date} className="shrink-0 font-mono text-[11.5px] whitespace-nowrap tnum">
+            received {short ? shortDate(p.date) : fmtDate(p.date)}
+          </time>
+        )}
       </p>
     )
   }
@@ -168,7 +197,7 @@ export function LinkListCard({
         <div className="min-w-0">
           <p className="flex min-w-0 items-center gap-1.5 text-[12.5px] leading-5 text-muted-foreground">
             <SourceIcon src={p.src} className="size-3.5 shrink-0 text-[#66625b]" />
-            <span className={`truncate ${p.src !== "ig" ? "font-mono text-[12px]" : ""}`}>{hl(p.src === "ig" ? `@${p.handle}` : p.handle, re, "d")}</span>
+            <span className={`truncate ${monoWho(p) ? "font-mono text-[12px]" : ""}`}>{hl(whoOf(p), re, "d")}</span>
           </p>
           <h2 id={`${id}-n`} className="mt-1 text-[17px] leading-[1.35] font-semibold [overflow-wrap:anywhere]">
             {hl(p.title ?? p.handle, re, "n")}
@@ -279,7 +308,7 @@ export function LinkCompactCard({ p, idx, total, re, onOpen, shelf, active }: { 
       <div className={`flex min-h-0 flex-1 flex-col ${shelf ? "px-3.5 pt-3 pb-3" : "px-4 pt-3.5 pb-3.5"}`}>
         <p className="flex min-w-0 items-center gap-1.5 text-[12px] leading-5 text-muted-foreground">
           <SourceIcon src={p.src} className="size-3 shrink-0 text-[#66625b]" />
-          <span className={`truncate ${p.src !== "ig" ? "font-mono text-[11.5px]" : ""}`}>{hl(p.src === "ig" ? `@${p.handle}` : p.handle, re, "d")}</span>
+          <span className={`truncate ${monoWho(p) ? "font-mono text-[11.5px]" : ""}`}>{hl(whoOf(p), re, "d")}</span>
         </p>
         <H id={`${id}-t`} className={`mt-0.5 font-semibold text-foreground ${shelf ? "text-[14px] leading-[1.35]" : "text-[15px] leading-[1.35]"}`}>
           <button type="button" onClick={() => onOpen(p)} className="block w-full cursor-pointer text-left outline-none after:absolute after:inset-0 after:rounded-xl after:content-['']">
@@ -297,10 +326,73 @@ export function LinkCompactCard({ p, idx, total, re, onOpen, shelf, active }: { 
   )
 }
 
-/** The side panel's body for Chrome, HN, and Instagram items (with separated IG transcripts). */
+/** A newsletter's whole text (media/nl/<message id>.txt), fetched when its panel opens; null while loading. */
+function useNlText(p: Post) {
+  const [got, setGot] = useState<{ id: string; text: string } | null>(null)
+  useEffect(() => {
+    if (p.src !== "nl") return
+    let gone = false
+    const file = p.id.slice(3).replace(/[^A-Za-z0-9]/g, "")
+    fetch(`${import.meta.env.BASE_URL}media/nl/${file}.txt`)
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((t) => !gone && setGot({ id: p.id, text: t }))
+      .catch(() => !gone && setGot({ id: p.id, text: "" }))
+    return () => {
+      gone = true
+    }
+  }, [p.id, p.src])
+  return got && got.id === p.id ? got.text : null
+}
+
+const LINKY = /\[([^\]\n]{1,300})\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>()[\]"']+)/g
+
+/** Text with its links clickable: markdown [label](url) shows the label, a bare link its address. */
+function linkify(s: string, re: RegExp | null, key: string): ReactNode[] {
+  const out: ReactNode[] = []
+  let last = 0
+  for (const m of s.matchAll(LINKY)) {
+    const at = m.index ?? 0
+    const bare = m[3]
+    const raw = m[2] ?? bare ?? ""
+    const url = bare ? raw.replace(/[.,;:!?*_]+$/, "") : raw
+    if (at > last) out.push(...hl(s.slice(last, at), re, `${key}-${at}`))
+    const label = m[1] ?? url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+    out.push(
+      <a key={`${key}-a${at}`} href={url} target="_blank" rel="noreferrer" className="underline decoration-[#c4c0b6] underline-offset-2 [overflow-wrap:anywhere] hover:decoration-foreground">
+        {m[1] ? label : label.length > 64 ? `${label.slice(0, 61)}…` : label}
+      </a>,
+    )
+    last = at + m[0].length - (bare ? raw.length - url.length : 0)
+  }
+  if (last < s.length) out.push(...hl(s.slice(last), re, `${key}-${last}`))
+  return out
+}
+
+/** A newsletter's text, paragraph by paragraph, without markdown's bold marks. */
+function NlText({ text, re }: { text: string; re: RegExp | null }) {
+  const paras = text
+    .replace(/\*\*|__/g, "")
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+  return (
+    <div className="mt-5 space-y-3.5 text-[16px] leading-[1.65] text-[#222] [overflow-wrap:anywhere]">
+      {paras.map((x, i) => (
+        <p key={i} className="whitespace-pre-line">
+          {linkify(x, re, `n${i}`)}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+/** The side panel's body for Chrome, HN, Instagram, YouTube, and newsletter items (with separated IG transcripts). */
 export function LinkBody({ p, text, re, filed, onImage }: { p: Post; text: string; re: RegExp | null; filed: ReactNode; onImage: (b: Box) => void }) {
   const url = postUrl(p)
   const isIg = p.src === "ig"
+  const nl = p.src === "nl"
+  const nlText = useNlText(p)
+  const gm = nl ? gmailUrl(p) : ""
   const { caption, transcript } = isIg ? splitTranscript(text) : { caption: text, transcript: "" }
   const [copiedTr, setCopiedTr] = useState(false)
   const showGist = !!p.gist && !sameText(p.gist, p.title)
@@ -318,8 +410,19 @@ export function LinkBody({ p, text, re, filed, onImage }: { p: Post; text: strin
           onOpen={(i, from) => onImage({ imgs: p.imgs!, i, by: isIg ? `@${p.handle}` : p.handle, alt: p.title || `Picture from ${p.handle}`, from })}
         />
       )}
-      {caption ? (
-        <p className="mt-5 text-[16px] leading-[1.65] whitespace-pre-line [overflow-wrap:anywhere]">{hl(caption, re, "d")}</p>
+      {nl ? (
+        nlText === null ? (
+          <div className="mt-5">
+            <p className="text-[16px] leading-[1.65] whitespace-pre-line text-[#222] [overflow-wrap:anywhere]">{hl(caption, re, "d")}</p>
+            <p className="mt-3 text-[13px] text-muted-foreground">Loading the whole email…</p>
+          </div>
+        ) : nlText ? (
+          <NlText text={nlText} re={re} />
+        ) : (
+          <p className="mt-5 text-[15px] leading-[1.6] text-muted-foreground">{caption || "The email has no text."}</p>
+        )
+      ) : caption ? (
+        <p className="mt-5 text-[16px] leading-[1.65] whitespace-pre-line text-[#222] [overflow-wrap:anywhere]">{hl(caption, re, "d")}</p>
       ) : !transcript ? (
         <p className="mt-5 text-[15px] leading-[1.6] text-muted-foreground">{isIg ? "No caption or transcript was saved." : "The page gives no description."}</p>
       ) : null}
@@ -357,6 +460,14 @@ export function LinkBody({ p, text, re, filed, onImage }: { p: Post; text: strin
               {openLabel(p, url)}
             </a>
           </Button>
+          {gm && gm !== url && (
+            <Button variant="ghost" asChild className="h-10 gap-1.5 rounded-full px-4 text-[14px] font-medium text-[#333] hover:bg-[#f0f0f0]">
+              <a href={gm} target="_blank" rel="noreferrer">
+                <ExternalLink className="size-4" aria-hidden />
+                Open in Gmail
+              </a>
+            </Button>
+          )}
           {p.src === "hn" && p.hn && p.hn !== url && (
             <Button variant="ghost" asChild className="h-10 gap-1.5 rounded-full px-4 text-[14px] font-medium text-[#333] hover:bg-[#f0f0f0]">
               <a href={p.hn} target="_blank" rel="noreferrer">

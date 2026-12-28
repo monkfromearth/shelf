@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f5f0" />
     <title>Shelf — Local-First Bookmark Shelf, ONNX Search &amp; MCP Docs</title>
-    <meta name="description" content="A local-first static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, and Instagram — with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server." />
+    <meta name="description" content="A local-first static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News, Instagram, YouTube playlists, and Newsletters, with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server." />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Shelf" />
-    <meta property="og:title" content="Shelf — Local-first static shelf for everything you save" />
-    <meta property="og:description" content="X, LinkedIn, GitHub stars, Chrome, Hacker News, and Instagram in one calm static app — with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server." />
+    <meta property="og:title" content="Shelf: Local-first static shelf for everything you save" />
+    <meta property="og:description" content="X, LinkedIn, GitHub stars, Chrome, Hacker News, Instagram, YouTube playlists, and Newsletters in one calm static app with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server." />
     <meta property="og:url" content="https://monkfromearth.github.io/shelf/" />
     <meta property="og:image" content="https://monkfromearth.github.io/shelf/assets/social-preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Shelf — local-first static shelf across 6 sources with in-browser ONNX int8 semantic search and stdio MCP" />
+    <meta property="og:image:alt" content="Shelf: local-first static shelf across 8 sources with in-browser ONNX int8 semantic search and stdio MCP" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shelf — Local-first static shelf for everything you save" />
-    <meta name="twitter:description" content="X, LinkedIn, GitHub stars, Chrome, HN, and Instagram in one static app — with in-browser ONNX int8 semantic search (RRF), CSLS Related graph, and a stdio MCP server." />
+    <meta name="twitter:title" content="Shelf: Local-first static shelf for everything you save" />
+    <meta name="twitter:description" content="X, LinkedIn, GitHub stars, Chrome, HN, Instagram, YouTube playlists, and Newsletters in one static app with in-browser ONNX int8 semantic search (RRF), CSLS Related graph, and a stdio MCP server." />
     <meta name="twitter:image" content="https://monkfromearth.github.io/shelf/assets/social-preview.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
@@ -51,7 +51,7 @@
         </ul>
         <div class="nav-group">Using Shelf</div>
         <ul class="nav-list">
-          <li><a href="#sources">6 Sources</a></li>
+          <li><a href="#sources">8 Sources</a></li>
           <li><a href="#mcp">Stdio MCP Server</a></li>
           <li><a href="#pipeline">Data Pipeline</a></li>
           <li><a href="#architecture">Search &amp; Architecture</a></li>
@@ -72,7 +72,7 @@
             <span class="eyebrow"><span class="eyebrow-dot"></span>Local-First · In-Browser ONNX int8 · Stdio MCP · Agent-Native · MIT</span>
             <h1>A local-first shelf for everything you save online.</h1>
             <p class="lead">
-              Shelf compiles your bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, and <strong>Instagram reels</strong> into a calm static app — with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
+              Shelf compiles your bookmarks across <strong>X</strong>, <strong>LinkedIn</strong>, <strong>GitHub stars</strong>, <strong>Chrome</strong>, <strong>Hacker News</strong>, <strong>Instagram reels</strong>, <strong>YouTube playlists</strong>, and <strong>Newsletters</strong> into a calm static app with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
             </p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="./demo/">Open Live Interactive Demo →</a>
@@ -129,7 +129,7 @@
 
         <section id="quickstart" class="doc">
           <h2>Try it in 60 seconds</h2>
-          <p>Requires <strong>Node.js ≥ 22.6</strong> and <strong>pnpm</strong>. Fresh clones automatically load a curated 134-item public demo dataset across all 6 sources into gitignored <code>public/</code>, so you can click around immediately.</p>
+          <p>Requires <strong>Node.js ≥ 22.6</strong> and <strong>pnpm</strong>. Fresh clones automatically load a curated 171-item public demo dataset across all 8 sources into gitignored <code>public/</code>, so you can click around immediately.</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
             <pre><code>git clone https://github.com/monkfromearth/shelf.git
@@ -204,8 +204,24 @@ python3 pipeline/validate.py --dir demo</code></pre>
                 <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor" stroke="none"/></svg></span>
                 Instagram
               </div>
-              <p>Saved reels and posts with <code>Reel</code> badges and separated, copyable transcript cards.</p>
-              <code class="mini">import_jsonl.py --source ig</code>
+              <p>Saved reels and posts with <code>Reel</code> badges, separated copyable transcripts, and local CPU <code>faster-whisper</code> transcription.</p>
+              <code class="mini">sources/instagram_transcribe.py</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg></span>
+                YouTube
+              </div>
+              <p>Saved courses and playlists with <code>Course</code>/<code>Podcast</code> badges, video counts, and cover thumbnails.</p>
+              <code class="mini">sources/youtube_playlists.py</code>
+            </div>
+            <div class="card">
+              <div class="card-title">
+                <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.6"/><path d="m3.4 6.4 7.4 6.1a1.9 1.9 0 0 0 2.4 0l7.4-6.1"/></svg></span>
+                Newsletters
+              </div>
+              <p>Dedicated shelf kept separate from deliberate saves, with lazy-loaded full text in <code>media/nl/*.txt</code> and full search coverage.</p>
+              <code class="mini">import_jsonl.py --source nl</code>
             </div>
           </div>
         </section>

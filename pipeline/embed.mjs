@@ -57,6 +57,14 @@ const texts = readJson("text.json", {})
 const arts = readJson("articles.json", {})
 const topics = new Map((data.taxonomy ?? []).map((t) => [t.slug, t.label]))
 
+const nlText = (p) => {
+  try {
+    return fs.readFileSync(path.join(IN_DIR, "media/nl", `${p.id.slice(3).replace(/[^A-Za-z0-9]/g, "")}.txt`), "utf8")
+  } catch {
+    return p.text ?? ""
+  }
+}
+
 function itemDocs(p) {
   let body = texts[p.id] ?? p.text ?? ""
   if (p.src === "gh") body = [p.text, (p.topics ?? []).join(", "), p.lang, arts[p.id]].filter(Boolean).join("\n")
@@ -64,22 +72,30 @@ function itemDocs(p) {
   if (p.quote) body = [body, p.quote.text, p.quote.art?.title, arts[`${p.id}:q`]].filter(Boolean).join("\n")
   if (p.card) body = [body, p.card.t, p.card.d].filter(Boolean).join("\n")
   if (p.src === "cr" && p.folder) body = [body, p.folder].join("\n")
-  const clean = body.replace(/https?:\/\/\S+/g, "").replace(/[ \t]+/g, " ").replace(/\n{2,}/g, "\n").trim()
+  if (p.src === "nl") body = nlText(p)
+  const clean = body
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/https?:\/\/\S+/g, "")
+    .replace(/[*_^]{2,}/g, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{2,}/g, "\n")
+    .trim()
   const by =
-    p.src === "li"
+    p.src === "li" || p.src === "nl" || p.src === "yt"
       ? p.author
       : p.src === "gh"
         ? `${p.handle}/${p.title}`
         : p.src === "cr" || p.src === "hn"
           ? p.author
           : `${p.author} @${p.handle}`
+  const maxExtra = p.src === "nl" ? 2 : MAX_EXTRA_CHUNKS
   const meta = [by, (p.tags ?? []).join(", "), [topics.get(p.cat), p.sub].filter(Boolean).join(" / ")].filter(Boolean).join("\n")
   const head = [p.title, p.gist].filter(Boolean).join("\n")
   const primary = [head, clean.slice(0, CHARS), meta].filter(Boolean).join("\n")
 
   const extras = []
   if (clean.length > CHARS + 150) {
-    for (let pos = CHUNK_STRIDE; pos < clean.length && extras.length < MAX_EXTRA_CHUNKS; pos += CHUNK_STRIDE) {
+    for (let pos = CHUNK_STRIDE; pos < clean.length && extras.length < maxExtra; pos += CHUNK_STRIDE) {
       const slice = clean.slice(pos, pos + CHARS).trim()
       if (slice.length < 150) break
       extras.push([head, slice, (p.tags ?? []).join(", ")].filter(Boolean).join("\n"))

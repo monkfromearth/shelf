@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { LangDot, PostSourceIcon } from "./icons"
-import { avatarUrl, byLine, fmtDate, fmtStars, initials, isCr, isGh, isHn, isIg, isLi, postUrl, thumbUrl } from "./lib"
+import { avatarUrl, byLine, fmtDate, fmtStars, initials, isCr, isGh, isHn, isIg, isLi, isLink, isYt, postUrl, thumbUrl } from "./lib"
 import { LinkCompactCard, LinkListCard, folderText, splitTranscript } from "./link"
 import { Markdown } from "./markdown"
 import { RepoCompactCard, RepoListCard } from "./repo"
@@ -354,7 +354,7 @@ export function ListCard({
   active?: boolean
 }) {
   if (isGh(p)) return <RepoListCard p={p} idx={idx} total={total} re={re} topic={topic} inTopic={inTopic} onTopic={onTopic} onOpen={onOpen} summaries={summaries} active={active} />
-  if (isCr(p) || isHn(p) || isIg(p)) return <LinkListCard p={p} idx={idx} total={total} re={re} topic={topic} inTopic={inTopic} onTopic={onTopic} onOpen={onOpen} summaries={summaries} active={active} />
+  if (isLink(p)) return <LinkListCard p={p} idx={idx} total={total} re={re} topic={topic} inTopic={inTopic} onTopic={onTopic} onOpen={onOpen} summaries={summaries} active={active} />
   const url = postUrl(p)
   const id = `p${p.id}`
   const li = isLi(p)
@@ -504,7 +504,7 @@ const bodyOf = (p: Post) => p.text || p.art?.title || p.quote?.text || p.card?.t
  */
 export function CompactCard({ p, idx, total, re, onOpen, shelf, active }: { p: Post; idx?: number; total?: number; re: RegExp | null; onOpen: (p: Post) => void; shelf?: boolean; active?: boolean }) {
   if (isGh(p)) return <RepoCompactCard p={p} idx={idx} total={total} re={re} onOpen={onOpen} shelf={shelf} active={active} />
-  if (isCr(p) || isHn(p) || isIg(p)) return <LinkCompactCard p={p} idx={idx} total={total} re={re} onOpen={onOpen} shelf={shelf} active={active} />
+  if (isLink(p)) return <LinkCompactCard p={p} idx={idx} total={total} re={re} onOpen={onOpen} shelf={shelf} active={active} />
   const cover = coverOf(p)
   const n = imgCount(p)
   const id = `${shelf ? "s" : "p"}${p.id}`
@@ -578,7 +578,7 @@ export function CompactCard({ p, idx, total, re, onOpen, shelf, active }: { p: P
 /** One-line title for the Compact scan view and Browse topic previews. */
 export function itemTitle(p: Post): string {
   if (isGh(p)) return p.gist || p.text || `${p.handle}/${p.title ?? ""}`
-  if (isCr(p) || isHn(p) || isIg(p)) return p.title || p.gist || p.handle
+  if (isLink(p)) return p.title || p.gist || p.handle
   return p.gist || p.art?.title || bodyOf(p).replace(/\s+/g, " ").trim().slice(0, 140) || p.author || `@${p.handle}`
 }
 
@@ -611,6 +611,7 @@ export function CompactRow({
   const hn = isHn(p)
   const ig = isIg(p)
   const cr = isCr(p)
+  const yt = isYt(p)
   const hasTr = ig && (!!splitTranscript(p.text).transcript || /\bTranscript:/i.test(p.text))
   const shortD = p.date ? fmtDate(p.date).replace(/ (\d{4})$/, (_, n: string) => (p.date.startsWith(String(new Date().getFullYear())) ? "" : ` ’${n.slice(2)}`)) : ""
   const title = gh ? `${p.handle}/${p.title ?? ""}` : itemTitle(p)
@@ -659,6 +660,12 @@ export function CompactRow({
           ) : null}
           {ig && hasTr ? (
             <span className="hidden shrink-0 rounded bg-[#f1efe8] px-1.5 py-px text-[10.5px] font-medium text-[#4a463f] sm:inline-flex">Transcript</span>
+          ) : null}
+          {yt && p.pltype ? (
+            <span className="hidden shrink-0 rounded bg-[#fdeceb] px-1.5 py-px text-[10.5px] font-medium text-[#a31616] sm:inline-flex">{p.pltype}</span>
+          ) : null}
+          {yt && p.vids ? (
+            <span className="hidden shrink-0 rounded bg-[#f1efe8] px-1.5 py-px font-mono text-[10.5px] font-medium text-[#4a463f] tnum sm:inline-flex">{p.vids}</span>
           ) : null}
         </div>
         <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[12px] leading-4 text-muted-foreground">

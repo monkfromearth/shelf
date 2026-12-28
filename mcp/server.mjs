@@ -60,27 +60,35 @@ export function searchShelf(shelf, { query = "", source = "", topic = "", limit 
   }))
 }
 
+function readNewsletterText(dir, id) {
+  const file = String(id).slice(3).replace(/[^A-Za-z0-9]/g, "")
+  const p = path.join(dir, "media", "nl", `${file}.txt`)
+  return fs.existsSync(p) ? fs.readFileSync(p, "utf8") : ""
+}
+
 export function getShelfItem(shelf, id) {
   const p = shelf.byId.get(String(id))
   if (!p) return null
+  const nlBody = p.src === "nl" ? readNewsletterText(shelf.dir, p.id) : ""
+  const fallbackUrl = p.src === "nl" && p.gm ? `https://mail.google.com/mail/u/0/#all/${p.gm}` : p.src ? "" : `https://x.com/${p.handle}/status/${p.id}`
   return {
     ...p,
     source: srcOf(p),
-    fullText: shelf.texts[p.id] ?? p.text,
+    fullText: nlBody || shelf.texts[p.id] || p.text,
     articleMarkdown: shelf.arts[p.id] ?? null,
-    url: p.url ?? (p.src ? "" : `https://x.com/${p.handle}/status/${p.id}`),
+    url: p.url ?? fallbackUrl,
   }
 }
 
 const TOOLS = [
   {
     name: "search_shelf",
-    description: "Search the user's saved Shelf bookmarks (X, LinkedIn, GitHub, Chrome, Hacker News, Instagram) by keywords, source, or topic slug.",
+    description: "Search the user's saved Shelf bookmarks (X, LinkedIn, GitHub, Chrome, Hacker News, Instagram, YouTube playlists, Newsletters) by keywords, source, or topic slug.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Keywords to search across titles, full text, transcripts, READMEs, authors, and tags." },
-        source: { type: "string", enum: ["x", "li", "gh", "cr", "hn", "ig"], description: "Optional source filter." },
+        source: { type: "string", enum: ["x", "li", "gh", "cr", "hn", "ig", "yt", "nl"], description: "Optional source filter." },
         topic: { type: "string", description: "Optional topic slug filter (call list_shelf_topics first if unsure)." },
         limit: { type: "integer", minimum: 1, maximum: 50, default: 10 },
       },
@@ -88,7 +96,7 @@ const TOOLS = [
   },
   {
     name: "get_shelf_item",
-    description: "Fetch the complete record for a single Shelf item by id, including full text, Instagram transcript, or GitHub README / X Article markdown.",
+    description: "Fetch the complete record for a single Shelf item by id, including full text, newsletter body, Instagram transcript, or GitHub README / X Article markdown.",
     inputSchema: {
       type: "object",
       required: ["id"],
@@ -131,7 +139,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       return reply(id, {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "shelf-mcp", version: "0.0.1" },
+        serverInfo: { name: "shelf-mcp", version: "0.1.0" },
       })
     }
     if (method === "tools/list") {

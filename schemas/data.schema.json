@@ -23,7 +23,9 @@
         "gh": { "type": "integer", "minimum": 0 },
         "cr": { "type": "integer", "minimum": 0 },
         "hn": { "type": "integer", "minimum": 0 },
-        "ig": { "type": "integer", "minimum": 0 }
+        "ig": { "type": "integer", "minimum": 0 },
+        "yt": { "type": "integer", "minimum": 0 },
+        "nl": { "type": "integer", "minimum": 0 }
       },
       "additionalProperties": { "type": "integer", "minimum": 0 }
     },
@@ -104,7 +106,7 @@
       "required": ["id", "author", "handle", "date", "text", "cat"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
-        "src": { "enum": ["li", "gh", "cr", "hn", "ig"] },
+        "src": { "enum": ["li", "gh", "cr", "hn", "ig", "yt", "nl"] },
         "url": { "type": "string" },
         "author": { "type": "string" },
         "handle": { "type": "string" },
@@ -145,7 +147,10 @@
         "folder": { "type": "string" },
         "hn": { "type": "string" },
         "pts": { "type": "integer", "minimum": 0 },
-        "cmts": { "type": "integer", "minimum": 0 }
+        "cmts": { "type": "integer", "minimum": 0 },
+        "gm": { "type": "string" },
+        "vids": { "type": "string" },
+        "pltype": { "type": "string" }
       },
       "additionalProperties": false
     }

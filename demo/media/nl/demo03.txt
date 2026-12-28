@@ -1,0 +1,59 @@
+Get my AI engineering playbook for FREE on newsletter signup:
+Share this letter & I’ll send you some rewards for the referrals.
+Every Claude session starts with context:
+conversation,
+your prompts,
+your CLAUDE.md,
+instructions added by the Anthropic team,
+and everything Claude knows about the task.
+But Claude has a “limit”…
+Every file you paste, every tool you connect, and every long conversation you keep alive uses part of that limit.
+So if your context is draining quickly, the simplest & best option is to start a new conversation instead of waiting for Claude to compact everything.
+In this newsletter, we’ll cover habits that help you use Claude’s context more efficiently & wisely.
+To do that, we won’t just follow practical tips.
+(We’ll also test different approaches & compare the results side by side.)
+Let’s get started!
+
+If you have multiple interests, please take advantage of AI agents
+Software engineers were encouraged to specialize for years.
+Backend. Frontend. Infrastructure.
+But AI agents are making it easier to explore disciplines outside your expertise.
+So how do you actually use them in a real-world workflow?
+I focus on backend engineering, but recently wanted to try full-stack development for a personal project. I needed a consistent design system, polished screens, and all the UI states a frontend needs.
+So I used Figma agent to help review and refine my existing designs.
+I started with my design context and ran the /ui-state-expander skill to identify missing loading, empty, error, and interaction states.
+The result was a workflow I could use to move from existing designs toward implementation:
+Start with an existing design
+Give Figma agent your design context
+Expand missing UI states
+Review the generated output
+Refine the designs directly in Figma
+Build the frontend
+I still reviewed the output and made the design decisions myself.
+The agent helped me work through parts of the process where I had less experience. If you’re a software engineer interested in exploring full-stack development, I recommend you give it a try:
+Try Figma Agent Today »
+(Thanks to Figma for partnering on this newsletter.)
+
+I want to introduce Gencay as the guest author.
+He has been building with AI since ChatGPT first shipped in 2022.
+For years, he built for clients on Upwork: 7,300+ hours of it.
+Now he builds in the open and shares every piece of it on LearnAIWithMe, every Monday, Wednesday & Friday.
+Not just theory for its own sake. One real build at a time, from idea to running system.
+
+Here’s what you’ll find inside this newsletter:
+The budget most engineers blow in an hour. What quietly drains your context window, and how fast your daily and weekly limits go with it.
+The signal that a conversation is past saving. When to close it, and the one prompt to run first so nothing important gets lost.
+A project memory that lives outside the chat. Nested CLAUDE.md files, Auto Memory, and path-scoped rules, so the conversation itself stays disposable.
+A setup that gets smarter every week. The correction, rule, skill loop, and what happens when the setup meant to save tokens becomes the thing spending them.
+A real audit of a real project. An actual token bill, a 5-step cleanup, a token-saving skill tested head to head & five skills worth installing.
+Golden members get all letters like these!…
+
+Context window is a budget
+The context window is Claude’s working memory.
+It holds your instructions, files, & entire conversation… and every model has a “fixed” size…
+Opus 5 carries a 1M context on the Max plan,
+Fable 5 draws down your usage faster than the older models.
+So the window & your limits are connected.
+Claude has daily & weekly limits, and some models spend them quicker than others.
+This is why management matters…!
+If you fill the window with noise, your limit drops early, and you sit there waiting for the reset instead of working.

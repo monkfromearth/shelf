@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A local-first shelf for everything you save across the internet.</strong><br />
-  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, and Instagram reels into a zero-backend static app — with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
+  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, Instagram reels, YouTube playlists, and Newsletters into a zero-backend static app with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
   <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Stdio%20Server-3b3759?style=flat-square" alt="MCP Server" /></a>
   <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Search-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-66625b?style=flat-square" alt="AGENTS.md" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.1.0-181715?style=flat-square" alt="v0.1.0 Changelog" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-181715?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -27,11 +28,18 @@
 
 ## Don't just star this repo and add it to the pile
 
-If you hoard thousands of great links, repos, posts, and reels across six different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
+If you hoard thousands of great links, repos, posts, playlists, reels, and newsletters across eight different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
 
 Shelf turns that pile into a **calm, searchable static library** that takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local int8 embeddings, and connect the local MCP server.
 
-> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, YouTube, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR — human-written or agent-assisted.
+> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR (human-written or agent-assisted).
+
+### What's new in `v0.1.0` ([full changelog](./CHANGELOG.md))
+
+- **8 native sources**: added **YouTube playlists** (`Course`/`Podcast` and video count badges, `pipeline/sources/youtube_playlists.py`) and **Newsletters** (dedicated shelf kept out of All/topics, lazy-loaded linkified full text in `media/nl/*.txt`, full search & MCP support).
+- **Stronger in-browser search**: upgraded to `Snowflake/snowflake-arctic-embed-s`, multi-chunk max-pooling for long articles/READMEs/transcripts/newsletters, dynamic cosine cutoff, and `share^2` partial-word RRF fusion.
+- **Richer offline pipeline**: local CPU `faster-whisper` Instagram reel transcription (`pipeline/sources/instagram_transcribe.py`), SSRF-safe external link enrichment (`pipeline/enrich_links.py`), and file-batched Claude Code CLI (`claude -p`) categorization.
+- **Expanded live demo**: 171 curated public items across all 8 sources.
 
 ---
 
@@ -62,7 +70,7 @@ pnpm install
 pnpm dev
 ```
 
-On first run, `pnpm dev` loads a **curated 134-item public demo** (all 6 sources, GitHub READMEs, HN threads, X articles, and Instagram transcripts) into gitignored `public/`, so you can explore the full UI immediately — or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
+On first run, `pnpm dev` loads a **curated 171-item public demo** (all 8 sources: X link cards & articles, LinkedIn, GitHub READMEs, Chrome, HN threads, Instagram reels with local transcripts, public YouTube courses, and technical newsletters) into gitignored `public/`, so you can explore the full UI immediately, or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
 
 ---
 
@@ -84,7 +92,10 @@ cp .env.example .env
 python3 pipeline/sources/github_stars.py
 python3 pipeline/sources/hacker_news.py --user <your-hn-username>
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
+python3 pipeline/sources/youtube_playlists.py --input /path/to/yt-playlists-raw.json
 python3 pipeline/sources/import_jsonl.py --source ig --input /path/to/ig-export.jsonl
+python3 pipeline/sources/instagram_transcribe.py --audio-dir data/cache/ig-audio  # optional local faster-whisper
+python3 pipeline/sources/import_jsonl.py --source nl --input /path/to/newsletters.jsonl
 
 # 2. Optional: fetch external link metadata (arXiv, YouTube, web pages) for link-heavy posts
 python3 pipeline/enrich_links.py
@@ -140,9 +151,11 @@ pnpm build
 | ![GitHub](https://img.shields.io/badge/GitHub-24292F?style=flat-square&logo=github&logoColor=white) | `gh` | `pipeline/sources/github_stars.py` | `owner/repo`, language dots, stars/forks, topics, README excerpts |
 | ![Chrome](https://img.shields.io/badge/Chrome-1A73E8?style=flat-square&logo=googlechrome&logoColor=white) | `cr` | `pipeline/sources/chrome_bookmarks.py` | Domain, title, meta description, preserved bookmark folder paths |
 | ![Hacker News](https://img.shields.io/badge/Hacker%20News-D4550D?style=flat-square&logo=ycombinator&logoColor=white) | `hn` | `pipeline/sources/hacker_news.py` | Domain, warm `▲` score badge, direct HN discussion links, Ask/Show HN |
-| ![Instagram](https://img.shields.io/badge/Instagram-C13584?style=flat-square&logo=instagram&logoColor=white) | `ig` | `pipeline/sources/import_jsonl.py --source ig` | `@handle`, `Reel` badges, separated copyable `Transcript` cards |
+| ![Instagram](https://img.shields.io/badge/Instagram-C13584?style=flat-square&logo=instagram&logoColor=white) | `ig` | `pipeline/sources/import_jsonl.py --source ig` + `instagram_transcribe.py` | `@handle`, `Reel` badges, separated copyable `Transcript` cards (local CPU `faster-whisper`) |
+| ![YouTube](https://img.shields.io/badge/YouTube-CC0000?style=flat-square&logo=youtube&logoColor=white) | `yt` | `pipeline/sources/youtube_playlists.py` | Channel name, `Course`/`Podcast` + video count badges, cover thumbnails, dedicated shelf |
+| ![Newsletters](https://img.shields.io/badge/Newsletters-D93025?style=flat-square&logo=gmail&logoColor=white) | `nl` | `pipeline/sources/import_jsonl.py --source nl` | Dedicated shelf & source tab (kept out of All/topics so saves stay clean), lazy-loaded linkified full text in `media/nl/*.txt`, searchable everywhere |
 
-Want to add **Reddit, YouTube, Readwise, Raindrop, or Pocket**? Point your agent at [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md) or [`docs/workflows/add-a-source.md`](./docs/workflows/add-a-source.md).
+Want to add **Reddit, Readwise, Raindrop, or Pocket**? Point your agent at [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md) or [`docs/workflows/add-a-source.md`](./docs/workflows/add-a-source.md).
 
 ---
 
@@ -171,7 +184,7 @@ Ask your agent *"Search my Shelf for that CUDA kernel repo or SQLite WAL guide I
 
 ```mermaid
 flowchart LR
-  S["6 Sources<br/>(X · LinkedIn · GitHub · Chrome · HN · IG)"] --> J["data/*.jsonl<br/>(append-only store)"]
+  S["8 Sources<br/>(X · LI · GH · Chrome · HN · IG · YT · Newsletters)"] --> J["data/*.jsonl<br/>(append-only store)"]
   J --> L["pipeline/enrich_links.py<br/>(External Link Metadata)"]
   L --> C["pipeline/categorise.py<br/>(Claude Code · Gemini · OpenAI)"]
   C --> E["pipeline/export.py<br/>(data · text · articles · WebP)"]
@@ -184,7 +197,7 @@ flowchart LR
 
 ### Storage (Plain JSONL + Static JSON, no database required)
 - **Source of truth**: append-only `data/*.jsonl` files (one JSON object per line, human-inspectable, crash-safe, zero schema migrations).
-- **Runtime bundle**: split static `data.json` (trimmed 300-char previews) + lazy `text.json` + lazy `articles.json` + compact binary `vectors-*.i8` (`384 bytes/item`). Loads ~10,000 saves in tens of milliseconds with zero vector DB or SQLite WASM cold-start.
+- **Runtime bundle**: split static `data.json` (trimmed 300-char previews) + lazy `text.json` + lazy `articles.json` + lazy `media/nl/*.txt` newsletter bodies + compact binary `vectors-*.i8` (`384 bytes/item`). Loads ~15,000 saves in tens of milliseconds with zero vector DB or SQLite WASM cold-start.
 
 ---
 
@@ -202,7 +215,7 @@ See the full **[ROADMAP.md](./ROADMAP.md)** for what's next (hybrid semantic MCP
 
 - **Documentation & Live Demo**: [monkfromearth.github.io/shelf](https://monkfromearth.github.io/shelf/) (`llms.txt` at `/llms.txt`)
 - **For AI agents**: [`AGENTS.md`](./AGENTS.md) · [`DESIGN.md`](./DESIGN.md) · [`skills/shelf-setup/SKILL.md`](./skills/shelf-setup/SKILL.md) · [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md)
-- **Deep dives**: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`pipeline/README.md`](./pipeline/README.md) · [`schemas/data.schema.json`](./schemas/data.schema.json)
+- **Deep dives**: [`CHANGELOG.md`](./CHANGELOG.md) · [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`pipeline/README.md`](./pipeline/README.md) · [`schemas/data.schema.json`](./schemas/data.schema.json)
 - **Verify locally**: `pnpm check` (TypeScript + native Node tests + Vite build) & `python3 pipeline/validate.py --dir demo`
 - **Contributing**: see [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`SECURITY.md`](./SECURITY.md)
 

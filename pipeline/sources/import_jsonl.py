@@ -29,6 +29,8 @@ SOURCE_FILENAMES = {
     "cr": "chrome.jsonl",
     "hn": "hn.jsonl",
     "ig": "instagram.jsonl",
+    "yt": "youtube.jsonl",
+    "nl": "newsletters.jsonl",
 }
 
 
@@ -45,7 +47,7 @@ def load_input(path: Path) -> list[dict[str, Any]]:
     if text.startswith("{") and "\n" not in text:
         obj = json.loads(text)
         return obj if isinstance(obj, list) else obj.get("items") or obj.get("bookmarks") or [obj]
-    return [json.loads(line) for line in text.splitlines() if line.strip()]
+    return [json.loads(line) for line in text.split("\n") if line.strip()]
 
 
 def normalize_row(src: str, raw: dict[str, Any]) -> dict[str, Any]:
@@ -70,18 +72,9 @@ def normalize_row(src: str, raw: dict[str, Any]) -> dict[str, Any]:
     }
     if url:
         row["url"] = url
-    if raw.get("title"):
-        row["title"] = str(raw["title"]).strip()
-    if raw.get("headline"):
-        row["headline"] = str(raw["headline"]).strip()
-    if raw.get("gist"):
-        row["gist"] = str(raw["gist"]).strip()
-    if raw.get("cat"):
-        row["cat"] = str(raw["cat"]).strip()
-    if raw.get("sub"):
-        row["sub"] = str(raw["sub"]).strip()
-    if raw.get("kind"):
-        row["kind"] = str(raw["kind"]).strip()
+    for extra in ("title", "headline", "gist", "cat", "sub", "kind", "gm", "vids", "pltype"):
+        if raw.get(extra):
+            row[extra] = str(raw[extra]).strip()
     if raw.get("video") or (src == "ig" and "/reel/" in url):
         row["video"] = 1
     if isinstance(raw.get("tags"), list):

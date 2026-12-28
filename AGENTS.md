@@ -4,11 +4,11 @@ Instructions for AI coding agents working on **Shelf**. Read this file first bef
 
 ## What Shelf is
 
-Shelf is a **zero-backend, local-first static web application** for browsing, searching, and rediscovering saved items across six sources (`x`, `li`, `gh`, `cr`, `hn`, `ig`). It ships with:
+Shelf is a **zero-backend, local-first static web application** for browsing, searching, and rediscovering saved items across eight sources (`x`, `li`, `gh`, `cr`, `hn`, `ig`, `yt`, `nl`). It ships with:
 - A React 19 + TypeScript + Vite 8 + Tailwind CSS v4 frontend (`src/`)
 - A resumable Python + Node static data pipeline (`pipeline/`)
 - Local in-browser hybrid search (lexical ranking + `Snowflake/snowflake-arctic-embed-s` int8 ONNX Web Worker with multi-chunk max-pooling, dynamic cosine cutoff, and Reciprocal Rank Fusion)
-- A synthetic 6-source demo dataset (`demo/`) so the app boots with zero private data
+- A curated public 8-source demo dataset (`demo/`) so the app boots with zero private data
 
 ## Verification commands
 
@@ -28,12 +28,12 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 | Path | Responsibility |
 |---|---|
 | `src/App.tsx` | Top-level router (URL hash state), search fusion, filters, docked split-pane (`>= 1280px`) vs Sheet reader, keyboard shortcuts |
-| `src/browse.tsx` | Browse home: `ShelfHero`, 6-source `SourcesDeck`, `RediscoverBento`, horizontal source shelves, `TopicsDirectory` |
+| `src/browse.tsx` | Browse home: `ShelfHero`, 8-source `SourcesDeck`, `RediscoverBento`, horizontal source shelves (including YouTube and Newsletters), `TopicsDirectory` |
 | `src/detail.tsx` | Shared reader body rendered inside `PostPane` (docked desktop) or `PostSheet` (mobile/tablet/Browse), reading progress bar, Related items |
 | `src/post.tsx` | X & LinkedIn cards (`ListCard`, `CompactCard`), dense `CompactRow` scan view, `Clamped` measurement, `MediaGrid`, `RichText` |
 | `src/repo.tsx` | GitHub starred repo cards & README detail body |
-| `src/link.tsx` | Chrome, Hacker News, and Instagram cards & detail body (including `splitTranscript` for IG reels) |
-| `src/icons.tsx` | Bespoke `ShelfMark`, 6 monochrome `SourceIcon` glyphs, `SOURCE_ACCENT`, GitHub `LangDot` colors |
+| `src/link.tsx` | Chrome, Hacker News, Instagram, YouTube playlist, and Newsletter cards & detail body (including `splitTranscript` for IG reels and lazy `media/nl/*.txt` reader) |
+| `src/icons.tsx` | Bespoke `ShelfMark`, 8 monochrome `SourceIcon` glyphs, `SOURCE_ACCENT`, GitHub `LangDot` colors |
 | `src/order.ts` | `SOURCES` registry and `savedOrder()` date-interleaved merge (Node-safe: **no browser globals**) |
 | `src/search.ts` | `haystack()`, `wordMatch()`, `wordRank()`, `meaningTop()`, `fuse()` RRF (Node-safe: **no browser globals**) |
 | `src/semantic.ts` / `src/semantic.worker.ts` | Lazy Web Worker loading self-hosted ONNX model + `media/vec/vectors-*.i8` |
@@ -44,7 +44,7 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 | `pipeline/categorise.py` | Resumable LLM categorizer: file-batched Claude Code CLI (`claude -p`), Gemini, or OpenAI-compatible APIs |
 | `pipeline/embed.mjs` | Computes multi-chunk int8 vectors (`chunkParent`) + CSLS hubness-corrected 6-nearest `Related` graph + copies ONNX browser assets |
 | `pipeline/validate.py` | Schema and referential-integrity validator for exported bundles |
-| `pipeline/sources/` | Independent connectors (`github_stars.py`, `hacker_news.py`, `chrome_bookmarks.py`, `import_jsonl.py`) |
+| `pipeline/sources/` | Independent connectors (`github_stars.py`, `hacker_news.py`, `chrome_bookmarks.py`, `youtube_playlists.py`, `instagram_transcribe.py`, `import_jsonl.py`) |
 | `DESIGN.md` | Visual tokens, warm stone-and-ink palette, contrast rules, typography, and layout spec |
 | `skills/*/SKILL.md` | Composable 2026 Agent Skills (`shelf-setup`, `shelf-add-source`) |
 | `mcp/server.mjs` | Zero-dependency stdio MCP server (`search_shelf`, `get_shelf_item`, `list_shelf_topics`) |

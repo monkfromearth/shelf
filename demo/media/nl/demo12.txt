@@ -1,0 +1,31 @@
+Hi, this is John with this week’s Coding Challenge.
+🙏 Thank you for being a subscriber, I’m honoured to have you as a reader. 🎉
+If there is a Coding Challenge you’d like to see, please let me know by replying to this email📧
+Coding Challenge #147 - Spaced Repetition Trainer
+This challenge is to build your own spaced repetition flashcard trainer.
+Spaced repetition is an effective ways to learn and remember information. It works by showing you information at increasing intervals - just as you’re about to forget it. The technique was pioneered by Piotr Wozniak in the 1980s and is the engine behind apps like Anki, which has helped millions of people learn languages, prepare for exams, and memorise everything from programming syntax to medical terms.
+By building your own spaced repetition trainer, you’ll learn about the SM-2 algorithm, scheduling systems, local data persistence, and how to design a tool people use daily.
+The Challenge - Building Your Own Spaced Repetition Trainer
+In this challenge you’re going to build a spaced repetition flashcard app. The platform is up to you - build it as a CLI tool, a web app, a desktop GUI, or a mobile app. Whatever tech stack you’re most comfortable with.
+Step Zero
+In this introductory step you’re going to set your environment up ready to begin developing and testing your solution.
+Choose your target platform and programming language.
+Before you start coding, read up on the SM-2 algorithm - the original paper by Piotr Wozniak is available online, and there are many blog posts that explain it in simpler terms. You don’t need to understand every detail right now, but it’s helpful to see how the algorithm calculates intervals and ease factors before you implement it.
+Step 1
+In this step your goal is to create the core data model - flashcards and decks.
+Design and implement the data structures for your flashcards. Each card should have a front side (the question or prompt) and a back side (the answer). Cards belong to a deck, which groups related cards together - for example, a “Spanish Vocabulary” deck or a “Capitals of the World” deck.
+Add the ability to create, edit, and delete both cards and decks. Deleting a deck should also delete all the cards in it, so ask the user to confirm first and tell them how many cards will be removed. You’ll also want to persist this data to local storage so it survives restarts.
+Testing: Create a deck, add a few cards to it, close and reopen your app, and verify the deck and cards are still there. Delete a card, then a deck, and check they’re gone. Confirm the cards that were in the deleted deck are gone too, and that cards in other decks are untouched.
+Step 2
+In this step your goal is to implement the SM-2 algorithm for scheduling card reviews.
+The SM-2 algorithm is the heart of spaced repetition. When a user reviews a card, they rate how well they remembered it on a scale - typically Again, Hard, Good, and Easy or a scale of 1-5. Based on that rating, the algorithm calculates:
+The next review date (interval)
+An ease factor (how difficult the card is)
+How many times the card has been successfully reviewed in a row
+Add the necessary fields to your card model: interval (in days), ease factor, repetition count, next review date, and last review date. Set sensible defaults for new cards. When a card is reviewed, update these values according to the SM-2 algorithm.
+Testing: Create a card, review it with each of the four ratings, and verify the next review date changes as expected. A card rated “Again” should be due again soon (minutes or hours). A card rated “Easy” should have a much longer interval. Review the same card several times and check that the intervals grow with each successful review.
+Step 3
+In this step your goal is to build the daily review session that shows users the cards they need to review today.
+Your app should display a queue of cards that are due for review - cards whose next review date is today or earlier. Show cards one at a time: first the front side, then (when the user reveals it) the back side. After seeing the answer, the user rates the card and the next card in the queue appears.
+When the user finishes the review queue, let them know they’re done. You might also want to show new cards - cards that have never been reviewed. A common approach is to introduce a fixed number of new cards per day alongside the review queue.
+Testing: Create several cards with different due dates - some due today, some next week. Start a review sess

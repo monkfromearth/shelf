@@ -1,0 +1,36 @@
+An inference engine is software that runs a trained model and returns its output to an application.
+When you send a message to a chat app, the engine processes your prompt and voices the reply back as the model generates it, one token at a time.
+It keeps a key-value cache (KV cache) so the model can reuse calculations from earlier tokens.
+As more requests arrive, the engine groups them so the GPU processes several requests together.
+How an engine manages memory and shares work across the available hardware helps determine which workloads it suits.
+Onward.
+Learn how to scale AI agents without scaling RAM
+Every new AI agent adds sessions, context, and state, and in-memory databases keep all of it in RAM. Agents scale, the RAM bill scales with them, and when memory runs out, writes fail or data gets evicted.
+Join Aerospike’s live webinar on Dec 16 at 10 AM PT.
+We’ll run Redis and Aerospike side by side on the same hardware, with the same workload and data, and show:
+How much RAM each one needs for the same data
+What happens when RAM runs out
+What happens to saved data when each database crashes mid-write
+How to migrate without rewriting your app
+(Thanks to Aerospike for partnering on this post.)
+How inference engines differ
+vLLM uses PagedAttention to manage the KV cache. As responses grow, vLLM allocates memory in fixed-size blocks. This reduces wasted GPU memory and leaves room for more requests.
+TensorRT-LLM is NVIDIA’s library for running language models on its GPUs. It uses routines tuned for NVIDIA hardware to speed up model calculations and supports splitting those calculations across several GPUs.
+Text Generation Inference (TGI) is Hugging Face’s inference server. It supports token streaming and continuous batching, where a waiting request joins the batch as soon as another finishes. TGI is now in maintenance mode. Hugging Face recommends vLLM or SGLang for new deployments.
+SGLang uses RadixAttention to reuse calculations across requests that begin with the same tokens. When several requests start with identical system instructions, the engine reuses the cached work for those instructions and processes the new text.
+llama.cpp runs models on CPUs and GPUs, including Apple Silicon. It supports quantized models, which store each weight using fewer bits. The smaller memory requirement makes it practical to run a model locally on a laptop.
+The choice of engine depends on the model, the available hardware, and how quickly the application needs to respond.
+If a model is too large for one GPU, the engine could split it across several.
+If the model fits but requests keep queuing up, the system could run additional copies on separate GPUs and divide the requests among them.
+Share this letter & I’ll send you some rewards for the referrals.
+Multi-GPU Inference
+Multi-GPU inference uses two/more GPUs to run a model or serve more requests at once.
+A 70-billion-parameter model needs about 140 GB for its weights when each parameter takes 2 bytes. The weights alone exceed an 80 GB GPU's memory. The engine also needs space for the KV cache and temporary results during inference.
+To run the model at that precision, the engine could split its weights across several GPUs. Each GPU holds part of the model and performs part of the work for the same request. This solves a capacity problem.
+If the model already fits on one GPU, the engine could place a full copy on each of several GPUs and send different requests to each copy.
+This improves throughput and/or the amount of work system completes per second.
+Why the connection between GPUs matters
+When GPUs share a model, they also share intermediate results.
+One GPU might finish its part of a calculation and pass the result to the next GPU. During decode, that exchange happens repeatedly as the model generates one token after another. The time spent transferring results and waiting for them is called communication overhead.
+The connection matters because it affects how long each transfer takes. NVLink provides a high-bandwidth connection between supported NVIDIA GPUs. When the GPUs sit on separate machines, their results must also travel across a network.
+How the engine splits the model determines what each GPU computes and how often the GPUs need to exchange results.

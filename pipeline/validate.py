@@ -16,7 +16,7 @@ from pathlib import Path
 
 DATE_RE = re.compile(r"^(|\d{4}-\d{2}-\d{2})$")
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
-VALID_SRCS = {"li", "gh", "cr", "hn", "ig"}
+VALID_SRCS = {"li", "gh", "cr", "hn", "ig", "yt", "nl"}
 
 
 def validate(bundle_dir: Path) -> list[str]:

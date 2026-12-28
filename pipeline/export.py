@@ -7,6 +7,8 @@ Reads from SHELF_DATA_DIR (default: ./data):
   chrome.jsonl        Chrome bookmarks (optional; produced by sources/chrome_bookmarks.py)
   hn.jsonl            Hacker News favorites (optional; produced by sources/hacker_news.py)
   instagram.jsonl     Instagram saves/reels (optional)
+  youtube.jsonl       YouTube playlists (optional; produced by sources/youtube_playlists.py)
+  newsletters.jsonl   Newsletter emails (optional)
   links.jsonl         Optional fetched external link metadata (produced by enrich_links.py)
   categories.jsonl    Optional LLM labels {"id","cat","sub","kind","gist","tags"}
   taxonomy.json       Optional custom topic taxonomy (falls back to schemas/taxonomy.example.json)
@@ -43,6 +45,7 @@ except ImportError:
     Image = None  # type: ignore[assignment]
 
 TEXT_CUT = 300
+NL_PREVIEW = 280
 SOURCE_FILES = [
     ("x", "x.jsonl"),
     ("li", "linkedin.jsonl"),
@@ -50,6 +53,8 @@ SOURCE_FILES = [
     ("cr", "chrome.jsonl"),
     ("hn", "hn.jsonl"),
     ("ig", "instagram.jsonl"),
+    ("yt", "youtube.jsonl"),
+    ("nl", "newsletters.jsonl"),
 ]
 DEFAULT_KINDS = ["resource", "explainer", "insight", "news", "prompt", "quote", "visual", "meme"]
 
@@ -122,6 +127,8 @@ def load_categories(data_dir: Path) -> dict[str, dict[str, Any]]:
         "chrome-categories.jsonl",
         "hn-categories.jsonl",
         "ig-categories.jsonl",
+        "yt-categories.jsonl",
+        "nl-categories.jsonl",
     ):
         for row in load_jsonl(data_dir / name):
             if row.get("id"):
@@ -174,7 +181,18 @@ def normalize_post(
 
     text = str(raw.get("text") or "").strip()
     more = 0
-    if len(text) > TEXT_CUT:
+    if src_key == "nl":
+        if text:
+            nl_dir = out_media / "nl"
+            nl_dir.mkdir(parents=True, exist_ok=True)
+            nl_file = re.sub(r"[^A-Za-z0-9]", "", pid[3:])
+            if nl_file:
+                (nl_dir / f"{nl_file}.txt").write_text(text, encoding="utf-8")
+            preview = re.sub(r"\s+", " ", text).strip()
+            if len(preview) > NL_PREVIEW:
+                preview = preview[:NL_PREVIEW].rstrip() + "..."
+            text = preview
+    elif len(text) > TEXT_CUT:
         texts[pid] = text
         text = text[:TEXT_CUT].rstrip() + "..."
         more = 1
@@ -207,7 +225,7 @@ def normalize_post(
     if isinstance(tags, list) and tags:
         post["tags"] = [str(t).strip().lower() for t in tags if str(t).strip()][:6]
 
-    for field in ("headline", "title", "lang", "pushed", "home", "folder", "hn"):
+    for field in ("headline", "title", "lang", "pushed", "home", "folder", "hn", "gm", "vids", "pltype"):
         if raw.get(field):
             post[field] = str(raw[field])
     for int_field in ("stars", "forks", "pts", "cmts"):

@@ -1,0 +1,57 @@
+Context Window · Sunday, Dec. 27 · 7 min
+
+CLAUDE WROTE MOST OF AN IRS APP
+
+Plus: Agents that train agents, how to get the jargon out of an email, and what’s in Every’s holiday sale
+
+Grant Harvey
+
+Hello, and happy Sunday. When we asked Gumroad founder Sahil Lavingia who built the IRS’s new mobile app at our Thesis conference, his answer got a laugh: “Claude mostly.” Context Window is on its holiday schedule: Our next issue comes out Sunday, January 3, and daily issues return the week of January 4.
+
+In this week’s issue:
+
+1
+
+How to teach your company’s agent one of your skills
+
+2
+
+‘The Every Podcast’: Build on the systems you already have
+
+3
+
+Explain the plan in plain English
+
+Was this newsletter forwarded to you? Sign up to get it in your inbox.
+
+Save for later https://every.to/context-window/claude-wrote-most-of-an-irs-app
+
+1KNOWLEDGE BASE
+
+🔏 “Vibe Check: Anthropic’s New Opus Closes In on Fable” by Katie Parrott https://every.to/@katie.parrott12/Vibe Check Opus 5.6 can take on much of the work we used to save for Fable 5.2 It generated the best 3D output we’ve gotten from Claude, caught a bug in one of frontier team member Kieran Klaassen https://every.to/@kieran_1355’s specifications, and used about half as many tokens as Opus 5.5 on a coding task. Kieran, head of evals Mike Taylor https://every.to/@mike_2114 and senior editor Jack Cheng https://every.to/@jackcheng have already switched to it for daily use. The trade-off is personality: It writes more plainly than any earlier Claude model, so you’ll need to bring the voice yourself.
+
+“An Oral History of Arc: ‘We Made a Browser That People Care So Much About’ by Laura Entis https://every.to/@laura_27bbaf_1 Arc, the beloved browser from The Browser Company, shut down on December 22. Our oral history, first published as part of Laura Entis “The Browser Company’s Next Act,” lets the people who made Arc explain how they built a browser users cared so much about and why they walked away from it.
+
+“AI Companies Are Putting Up Walls by Grant Harvey https://every.to/@grantharvey/Context Window AI companies are tightening access: OpenAI is limiting GPT-Ada to handpicked partners, Anthropic’s Opus 5.6 routes some research requests to an older model, and Google will soon make AI agents use its own tools to read Gmail and Drive. What you’ve taught your AI can still travel between apps if it lives in skill files you own. Also inside: How one goal and a reread helped KatePass, our AI copy editor, catch a third more of editor in chief Kate Lee https://every.to/@kate_1767’s changes and what head of platform Willie Williams https://every.to/@williewilliams says about building a “decision factory” from past calls.
+
+Save for later https://every.to/context-window/claude-wrote-most-of-an-irs-app
+
+2STEAL THIS WORKFLOW
+
+HOW TO TEACH YOUR COMPANY’S AGENT ONE OF YOUR SKILLS
+
+Don’t tutor your company’s agent yourself. Use your own agent (like ChatGPT or Claude) instead. Whenever I develop a workflow to make a new kind of content for Every’s social media channels, my first instinct is to teach it to Every Agent our shared company agent in Slack, so anyone can repeat it.
+
+Recently, Every Agent made a “This Week at Every” recap video that looked good enough to post on our social media accounts. It covered frontier team member Kieran Klaassen https://every.to/@kieran_1355’s 20,000-follower milestone on X, noted that go-to-market engineer Yash Poojary https://every.to/@yashpoojary and I made our own Mac apps with Claude, and highlighted that head of video Randy Counsman https://every.to/@randy.counsman edited a full podcast episode in Kieran’s video editor, Everycut.
+
+I wanted to share the video on our X account, but I still needed to write and proofread a caption, add a tracking link, and schedule the post. Since Every Agent already makes the videos, why not have it handle these steps, too?
+
+Rather than go back and forth with Every Agent in Slack, I had my own agent, Codex, teach it the workflow.
+
+Here’s how I have Codex teach our shared agent new workflows and how you can too:
+
+1
+
+Work through the task with your own agent first. I used Codex to draft and revise the caption, run it through KateBench, our copyediting check built from 30,000 edits by editor in chief Kate Lee https://every.to/@kate_1767 and schedule the post in Typefully. By the end, Codex knew the entire workflow.
+
+2

@@ -1,0 +1,66 @@
+In Part 1 [ https://substack.com/@hemantpandey/p-222887637 ], we covered the theory.
+Hosts, clients, servers. Tools, resources, prompts.
+Why MCP exists at all.
+But honestly, I never really understand a protocol until I’ve built something with it. Reading about TCP is one thing. Writing a socket server that actually accepts a connection is when it clicks.
+So this week, we build.
+By the end of this newsletter, you’ll have a small MCP server running on your laptop. You’ll be able to open Claude and ask:
+What PRs are open in facebook/react right now? Anything that looks risky?
+And Claude will go and fetch real data from GitHub, through your server, and answer.
+No framework magic. No 20 dependencies.
+One file, three tools, and a clear picture of what’s happening on the wire.
+Break Into Senior Engineering Roles
+Stuck at mid-level while everyone around you cracks Senior SWE Interviews?
+It’s usually not your skills. It’s how you show them: a resume that doesn’t read “senior”, interview stories that sound mid-level, and system design answers with no clear structure.
+Break Into Senior Engineering Roles fixes that. It’s for engineers with 2+ years of experience aiming for senior roles at FAANG and top startups.
+You get:
+A gap analysis and resume rewrite
+An interview roadmap for DSA, LLD, HLD and behavioral rounds
+Job hunt strategy, from referrals to negotiation
+1:1 coaching with me, plus a lifetime WhatsApp community
+It’s self-paced, so you can start today. Check Details below
+1. What we’re building
+A local MCP server that gives an AI assistant three read-only GitHub abilities.
+Claude decides what to ask for; our server only translates each tool call into a GitHub API request and hands back trimmed results.
+Notice what we are not building.
+We’re not building an AI agent. We’re not calling any LLM API. There’s no prompt engineering in this code.
+The AI application (Claude, in our case) handles the conversation and decides when to call a tool. Our server only does one job: when it’s asked to do something, it talks to GitHub and hands back clean data.
+That separation is the whole point of MCP. Keep it in mind, because it explains almost every design choice that follows.
+Why read-only?
+Because it’s the right first step for any MCP server. Get reads working and trustworthy first. Write actions (creating issues, merging PRs) come with real risk, and we’ll talk about handling them properly in Part 3.
+2. Set up the project (5 minutes)
+You’ll need:
+Node.js 20 or later (we use the built-in fetch)
+A GitHub account
+Claude Code or Claude Desktop to test it at the end (any MCP-compatible host works)
+Create the project:
+mkdir github-mcp-server && cd github-mcp-server
+npm init -y
+npm pkg set type=module
+
+npm install @modelcontextprotocol/sdk zod@3
+npm install -D typescript tsx @types/node
+
+mkdir src && touch src/index.ts
+Three things worth knowing here:
+@modelcontextprotocol/sdk is the official TypeScript SDK. We’re using the stable v1 line. A v2 is in the works with a different package layout, so if you see tutorials importing from @modelcontextprotocol/server, that’s v2. Don’t mix the two.
+zod describes the inputs each tool accepts. The SDK turns those zod schemas into JSON Schema, which is what the AI model actually reads.
+tsx runs TypeScript directly. No build step while we’re learning.
+Get a GitHub token
+Go to github.com/settings/personal-access-tokens and create a fine-grained token.
+Give it read-only access: Metadata, Pull requests and Issues, all set to read.
+Public repos work with any token. Pick specific private repos only if you want the assistant to see them.
+Then export it in your terminal:
+export GITHUB_TOKEN="github_pat_..."
+This token is the most important security decision in the whole tutorial.
+Whatever this token can do, the AI can ask your server to do. Read-only and scoped means the worst case stays boring.
+3. The smallest MCP server that works
+Before GitHub, let’s get an empty server running. Put this in src/index.ts:
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({
+name: "github-mcp-server",
+version: "1.0.0",
+
+// Tools will go here

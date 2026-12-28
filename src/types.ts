@@ -13,7 +13,13 @@ export type Quote = { author: string; handle: string; url: string; text: string;
 // handle = the domain, title = the bookmark's name, date = the day it was added, text = the page's
 // description, folder = the user's folder path ("Development/Databases"), imgs = [the page's picture];
 // url is absent for a link that is not a web page. kind is one of the X kinds.
-export type Src = "li" | "gh" | "cr" | "hn" | "ig"
+// A Gmail newsletter has src "nl", id "nl:<message id>", author = the sender's name, handle = the
+// sender's address, title = the subject, date = the day it arrived, text = a short preview (the whole
+// text is media/nl/<message id>.txt, loaded when it is opened), url = the issue's own web page when
+// available, gm = optional Gmail thread id.
+// A YouTube playlist has src "yt", id "yt:<listId>", author = handle = channel name (or "Your playlist"),
+// title = playlist title, date = day first synced, url = playlist URL, vids = "29 lessons", pltype = "Course"|"Podcast".
+export type Src = "li" | "gh" | "cr" | "hn" | "ig" | "nl" | "yt"
 export type Post = {
   id: string
   src?: Src // absent: an X post
@@ -51,8 +57,13 @@ export type Post = {
   hn?: string // HN discussion URL
   pts?: number
   cmts?: number
+  // Newsletters only
+  gm?: string // optional Gmail thread id: https://mail.google.com/mail/u/0/#all/<gm>
+  // YouTube playlists only
+  vids?: string // e.g. "29 lessons", "875 videos"
+  pltype?: string // "Course", "Podcast" (omitted for plain Playlist)
 }
-export type Sources = { x: number; li: number; gh?: number; cr?: number; hn?: number; ig?: number }
+export type Sources = { x: number; li: number; gh?: number; cr?: number; hn?: number; ig?: number; yt?: number; nl?: number }
 export type Topic = { slug: string; label: string; count: number; subs: { label: string; count: number }[] }
 export type Data = {
   updatedAt: string

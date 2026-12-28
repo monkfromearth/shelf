@@ -218,7 +218,11 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const topics = data.taxonomy
   const byId = useMemo(() => new Map(data.posts.map((p) => [p.id, p])), [data.posts])
   const { all: authors, people } = usePeople(data.posts)
-  const tags = useTags(data.posts)
+  // Newsletters arrive automatically and can outnumber deliberate saves, so All, topics, tags,
+  // recent, a year ago, and shuffle leave them out. Their own shelf, source tab, sender page,
+  // and search show them.
+  const savedOnly = useMemo(() => data.posts.filter((p) => p.src !== "nl"), [data.posts])
+  const tags = useTags(savedOnly)
   const author = view.u ? authors.get(view.u) : undefined
   const peoplePage = view.w === "people"
   const topicOf = useMemo(() => new Map(topics.map((t) => [t.slug, t])), [topics])
@@ -236,10 +240,13 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const nCr = sources?.find((s) => s.f === "cr")?.n ?? 0
   const nHn = sources?.find((s) => s.f === "hn")?.n ?? 0
   const nIg = sources?.find((s) => s.f === "ig")?.n ?? 0
+  const nYt = sources?.find((s) => s.f === "yt")?.n ?? 0
+  const nNl = sources?.find((s) => s.f === "nl")?.n ?? 0
 
   // Orders: newest saved (the sources merged by date, each keeping its own save order),
   // oldest saved (the same, reversed), newest posted (by the date each post was written).
   const saved = useMemo(() => savedOrder(data.posts), [data.posts])
+  const own = useMemo(() => saved.filter((p) => p.src !== "nl"), [saved])
   const ordered = useMemo(() => {
     if (view.o === "old") return [...saved].reverse()
     if (view.o === "posted") return [...saved].sort((a, b) => (b.date || "").localeCompare(a.date || ""))
@@ -247,17 +254,19 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   }, [saved, view.o])
   const shelves = useMemo(() => {
     const m = new Map<string, Post[]>()
-    for (const p of saved) {
+    for (const p of own) {
       const l = m.get(p.cat)
       if (l) l.push(p)
       else m.set(p.cat, [p])
     }
     return m
-  }, [saved])
+  }, [own])
   const repos = useMemo(() => saved.filter((p) => p.src === "gh"), [saved])
   const links = useMemo(() => saved.filter((p) => p.src === "cr"), [saved])
   const hnItems = useMemo(() => saved.filter((p) => p.src === "hn"), [saved])
   const igItems = useMemo(() => saved.filter((p) => p.src === "ig"), [saved])
+  const ytItems = useMemo(() => saved.filter((p) => p.src === "yt"), [saved])
+  const nlItems = useMemo(() => saved.filter((p) => p.src === "nl"), [saved])
 
   // For a GitHub repo, arts[id] is its README excerpt, so search covers it once articles.json is in.
   const hay = useMemo(() => new Map(data.posts.map((p) => [p, haystack(p, texts[p.id], arts[p.id], arts[`${p.id}:q`])])), [data.posts, texts, arts])
@@ -293,7 +302,12 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
     const keep = new Set(ranked)
     return ordered.filter((p) => keep.has(p))
   }, [ordered, ranked, view.o])
-  const bySource = useMemo(() => (src ? byQuery.filter((p) => srcOf(p) === src) : byQuery), [byQuery, src])
+  // All (no source picked) leaves newsletters out unless there is a search or a sender is picked.
+  const nlInAll = !!ranked || !!view.u
+  const bySource = useMemo(
+    () => (src ? byQuery.filter((p) => srcOf(p) === src) : nlInAll ? byQuery : byQuery.filter((p) => p.src !== "nl")),
+    [byQuery, src, nlInAll],
+  )
   const sourceCounts = useMemo(() => {
     const c = new Map<string, number>()
     for (const p of byQuery) c.set(srcOf(p), (c.get(srcOf(p)) ?? 0) + 1)
@@ -312,6 +326,8 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
     for (const p of contextNoSrc) c.set(srcOf(p), (c.get(srcOf(p)) ?? 0) + 1)
     return c
   }, [contextNoSrc])
+  // The "All" count in the source switcher: what All shows, without newsletters unless they are included.
+  const stripAll = contextNoSrc.length - (nlInAll ? 0 : (stripSourceCounts.get("nl") ?? 0))
   const byWho = useMemo(() => {
     let l = view.u ? bySource.filter((p) => authorKey(p) === view.u) : bySource
     if (view.g) l = l.filter((p) => p.tags?.includes(view.g))
@@ -429,12 +445,12 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
     }
     let posts: Post[] = []
     for (const w of [3, 7]) {
-      posts = saved.filter((p) => p.date >= at(-w) && p.date <= at(w))
+      posts = own.filter((p) => p.date >= at(-w) && p.date <= at(w))
       if (posts.length >= 4) break
     }
     const month = d.toISOString().slice(0, 7)
     return { posts, month, label: fmtMonth(month) }
-  }, [saved])
+  }, [own])
   const [seed, setSeed] = useState(() => Math.floor(Math.random() * 1e9))
   const shuffled = useMemo(() => {
     // A small seeded pick (mulberry32), so a reshuffle is one state change.
@@ -445,11 +461,11 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
       t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296
     }
-    const pool = data.posts.filter((p) => p.gist)
+    const pool = savedOnly.filter((p) => p.gist)
     const out = new Set<Post>()
     while (out.size < Math.min(8, pool.length)) out.add(pool[Math.floor(rnd() * pool.length)])
     return [...out]
-  }, [seed, data.posts])
+  }, [seed, savedOnly])
   const onSearch = useCallback(
     (s: string) => {
       setInput(s)
@@ -484,16 +500,20 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
             ? hnItems
             : shelf === "ig"
               ? igItems
-              : shelf === "year"
-                ? yearAgo.posts
-                : shelf === "shuffle"
-                  ? shuffled
-                  : shelf
-                    ? (shelves.get(shelf) ?? [])
-                    : saved
+              : shelf === "yt"
+                ? ytItems
+                : shelf === "nl"
+                  ? nlItems
+                  : shelf === "year"
+                    ? yearAgo.posts
+                    : shelf === "shuffle"
+                      ? shuffled
+                      : shelf
+                        ? (shelves.get(shelf) ?? [])
+                        : own
     }
     return shown
-  }, [open, browse, from, shelves, saved, shown, repos, links, hnItems, igItems, yearAgo, shuffled])
+  }, [open, browse, from, shelves, own, shown, repos, links, hnItems, igItems, ytItems, nlItems, yearAgo, shuffled])
   const pos = open ? ctx.indexOf(open) : -1
   const related = useRelated(byId, !!open)
   const openPost = useCallback(
@@ -629,7 +649,11 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
             ? "Hacker News"
             : src === "ig"
               ? "Instagram"
-              : srcName
+              : src === "yt"
+                ? "YouTube playlists"
+                : src === "nl"
+                  ? "Newsletters"
+                  : srcName
             ? `${srcName} posts`
             : view.q
               ? "Search results"
@@ -637,9 +661,9 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const nRepos = (n: number) => `${nf.format(n)} ${n === 1 ? "repo" : "repos"}`
   const nLinks = (n: number) => `${nf.format(n)} ${n === 1 ? "bookmark" : "bookmarks"}`
   const nItems = (n: number) => `${nf.format(n)} ${n === 1 ? "item" : "items"}`
-  // One word per kind: posts (X, LinkedIn), repos, bookmarks (Chrome), favorites (HN), and items for a mix.
-  const mixed = !!(nGh || nCr || nHn || nIg)
-  const items = (n: number) => (src === "gh" ? nRepos(n) : src === "cr" ? nLinks(n) : src === "hn" ? `${nf.format(n)} ${n === 1 ? "favorite" : "favorites"}` : src === "ig" ? `${nf.format(n)} ${n === 1 ? "save" : "saves"}` : src || !mixed ? plural(n) : nItems(n))
+  // One word per kind: posts (X, LinkedIn), repos, bookmarks (Chrome), favorites (HN), playlists (YT), emails (Newsletters), and items for a mix.
+  const mixed = !!(nGh || nCr || nHn || nIg || nYt || nNl)
+  const items = (n: number) => (src === "gh" ? nRepos(n) : src === "cr" ? nLinks(n) : src === "hn" ? `${nf.format(n)} ${n === 1 ? "favorite" : "favorites"}` : src === "ig" ? `${nf.format(n)} ${n === 1 ? "save" : "saves"}` : src === "yt" ? `${nf.format(n)} ${n === 1 ? "playlist" : "playlists"}` : src === "nl" ? `${nf.format(n)} ${n === 1 ? "email" : "emails"}` : src || !mixed ? plural(n) : nItems(n))
   const count = peoplePage
     ? `${nf.format(people.length)} people`
     : browse
@@ -668,7 +692,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const filterProps: FilterProps = {
     sources,
     sourceCounts: stripSourceCounts,
-    sourceAll: contextNoSrc.length,
+    sourceAll: stripAll,
     src,
     onSource: (f) => go({ f, k: "", m: "" }),
     kinds: data.kinds.filter((k) => kindCounts.get(k)),
@@ -706,7 +730,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
       place={place}
       topics={topics}
       topicCounts={topicCounts}
-      total={byQuery.length}
+      total={nlInAll ? byQuery.length : byQuery.length - (sourceCounts.get("nl") ?? 0)}
       sources={sources}
       sourceCounts={sourceCounts}
       subs={subs}
@@ -966,7 +990,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
                   <SourceStrip
                     sources={sources}
                     counts={stripSourceCounts}
-                    all={contextNoSrc.length}
+                    all={stripAll}
                     value={src}
                     onChange={(f) => go({ a: topic || view.g || view.q ? "" : "1", f, k: "", m: "" })}
                   />
@@ -1005,11 +1029,13 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
                   sources={sources}
                   total={data.posts.length}
                   updatedAt={data.updatedAt}
-                  recent={saved}
+                  recent={own}
                   repos={repos}
                   links={links}
                   hn={hnItems}
                   ig={igItems}
+                  yt={ytItems}
+                  nl={nlItems}
                   byTopic={shelves}
                   href={href}
                   onTopic={onTopic}
@@ -1018,7 +1044,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
                   onOpen={openPost}
                   onCommand={() => setCmd(true)}
                   onSurprise={() => {
-                    const pool = data.posts.filter((p) => p.gist)
+                    const pool = savedOnly.filter((p) => p.gist)
                     const pick = pool[Math.floor(Math.random() * pool.length)]
                     if (pick) openPost(pick, "shuffle")
                   }}

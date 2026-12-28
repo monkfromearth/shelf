@@ -35,8 +35,8 @@ export function ShelfMark({ className = "size-7 shrink-0" }: { className?: strin
 }
 
 /**
- * Minimal monochrome SVG glyphs for the six sources (X, LinkedIn, GitHub, Chrome, Hacker News,
- * Instagram). Optically balanced inside a 24x24 box and driven by currentColor so they stay quiet
+ * Minimal monochrome SVG glyphs for the eight sources (X, LinkedIn, GitHub, Chrome, Hacker News,
+ * Instagram, YouTube, Newsletters). Optically balanced inside a 24x24 box and driven by currentColor so they stay quiet
  * everywhere they appear.
  */
 export function SourceIcon({ src, className = "size-4 shrink-0" }: { src?: Src | "x" | string; className?: string }) {
@@ -72,6 +72,19 @@ export function SourceIcon({ src, className = "size-4 shrink-0" }: { src?: Src |
           />
         </svg>
       )
+    case "nl":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+          <rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.6" />
+          <path d="m3.4 6.4 7.4 6.1a1.9 1.9 0 0 0 2.4 0l7.4-6.1" />
+        </svg>
+      )
+    case "yt":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+          <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+        </svg>
+      )
     case "ig":
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
@@ -101,6 +114,8 @@ export const SOURCE_ACCENT: Record<string, { bar: string; badge: string; text: s
   cr: { bar: "#1a73e8", badge: "group-hover:bg-[#1a73e8] group-hover:text-white", text: "#1a73e8" },
   hn: { bar: "#d4550d", badge: "group-hover:bg-[#d4550d] group-hover:text-white", text: "#c44d0a" },
   ig: { bar: "#c13584", badge: "group-hover:bg-[#c13584] group-hover:text-white", text: "#b02e76" },
+  yt: { bar: "#cc0000", badge: "group-hover:bg-[#cc0000] group-hover:text-white", text: "#b80000" },
+  nl: { bar: "#d93025", badge: "group-hover:bg-[#d93025] group-hover:text-white", text: "#c5221f" },
 }
 
 const LANG_COLORS: Record<string, string> = {

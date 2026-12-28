@@ -22,15 +22,21 @@ export function fmtMonth(m: string, first?: string): string {
 export const nf = new Intl.NumberFormat("en-US")
 
 /** Where a post lives. X builds it from the handle; a Chrome bookmark without one (a data: link) has none. */
-export const postUrl = (p: Post) => p.url ?? (p.src ? "" : `https://x.com/${p.handle}/status/${p.id}`)
+export const postUrl = (p: Post) => p.url ?? (p.src === "nl" ? gmailUrl(p) : p.src ? "" : `https://x.com/${p.handle}/status/${p.id}`)
+/** Optional Gmail thread link when a newsletter carries a `gm` thread id. */
+export const gmailUrl = (p: Post) => (p.gm ? `https://mail.google.com/mail/u/0/#all/${p.gm}` : "")
 export const isLi = (p: Post) => p.src === "li"
 export const isGh = (p: Post) => p.src === "gh"
 export const isCr = (p: Post) => p.src === "cr"
 export const isHn = (p: Post) => p.src === "hn"
 export const isIg = (p: Post) => p.src === "ig"
-/** Who a post is from, as the page says it: "@handle" on X/Instagram, the name on LinkedIn, owner/repo on GitHub, the domain for a page. */
+export const isNl = (p: Post) => p.src === "nl"
+export const isYt = (p: Post) => p.src === "yt"
+/** Shown as a page card (title, source line, preview): Chrome, HN, Instagram, YouTube, and newsletters. */
+export const isLink = (p: Post) => p.src === "cr" || p.src === "hn" || p.src === "ig" || p.src === "nl" || p.src === "yt"
+/** Who a post is from, as the page says it: "@handle" on X/Instagram, the name on LinkedIn/YouTube/newsletters, owner/repo on GitHub, the domain for a page. */
 export const byLine = (p: { src?: Src; author: string; handle: string; title?: string }) =>
-  p.src === "li" ? p.author : p.src === "gh" ? `${p.handle}/${p.title ?? ""}` : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`
+  p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? `${p.handle}/${p.title ?? ""}` : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`
 
 /** A source the data holds, with its count, as the sidebar, Filters and the command menu list it. */
 export type SourceRow = { f: string; label: string; n: number }

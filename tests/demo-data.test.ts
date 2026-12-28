@@ -7,7 +7,7 @@ import type { Data } from "../src/types.ts"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-test("demo dataset satisfies data.json contract and covers all 6 sources", () => {
+test("demo dataset satisfies data.json contract and covers all 8 sources", () => {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/data.json"), "utf8")) as Data
   const texts = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/text.json"), "utf8")) as Record<string, string>
   const arts = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/articles.json"), "utf8")) as Record<string, string>
@@ -26,9 +26,14 @@ test("demo dataset satisfies data.json contract and covers all 6 sources", () =>
     if (p.more === 1) {
       assert.ok(texts[p.id], `post ${p.id} has more=1 but is missing from demo/text.json`)
     }
+    if (p.src === "nl") {
+      const nlFile = path.join(ROOT, "demo/media/nl", `${p.id.slice(3).replace(/[^A-Za-z0-9]/g, "")}.txt`)
+      assert.ok(fs.existsSync(nlFile), `newsletter ${p.id} missing full text file ${nlFile}`)
+      assert.equal(p.gm, undefined, `public demo newsletter ${p.id} must not include a private Gmail thread id`)
+    }
   }
 
-  for (const required of ["x", "li", "gh", "cr", "hn", "ig"]) {
+  for (const required of ["x", "li", "gh", "cr", "hn", "ig", "yt", "nl"]) {
     assert.ok(srcs.has(required), `demo dataset missing source ${required}`)
   }
   assert.ok(Object.keys(arts).length >= 3, "demo/articles.json should include sample README/article markdown")

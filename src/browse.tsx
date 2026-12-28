@@ -12,17 +12,17 @@ const SHELF = 8 // cards per horizontal shelf
 type Go = (patch: Record<string, string>) => string
 
 const sourceNoun = (f: string, n: number) =>
-  f === "gh" ? (n === 1 ? "repo" : "repos") : f === "cr" ? (n === 1 ? "page" : "pages") : f === "hn" ? (n === 1 ? "favorite" : "favorites") : f === "ig" ? (n === 1 ? "reel" : "reels") : n === 1 ? "post" : "posts"
+  f === "gh" ? (n === 1 ? "repo" : "repos") : f === "cr" ? (n === 1 ? "page" : "pages") : f === "hn" ? (n === 1 ? "favorite" : "favorites") : f === "ig" ? (n === 1 ? "reel" : "reels") : f === "yt" ? (n === 1 ? "playlist" : "playlists") : f === "nl" ? (n === 1 ? "email" : "emails") : n === 1 ? "post" : "posts"
 
 /**
  * Editorial Browse home:
  *   1. Shelf Hero Banner (bespoke mark, library stats, Cmd+K launcher, Surprise me)
- *   2. 6-Source Bento Deck (subtle source-native hover accents & proportional bars)
+ *   2. Source Bento Deck (subtle source-native hover accents & proportional bars)
  *   3. Recently saved shelf
  *   4. Rediscover 2-column spotlight (Shuffle gem with thumbnail + A year ago this week)
- *   5. Dedicated Source Shelves (GitHub stars, Chrome bookmarks, Hacker News, Instagram)
+ *   5. Dedicated Source Shelves (GitHub stars, Chrome bookmarks, Hacker News, Instagram, YouTube, Newsletters)
  *   6. People you save most
- *   7. All 18 Topics Directory Grid (with mini thumbnail mosaics, recent items & subtopic pills)
+ *   7. Topics Directory Grid (with mini thumbnail mosaics, recent items & subtopic pills)
  */
 export function BrowseHome({
   topics,
@@ -34,6 +34,8 @@ export function BrowseHome({
   links,
   hn,
   ig,
+  yt,
+  nl,
   byTopic,
   href,
   onTopic,
@@ -58,6 +60,8 @@ export function BrowseHome({
   links: Post[]
   hn: Post[]
   ig: Post[]
+  yt: Post[]
+  nl: Post[]
   byTopic: Map<string, Post[]>
   href: Go
   onTopic: (slug: string, sub?: string) => void
@@ -133,6 +137,28 @@ export function BrowseHome({
           posts={ig.slice(0, SHELF)}
           seeAll={{ href: href({ a: "1", f: "ig" }), run: () => onSource("ig"), n: ig.length }}
           onOpen={(p) => onOpen(p, "ig")}
+        />
+      )}
+      {yt.length > 0 && (
+        <Shelf
+          id="yt"
+          label="YouTube"
+          icon={<SourceIcon src="yt" className="size-[18px] shrink-0 text-[#333]" />}
+          noun="playlists"
+          posts={yt.slice(0, SHELF)}
+          seeAll={{ href: href({ a: "1", f: "yt" }), run: () => onSource("yt"), n: yt.length }}
+          onOpen={(p) => onOpen(p, "yt")}
+        />
+      )}
+      {nl.length > 0 && (
+        <Shelf
+          id="nl"
+          label="Newsletters"
+          icon={<SourceIcon src="nl" className="size-[18px] shrink-0 text-[#333]" />}
+          noun="emails"
+          posts={nl.slice(0, SHELF)}
+          seeAll={{ href: href({ a: "1", f: "nl" }), run: () => onSource("nl"), n: nl.length }}
+          onOpen={(p) => onOpen(p, "nl")}
         />
       )}
 
@@ -212,12 +238,13 @@ function ShelfHero({
   )
 }
 
-/** 6-Source Bento Deck: tactile cards with subtle brand-inspired hover accents & proportional bars. */
+/** Source Bento Deck: tactile cards with subtle brand-inspired hover accents & proportional bars. */
 function SourcesDeck({ sources, href, onSource }: { sources: SourceRow[]; href: Go; onSource: (f: string) => void }) {
   const max = Math.max(1, ...sources.map((s) => s.n))
+  const cols = sources.length > 6 ? "grid-cols-2 gap-2.5 sm:grid-cols-4" : "grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6"
   return (
     <section aria-label="Sources" className="min-w-0">
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+      <div className={`grid ${cols}`}>
         {sources.map((s) => {
           const pct = Math.max(10, Math.round((Math.sqrt(s.n) / Math.sqrt(max)) * 100))
           const acc = SOURCE_ACCENT[s.f] ?? SOURCE_ACCENT.x

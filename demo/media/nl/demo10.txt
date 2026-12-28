@@ -1,0 +1,26 @@
+Throughout these fast-changing times, there has been one constant in my career, which is that I've always been able to be on the upper half of the table. It doesn't matter if it's in a team that works in Amazon retail or works in Ring. It doesn't matter if it's as an entry-level engineer or a tenured engineer.
+This is the way to get good salary raises, and it's just about being some weeks ahead of everyone else. Now with AI, you don't have to discover anything revolutionary; you just have to be the first one bringing some patterns to the workspace.
+By the end of 2025, we were experimenting with agents, and everyone agreed that 2026 was the year of AI agents.
+In 2026 we got a new keyword: The Agent Harness. And we started adding existing standards to it, like tool-call, MCPs, skills, agents.md. So everyone had a shared understanding of how to customize an agent.
+Even if we were getting more powerful LLMs, the improvements were not only in new model releases, but in everything around the LLMs. (By the way, I wrote a good article about Harness Engineering).
+I remember that I started using AI chatbots as a replacement for Google. Then copy-pasting code from an AI chatbot to the IDE. Then using an IDE with autocomplete and then prompting in the IDE. Finally, running many agents to work on more things in parallel.
+So we can do much more than 5 years ago. And if you're able to implement the patterns I write about in this newsletter, you will be in this upper half of the table. But at some point, most people will catch up, so you have to keep updating your workflows to improve.
+What is 2027 looking like? In this article, I will answer that question.
+Addy Osmani, ex-Google and now working in Claude Code, described a very interesting concept of working in 2 loops:
+Inner loop: This is picking a ticket from your sprint and implementing it. You investigate, implement, test it, and report the results.
+Outer loop: This is the project lead, identifying what's worth doing, verifying the work done in each task to call it done or ask for rework, approving the changes, and overall, owning the project.
+Agents are already doing the first one fairly good. But you can involve yourself too much and micromanage them.
+The worst part is that it feels productive. You can work non-stop on prompting different agents, have zero idle time because you always have an agent waiting for your input. But still, you can be operating the inner loop. It's just the inner loop of 10 tasks instead of 1.
+This makes your inner loop as fast as your brain can be. And spoiler alert: Computers are ALWAYS faster than human brains.
+So now that you have this framework in mind, let's get into the practical ways of becoming a top-level engineer in 2027
+👉 If this sounds interesting, upgrade now to the paid subscription to unlock all benefits. Find out here about the full system to strategize your career
+Inner loop vs outer loop
+Agents and loops made great progress in Agentic Engineering. We have gone from
+LLMs that start answering after you press Enter
+Reasoning models that generate an internal chain-of-thought of tokens to give you a better answer afterwards
+Agents that self-prompt the LLM: The output of a build, testing results, or a script polling for something becomes the next prompt to the LLM, making it feel like one human prompt achieves a lot more.
+This has allowed us to fully automate the inner loop I was discussing. Agents can investigate, implement, test, and report back on their own.
+There have been debates at length about whether the human should be in the loop: Humans inspect each line of code and approve each step (or a subset of steps).
+I think we made an English mistake in the wording here, because I wouldn't suggest having a human "in the loop", making the human a hard requirement for the loop to keep looping. Essentially, this breaks the point of the loop; it will stop at some point to wait for the human.
+I like the idea of Kief Morris and Uncle Bob about the human designing, guiding and improving the environment in which the agents work. But letting the agents work and produce on their own. You don't micromanage your agents, but also you don't let them vibe-code without any guardrails.
+So instead of inspecting the actual inner loop, you need to have a layer of verification. You don't want to read the trace of everything AI did, but you want an artifact about what the current situation is. This is the same as the project lead who doesn't want to know eve

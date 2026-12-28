@@ -1,0 +1,13 @@
+When you have an application that saves a change, what should happen next?
+You can expect the screen to refresh to show that change immediately. You might also expect another user to see that change. Or a different device to remember it. Also, you want related updates to appear in the correct order.
+All of these are separate expectations. A distributed database can satisfy some of these expectations while relaxing others. A consistency model defines what applications are allowed to observe across a system.
+This is what we’re going to look at in this article. Here’s what we’ll cover:
+Why replicated data needs a consistency contract
+What is eventual consistency
+What is linearizability
+The use of sequential consistency
+What is causal consistency
+The role of session guarantees
+Bounded staleness
+How to choose the right guarantees
+Why Replicated Data Needs a Consistency Contract
