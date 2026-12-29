@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>A local-first shelf for everything you save across the internet.</strong><br />
-  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, Instagram reels, YouTube playlists, and Newsletters into a zero-backend static app with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
+  Unifies X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, Instagram reels, YouTube playlists, Reddit saves, and Newsletters into a zero-backend static app with in-browser ONNX int8 semantic search (RRF), a CSLS similarity graph, LLM enrichment, and a stdio MCP server.
 </p>
 
 <p align="center">
@@ -16,30 +16,30 @@
   <a href="./mcp/server.mjs"><img src="https://img.shields.io/badge/MCP-Stdio%20Server-3b3759?style=flat-square" alt="MCP Server" /></a>
   <a href="./docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/Search-ONNX%20int8%20%C2%B7%20RRF-24292f?style=flat-square" alt="ONNX int8 RRF" /></a>
   <a href="./AGENTS.md"><img src="https://img.shields.io/badge/Agent--Native-AGENTS.md-66625b?style=flat-square" alt="AGENTS.md" /></a>
-  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.1.0-181715?style=flat-square" alt="v0.1.0 Changelog" /></a>
+  <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.2.0-181715?style=flat-square" alt="v0.2.0 Changelog" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-181715?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-  <img src="./docs/assets/browse-desktop.png" alt="Shelf Browse home with 8-source bento deck and recently saved cards" width="100%" />
+  <img src="./docs/assets/browse-desktop.png" alt="Shelf Browse home with 9-source bento deck and recently saved cards" width="100%" />
 </p>
 
 ---
 
 ## Don't just star this repo and add it to the pile
 
-If you hoard thousands of great links, repos, posts, playlists, reels, and newsletters across eight different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
+If you hoard thousands of great links, repos, posts, playlists, Reddit threads, reels, and newsletters across nine different apps, **you already know the problem**: saving takes one click, finding it again feels impossible.
 
 Shelf turns that pile into a **calm, searchable static library** that takes minutes to stand up. Clone the repo, paste one prompt into your coding agent (Claude Code, Codex, Cursor, or Antigravity), and let it import your saves, build a custom topic taxonomy, compute local int8 embeddings, and connect the local MCP server.
 
-> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Reddit, Readwise, Raindrop, Pocket), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR (human-written or agent-assisted).
+> **Suggestions, ideas, and PRs are genuinely welcome!** Have a favorite source (Readwise, Raindrop, Pocket, Pinboard), a retrieval/ranking idea, or a UX improvement? Open an issue or send a PR (human-written or agent-assisted).
 
-### What's new in `v0.1.0` ([full changelog](./CHANGELOG.md))
+### What's new in `v0.2.0` ([full changelog](./CHANGELOG.md))
 
-- **8 native sources**: added **YouTube playlists** (`Course`/`Podcast` and video count badges, `pipeline/sources/youtube_playlists.py`) and **Newsletters** (dedicated shelf kept out of All/topics, lazy-loaded linkified full text in `media/nl/*.txt`, full search & MCP support).
-- **Stronger in-browser search**: upgraded to `Snowflake/snowflake-arctic-embed-s`, multi-chunk max-pooling for long articles/READMEs/transcripts/newsletters, dynamic cosine cutoff, and `share^2` partial-word RRF fusion.
-- **Richer offline pipeline**: local CPU `faster-whisper` Instagram reel transcription (`pipeline/sources/instagram_transcribe.py`), SSRF-safe external link enrichment (`pipeline/enrich_links.py`), and file-batched Claude Code CLI (`claude -p`) categorization.
-- **Expanded live demo**: 171 curated public items across all 8 sources.
+- **9 native sources**: added **Reddit saves** (`r/<subreddit>`, `▲` upvote & comment badges, `Reddit thread` links, `pipeline/sources/reddit_saved.py`) alongside **YouTube playlists** and **Newsletters**.
+- **Visual + loop-free IG reel pipeline**: [`pipeline/sources/instagram_transcribe.py`](./pipeline/sources/instagram_transcribe.py) now saves 4-frame contact sheets for silent/music-only `.mp4` reels and uses a shared multi-worker Whisper pool with `condition_on_previous_text=False`.
+- **Stronger in-browser search**: `Snowflake/snowflake-arctic-embed-s`, multi-chunk max-pooling for long articles/READMEs/transcripts/newsletters, dynamic cosine cutoff, and `share^2` partial-word RRF fusion.
+- **Expanded live demo**: 185 curated public items across all 9 sources.
 
 ---
 
@@ -70,7 +70,7 @@ pnpm install
 pnpm dev
 ```
 
-On first run, `pnpm dev` loads a **curated 171-item public demo** (all 8 sources: X link cards & articles, LinkedIn, GitHub READMEs, Chrome, HN threads, Instagram reels with local transcripts, public YouTube courses, and technical newsletters) into gitignored `public/`, so you can explore the full UI immediately, or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
+On first run, `pnpm dev` loads a **curated 185-item public demo** (all 9 sources: X link cards & articles, LinkedIn, GitHub READMEs, Chrome, HN threads, Instagram reels with local transcripts, public YouTube courses, Reddit posts/comments/guides, and technical newsletters) into gitignored `public/`, so you can explore the full UI immediately, or jump straight into the [**Live Interactive Demo →**](https://monkfromearth.github.io/shelf/demo/).
 
 ---
 
@@ -93,6 +93,7 @@ python3 pipeline/sources/github_stars.py
 python3 pipeline/sources/hacker_news.py --user <your-hn-username>
 python3 pipeline/sources/chrome_bookmarks.py --since 2025-01-01 --fetch-meta
 python3 pipeline/sources/youtube_playlists.py --input /path/to/yt-playlists-raw.json
+python3 pipeline/sources/reddit_saved.py --input /path/to/reddit-saved-raw.json
 python3 pipeline/sources/import_jsonl.py --source ig --input /path/to/ig-export.jsonl
 python3 pipeline/sources/instagram_transcribe.py --audio-dir data/cache/ig-audio  # optional local faster-whisper
 python3 pipeline/sources/import_jsonl.py --source nl --input /path/to/newsletters.jsonl
@@ -124,18 +125,18 @@ pnpm build
 <table>
   <tr>
     <td width="65%" valign="top">
-      <img src="./docs/assets/split-pane-desktop.png" alt="Compact scan view with docked split-pane reader and Instagram transcript" width="100%" />
-      <br /><sub><strong>Compact scan view + docked split-pane reader</strong>: triage all 8 sources side-by-side with <code>j</code>/<code>k</code>, GitHub language dots, YouTube course badges, HN <code>▲</code> scores, and copyable Instagram transcripts.</sub>
+      <img src="./docs/assets/split-pane-desktop.png" alt="Compact scan view with docked split-pane reader showing a Reddit save" width="100%" />
+      <br /><sub><strong>Compact scan view + docked split-pane reader</strong>: triage all 9 sources side-by-side with <code>j</code>/<code>k</code>, GitHub language dots, YouTube course badges, Reddit/HN <code>▲</code> scores, and copyable Instagram transcripts.</sub>
     </td>
     <td width="35%" valign="top">
       <img src="./docs/assets/mobile-browse.png" alt="Shelf mobile Browse view" width="100%" />
-      <br /><sub><strong>Mobile-first ergonomics</strong>: responsive 2×4 source deck, swipeable shelves, and slide-over reader sheet.</sub>
+      <br /><sub><strong>Mobile-first ergonomics</strong>: responsive 9-source deck, swipeable shelves, and slide-over reader sheet.</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" valign="top">
       <img src="./docs/assets/cmdk-desktop.png" alt="Shelf Cmd+K command menu with source icons" width="100%" />
-      <br /><sub><strong>Keyboard-first command palette (<code>⌘K</code> / <code>/</code>)</strong> — jump to any source, topic, subtopic, person, tag, or run hybrid keyword + local semantic search.</sub>
+      <br /><sub><strong>Keyboard-first command palette (<code>⌘K</code> / <code>/</code>)</strong>: jump to any source, topic, subtopic, person, tag, or run hybrid keyword + local semantic search.</sub>
     </td>
   </tr>
 </table>
@@ -153,9 +154,10 @@ pnpm build
 | ![Hacker News](https://img.shields.io/badge/Hacker%20News-D4550D?style=flat-square&logo=ycombinator&logoColor=white) | `hn` | `pipeline/sources/hacker_news.py` | Domain, warm `▲` score badge, direct HN discussion links, Ask/Show HN |
 | ![Instagram](https://img.shields.io/badge/Instagram-C13584?style=flat-square&logo=instagram&logoColor=white) | `ig` | `pipeline/sources/import_jsonl.py --source ig` + `instagram_transcribe.py` | `@handle`, `Reel` badges, separated copyable `Transcript` cards (local CPU `faster-whisper`) |
 | ![YouTube](https://img.shields.io/badge/YouTube-CC0000?style=flat-square&logo=youtube&logoColor=white) | `yt` | `pipeline/sources/youtube_playlists.py` | Channel name, `Course`/`Podcast` + video count badges, cover thumbnails, dedicated shelf |
+| ![Reddit](https://img.shields.io/badge/Reddit-FF4500?style=flat-square&logo=reddit&logoColor=white) | `rd` | `pipeline/sources/reddit_saved.py` | `r/<subreddit>`, warm `▲` upvote & comment badges, `Reddit thread` links, saved comments & infographics |
 | ![Newsletters](https://img.shields.io/badge/Newsletters-D93025?style=flat-square&logo=gmail&logoColor=white) | `nl` | `pipeline/sources/import_jsonl.py --source nl` | Dedicated shelf & source tab (kept out of All/topics so saves stay clean), lazy-loaded linkified full text in `media/nl/*.txt`, searchable everywhere |
 
-Want to add **Reddit, Readwise, Raindrop, or Pocket**? Point your agent at [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md) or [`docs/workflows/add-a-source.md`](./docs/workflows/add-a-source.md).
+Want to add **Readwise, Raindrop, Pocket, or Pinboard**? Point your agent at [`skills/shelf-add-source/SKILL.md`](./skills/shelf-add-source/SKILL.md) or [`docs/workflows/add-a-source.md`](./docs/workflows/add-a-source.md).
 
 ---
 
@@ -184,7 +186,7 @@ Ask your agent *"Search my Shelf for that CUDA kernel repo or SQLite WAL guide I
 
 ```mermaid
 flowchart LR
-  S["8 Sources<br/>(X · LI · GH · Chrome · HN · IG · YT · Newsletters)"] --> J["data/*.jsonl<br/>(append-only store)"]
+  S["9 Sources<br/>(X · LI · GH · Chrome · HN · IG · YT · Reddit · Newsletters)"] --> J["data/*.jsonl<br/>(append-only store)"]
   J --> L["pipeline/enrich_links.py<br/>(External Link Metadata)"]
   L --> C["pipeline/categorise.py<br/>(Claude Code · Gemini · OpenAI)"]
   C --> E["pipeline/export.py<br/>(data · text · articles · WebP)"]

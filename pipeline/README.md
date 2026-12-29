@@ -21,8 +21,9 @@ sources/*.py  -->  data/<source>.jsonl  -->  enrich_links.py  -->  categorise.py
    - Hacker News favorites: `python3 pipeline/sources/hacker_news.py --user <hn_username>`
    - Chrome bookmarks: `python3 pipeline/sources/chrome_bookmarks.py` (auto-detects local Chrome profile or pass `--file`)
    - YouTube playlists: `python3 pipeline/sources/youtube_playlists.py --input data/yt-playlists-raw.json` (downloads cover thumbnails from `i.ytimg.com`)
+   - Reddit saves: `python3 pipeline/sources/reddit_saved.py --input data/reddit-saved-raw.json` (normalizes saved posts & comments with `r/<subreddit>`, `▲` scores, discussion links, and post images)
    - Newsletters: `python3 pipeline/sources/import_jsonl.py --source nl --input newsletters.jsonl` (`export.py` writes full bodies to `public/media/nl/<id>.txt` and keeps a 280-char preview in `data.json`)
-   - X / LinkedIn / Instagram / custom JSON or CSV: `python3 pipeline/sources/import_jsonl.py --source x --input export.json` (for X tweet/quote/article enrichment, `api.fxtwitter.com` is a reliable public fallback when X syndication returns HTTP 403; for local CPU transcription of saved Instagram reels, see `python3 pipeline/sources/instagram_transcribe.py`)
+   - X / LinkedIn / Instagram / custom JSON or CSV: `python3 pipeline/sources/import_jsonl.py --source x --input export.json` (for X tweet/quote/article enrichment, `api.fxtwitter.com` is a reliable public fallback when X syndication returns HTTP 403; for local CPU transcription + 4-frame silent-reel visual grids on saved Instagram reels, see `python3 pipeline/sources/instagram_transcribe.py`)
 2. **Enrich external links** *(optional)*:
    - Run `python3 pipeline/enrich_links.py` to fetch titles, descriptions, and excerpts for external links inside posts (arXiv API + HTML fallback, YouTube oEmbed, general HTML pages). Cached in `data/cache/links-url.jsonl` and written to `data/links.jsonl`.
 3. **Categorize** *(optional)*:

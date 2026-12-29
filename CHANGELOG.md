@@ -2,6 +2,18 @@
 
 All notable changes to Shelf are documented here.
 
+## [0.2.0] - 2026-12-29
+
+### Added
+- **Reddit (`rd`) as a native 9th source**: saved posts and comments with `r/<subreddit>` monospace labels, warm `#ff4500` upvote `▲` and comment badges, secondary `Reddit thread` links on external posts, dedicated Reddit shelf on Browse home, and stdlib connector [`pipeline/sources/reddit_saved.py`](./pipeline/sources/reddit_saved.py).
+- **4-frame visual grids for silent Instagram reels**: [`pipeline/sources/instagram_transcribe.py`](./pipeline/sources/instagram_transcribe.py) now saves a 2x2 JPEG contact sheet into `data/cache/ig-frames/<id>.jpg` whenever an `.mp4` reel has `[no speech]` or under 40 chars of speech, so multimodal LLM taggers can read on-screen text and diagrams.
+- **Refreshed 9-source public demo (185 items)**: added 14 curated public Reddit posts, comments, and infographics (`r/ClaudeAI`, `r/QuantumComputing`, `r/OMSCS`, `r/developersIndia`, `r/coolguides`, `r/explainlikeimfive`, etc.), rebuilt local int8 embeddings, and refreshed all screenshots and social preview card.
+
+### Changed
+- **Faster, loop-free local Whisper transcription**: [`pipeline/sources/instagram_transcribe.py`](./pipeline/sources/instagram_transcribe.py) now uses a single shared multi-worker `WhisperModel` (`num_workers`, `local_files_only` when cached, `beam_size=1`, `condition_on_previous_text=False`) to prevent repetition loops on music-only reels.
+- **Balanced 3x3 Browse deck for 9 sources**: `SourcesDeck` automatically arranges 9 sources into a crisp 3x3 desktop grid with zero orphan tiles.
+- **MCP, schema, and validation**: added `rd` across [`mcp/server.mjs`](./mcp/server.mjs) (`v0.2.0`), [`schemas/data.schema.json`](./schemas/data.schema.json), [`pipeline/export.py`](./pipeline/export.py), [`pipeline/embed.mjs`](./pipeline/embed.mjs), [`pipeline/validate.py`](./pipeline/validate.py), and [`pipeline/sources/import_jsonl.py`](./pipeline/sources/import_jsonl.py).
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

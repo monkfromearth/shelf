@@ -1,10 +1,10 @@
 # Shelf
 
-> Local-first, static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, Instagram reels, YouTube playlists, and Newsletters, with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a zero-dependency stdio MCP server.
+> Local-first, static shelf for X, LinkedIn, GitHub stars, Chrome bookmarks, Hacker News favorites, Instagram reels, YouTube playlists, Reddit saves, and Newsletters, with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a zero-dependency stdio MCP server.
 
 ## Docs & Live Demo
 - [Documentation](https://monkfromearth.github.io/shelf/): Overview, 60-second quickstart, agent-first setup, pipeline, architecture, keyboard shortcuts, and deployment.
-- [Live Interactive Demo](https://monkfromearth.github.io/shelf/demo/): Explore Shelf with a curated public 8-source dataset (171 items).
+- [Live Interactive Demo](https://monkfromearth.github.io/shelf/demo/): Explore Shelf with a curated public 9-source dataset (185 items).
 - [GitHub Repository](https://github.com/monkfromearth/shelf): Source code, connectors, tests, and workflows (MIT License).
 
 ## For AI Coding Agents

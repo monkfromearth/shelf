@@ -19,7 +19,10 @@ export type Quote = { author: string; handle: string; url: string; text: string;
 // available, gm = optional Gmail thread id.
 // A YouTube playlist has src "yt", id "yt:<listId>", author = handle = channel name (or "Your playlist"),
 // title = playlist title, date = day first synced, url = playlist URL, vids = "29 lessons", pltype = "Course"|"Podcast".
-export type Src = "li" | "gh" | "cr" | "hn" | "ig" | "nl" | "yt"
+// A Reddit save has src "rd", id "rd:<reddit id>", handle = "r/<subreddit>", author = "u/<user>",
+// title = post title (or "Comment on: ..."), date = day posted, url = external link or Reddit permalink,
+// rd = Reddit permalink (when url is external), pts = upvotes, cmts = comment count.
+export type Src = "li" | "gh" | "cr" | "hn" | "ig" | "nl" | "yt" | "rd"
 export type Post = {
   id: string
   src?: Src // absent: an X post
@@ -62,8 +65,10 @@ export type Post = {
   // YouTube playlists only
   vids?: string // e.g. "29 lessons", "875 videos"
   pltype?: string // "Course", "Podcast" (omitted for plain Playlist)
+  // Reddit only
+  rd?: string // Reddit discussion permalink (when url is an external link)
 }
-export type Sources = { x: number; li: number; gh?: number; cr?: number; hn?: number; ig?: number; yt?: number; nl?: number }
+export type Sources = { x: number; li: number; gh?: number; cr?: number; hn?: number; ig?: number; yt?: number; rd?: number; nl?: number }
 export type Topic = { slug: string; label: string; count: number; subs: { label: string; count: number }[] }
 export type Data = {
   updatedAt: string

@@ -7,7 +7,7 @@ import type { Data } from "../src/types.ts"
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 
-test("demo dataset satisfies data.json contract and covers all 8 sources", () => {
+test("demo dataset satisfies data.json contract and covers all 9 sources", () => {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/data.json"), "utf8")) as Data
   const texts = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/text.json"), "utf8")) as Record<string, string>
   const arts = JSON.parse(fs.readFileSync(path.join(ROOT, "demo/articles.json"), "utf8")) as Record<string, string>
@@ -33,7 +33,7 @@ test("demo dataset satisfies data.json contract and covers all 8 sources", () =>
     }
   }
 
-  for (const required of ["x", "li", "gh", "cr", "hn", "ig", "yt", "nl"]) {
+  for (const required of ["x", "li", "gh", "cr", "hn", "ig", "yt", "rd", "nl"]) {
     assert.ok(srcs.has(required), `demo dataset missing source ${required}`)
   }
   assert.ok(Object.keys(arts).length >= 3, "demo/articles.json should include sample README/article markdown")

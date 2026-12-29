@@ -87,7 +87,9 @@ function itemDocs(p) {
         ? `${p.handle}/${p.title}`
         : p.src === "cr" || p.src === "hn"
           ? p.author
-          : `${p.author} @${p.handle}`
+          : p.src === "rd"
+            ? `${p.handle} ${p.author}`
+            : `${p.author} @${p.handle}`
   const maxExtra = p.src === "nl" ? 2 : MAX_EXTRA_CHUNKS
   const meta = [by, (p.tags ?? []).join(", "), [topics.get(p.cat), p.sub].filter(Boolean).join(" / ")].filter(Boolean).join("\n")
   const head = [p.title, p.gist].filter(Boolean).join("\n")

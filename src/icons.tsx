@@ -35,8 +35,8 @@ export function ShelfMark({ className = "size-7 shrink-0" }: { className?: strin
 }
 
 /**
- * Minimal monochrome SVG glyphs for the eight sources (X, LinkedIn, GitHub, Chrome, Hacker News,
- * Instagram, YouTube, Newsletters). Optically balanced inside a 24x24 box and driven by currentColor so they stay quiet
+ * Minimal monochrome SVG glyphs for the nine sources (X, LinkedIn, GitHub, Chrome, Hacker News,
+ * Instagram, YouTube, Reddit, Newsletters). Optically balanced inside a 24x24 box and driven by currentColor so they stay quiet
  * everywhere they appear.
  */
 export function SourceIcon({ src, className = "size-4 shrink-0" }: { src?: Src | "x" | string; className?: string }) {
@@ -85,6 +85,12 @@ export function SourceIcon({ src, className = "size-4 shrink-0" }: { src?: Src |
           <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
         </svg>
       )
+    case "rd":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm5.8 11.33c.02.16.03.32.03.49 0 2.49-2.89 4.51-6.46 4.51-3.56 0-6.45-2.02-6.45-4.51 0-.17.01-.33.03-.49a1.48 1.48 0 0 1-.82-1.33c0-.82.66-1.48 1.48-1.48.4 0 .76.16 1.02.41 1.01-.72 2.4-1.18 3.94-1.24l.75-3.53a.45.45 0 0 1 .54-.35l2.48.53a1.06 1.06 0 1 1-.16.88l-2.11-.45-.65 3.06c1.5.08 2.86.54 3.85 1.25.27-.25.62-.4 1.02-.4.82 0 1.48.66 1.48 1.48 0 .58-.34 1.09-.82 1.33ZM9.44 12.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm5.12 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm-.24 3.55c-.76.76-2.21.82-2.64.82h-.01c-.43 0-1.88-.06-2.64-.82a.36.36 0 0 1 .51-.51c.48.48 1.5.65 2.13.65h.01c.63 0 1.65-.17 2.13-.65a.36.36 0 0 1 .51.51Z" />
+        </svg>
+      )
     case "ig":
       return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.95" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
@@ -115,6 +121,7 @@ export const SOURCE_ACCENT: Record<string, { bar: string; badge: string; text: s
   hn: { bar: "#d4550d", badge: "group-hover:bg-[#d4550d] group-hover:text-white", text: "#c44d0a" },
   ig: { bar: "#c13584", badge: "group-hover:bg-[#c13584] group-hover:text-white", text: "#b02e76" },
   yt: { bar: "#cc0000", badge: "group-hover:bg-[#cc0000] group-hover:text-white", text: "#b80000" },
+  rd: { bar: "#ff4500", badge: "group-hover:bg-[#ff4500] group-hover:text-white", text: "#c93800" },
   nl: { bar: "#d93025", badge: "group-hover:bg-[#d93025] group-hover:text-white", text: "#c5221f" },
 }
 

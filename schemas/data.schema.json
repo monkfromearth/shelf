@@ -25,6 +25,7 @@
         "hn": { "type": "integer", "minimum": 0 },
         "ig": { "type": "integer", "minimum": 0 },
         "yt": { "type": "integer", "minimum": 0 },
+        "rd": { "type": "integer", "minimum": 0 },
         "nl": { "type": "integer", "minimum": 0 }
       },
       "additionalProperties": { "type": "integer", "minimum": 0 }
@@ -106,7 +107,7 @@
       "required": ["id", "author", "handle", "date", "text", "cat"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
-        "src": { "enum": ["li", "gh", "cr", "hn", "ig", "yt", "nl"] },
+        "src": { "enum": ["li", "gh", "cr", "hn", "ig", "yt", "rd", "nl"] },
         "url": { "type": "string" },
         "author": { "type": "string" },
         "handle": { "type": "string" },
@@ -150,7 +151,8 @@
         "cmts": { "type": "integer", "minimum": 0 },
         "gm": { "type": "string" },
         "vids": { "type": "string" },
-        "pltype": { "type": "string" }
+        "pltype": { "type": "string" },
+        "rd": { "type": "string" }
       },
       "additionalProperties": false
     }

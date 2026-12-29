@@ -12,7 +12,7 @@ const SHELF = 8 // cards per horizontal shelf
 type Go = (patch: Record<string, string>) => string
 
 const sourceNoun = (f: string, n: number) =>
-  f === "gh" ? (n === 1 ? "repo" : "repos") : f === "cr" ? (n === 1 ? "page" : "pages") : f === "hn" ? (n === 1 ? "favorite" : "favorites") : f === "ig" ? (n === 1 ? "reel" : "reels") : f === "yt" ? (n === 1 ? "playlist" : "playlists") : f === "nl" ? (n === 1 ? "email" : "emails") : n === 1 ? "post" : "posts"
+  f === "gh" ? (n === 1 ? "repo" : "repos") : f === "cr" ? (n === 1 ? "page" : "pages") : f === "hn" ? (n === 1 ? "favorite" : "favorites") : f === "ig" ? (n === 1 ? "reel" : "reels") : f === "yt" ? (n === 1 ? "playlist" : "playlists") : f === "rd" ? (n === 1 ? "save" : "saves") : f === "nl" ? (n === 1 ? "email" : "emails") : n === 1 ? "post" : "posts"
 
 /**
  * Editorial Browse home:
@@ -35,6 +35,7 @@ export function BrowseHome({
   hn,
   ig,
   yt,
+  rd,
   nl,
   byTopic,
   href,
@@ -61,6 +62,7 @@ export function BrowseHome({
   hn: Post[]
   ig: Post[]
   yt: Post[]
+  rd: Post[]
   nl: Post[]
   byTopic: Map<string, Post[]>
   href: Go
@@ -150,6 +152,17 @@ export function BrowseHome({
           onOpen={(p) => onOpen(p, "yt")}
         />
       )}
+      {rd.length > 0 && (
+        <Shelf
+          id="rd"
+          label="Reddit"
+          icon={<SourceIcon src="rd" className="size-[18px] shrink-0 text-[#333]" />}
+          noun="saves"
+          posts={rd.slice(0, SHELF)}
+          seeAll={{ href: href({ a: "1", f: "rd" }), run: () => onSource("rd"), n: rd.length }}
+          onOpen={(p) => onOpen(p, "rd")}
+        />
+      )}
       {nl.length > 0 && (
         <Shelf
           id="nl"
@@ -209,7 +222,7 @@ function ShelfHero({
               </span>
             </div>
             <p className="mt-1 max-w-[52ch] text-[14px] leading-relaxed text-[#524e47] sm:text-[14.5px]">
-              <span className="font-mono font-medium text-foreground tnum">{nf.format(total)}</span> saves across {nSources} sources and {nTopics} topics — searchable by words and meaning.
+              <span className="font-mono font-medium text-foreground tnum">{nf.format(total)}</span> saves across {nSources} sources and {nTopics} topics, searchable by words and meaning.
             </p>
           </div>
         </div>
@@ -241,7 +254,7 @@ function ShelfHero({
 /** Source Bento Deck: tactile cards with subtle brand-inspired hover accents & proportional bars. */
 function SourcesDeck({ sources, href, onSource }: { sources: SourceRow[]; href: Go; onSource: (f: string) => void }) {
   const max = Math.max(1, ...sources.map((s) => s.n))
-  const cols = sources.length > 6 ? "grid-cols-2 gap-2.5 sm:grid-cols-4" : "grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6"
+  const cols = sources.length === 9 ? "grid-cols-2 gap-2.5 sm:grid-cols-3" : sources.length > 6 ? "grid-cols-2 gap-2.5 sm:grid-cols-4" : "grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6"
   return (
     <section aria-label="Sources" className="min-w-0">
       <div className={`grid ${cols}`}>

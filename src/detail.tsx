@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp, ExternalLink, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
 import { SourceIcon } from "./icons"
-import { authorKey, byLine, fmtDate, isCr, isGh, isHn, isIg, isLi, isNl, isYt, nf, postUrl, siteName } from "./lib"
+import { authorKey, byLine, fmtDate, isCr, isGh, isHn, isIg, isLi, isNl, isRd, isYt, nf, postUrl, siteName } from "./lib"
 import { LinkBody, folderText, monoWho, openLabel, whoOf } from "./link"
 import { ArticleBlock, CopyBtn, Face, IconBtn, MediaGrid, RichText, hl, trimEnd, type Box } from "./post"
 import { RepoBody, RepoName } from "./repo"
@@ -146,7 +146,8 @@ function Body({
   const ig = isIg(p)
   const nl = isNl(p)
   const yt = isYt(p)
-  const link = cr || hn || ig || nl || yt
+  const rd = isRd(p)
+  const link = cr || hn || ig || nl || yt || rd
   const site = siteName(p)
   const text = full ?? (p.more ? trimEnd(p.text) + "…" : p.text)
   const sameName = li || !p.author || p.author.toLowerCase() === p.handle.toLowerCase()
@@ -315,6 +316,18 @@ function Body({
                     {p.cmts ? <span className="font-mono text-[12px]">{p.cmts} comments</span> : null}
                     {p.date ? <time dateTime={p.date} className="font-mono text-[12px]">{fmtDate(p.date)}</time> : !p.pts && !p.cmts ? "Hacker News" : null}
                   </>
+                ) : rd ? (
+                  <>
+                    {p.pts ? (
+                      <span className="inline-flex items-center gap-0.5 rounded-md bg-[#fff1ec] px-1.5 py-0.5 font-mono text-[11.5px] font-medium text-[#c93800]">
+                        <span aria-hidden className="text-[9.5px]">▲</span>
+                        {p.pts}
+                      </span>
+                    ) : null}
+                    {p.cmts ? <span className="font-mono text-[12px]">{p.cmts} comments</span> : null}
+                    {p.date ? <time dateTime={p.date} className="font-mono text-[12px]">{fmtDate(p.date)}</time> : !p.pts && !p.cmts ? "Reddit" : null}
+                    {p.author && p.author !== p.handle ? ` · ${p.author}` : ""}
+                  </>
                 ) : yt ? (
                   <>
                     {p.pltype ? <span className="inline-flex items-center rounded-md bg-[#fdeceb] px-1.5 py-0.5 text-[11.5px] font-medium text-[#a31616]">{p.pltype}</span> : null}
@@ -443,7 +456,7 @@ function Body({
   )
 }
 
-const fromLabel = (p: Post) => (p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? p.handle : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`)
+const fromLabel = (p: Post) => (p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? p.handle : p.src === "cr" || p.src === "hn" || p.src === "rd" ? p.handle : `@${p.handle}`)
 
 function Related({ items, onOpen }: { items?: Post[]; onOpen: (p: Post) => void }) {
   if (items && !items.length) return null
@@ -480,4 +493,4 @@ function Related({ items, onOpen }: { items?: Post[]; onOpen: (p: Post) => void 
   )
 }
 
-const relTitle = (r: Post) => (r.src === "gh" ? `${r.title}: ${r.gist ?? r.text}` : r.src === "cr" || r.src === "hn" || r.src === "ig" || r.src === "nl" || r.src === "yt" ? (r.title ?? r.gist ?? r.handle) : r.gist || r.art?.title || r.text.slice(0, 120))
+const relTitle = (r: Post) => (r.src === "gh" ? `${r.title}: ${r.gist ?? r.text}` : r.src === "cr" || r.src === "hn" || r.src === "ig" || r.src === "nl" || r.src === "yt" || r.src === "rd" ? (r.title ?? r.gist ?? r.handle) : r.gist || r.art?.title || r.text.slice(0, 120))

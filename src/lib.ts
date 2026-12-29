@@ -32,11 +32,12 @@ export const isHn = (p: Post) => p.src === "hn"
 export const isIg = (p: Post) => p.src === "ig"
 export const isNl = (p: Post) => p.src === "nl"
 export const isYt = (p: Post) => p.src === "yt"
-/** Shown as a page card (title, source line, preview): Chrome, HN, Instagram, YouTube, and newsletters. */
-export const isLink = (p: Post) => p.src === "cr" || p.src === "hn" || p.src === "ig" || p.src === "nl" || p.src === "yt"
-/** Who a post is from, as the page says it: "@handle" on X/Instagram, the name on LinkedIn/YouTube/newsletters, owner/repo on GitHub, the domain for a page. */
+export const isRd = (p: Post) => p.src === "rd"
+/** Shown as a page card (title, source line, preview): Chrome, HN, Instagram, YouTube, Reddit, and newsletters. */
+export const isLink = (p: Post) => p.src === "cr" || p.src === "hn" || p.src === "ig" || p.src === "nl" || p.src === "yt" || p.src === "rd"
+/** Who a post is from, as the page says it: "@handle" on X/Instagram, the name on LinkedIn/YouTube/newsletters, owner/repo on GitHub, the domain/subreddit for a page. */
 export const byLine = (p: { src?: Src; author: string; handle: string; title?: string }) =>
-  p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? `${p.handle}/${p.title ?? ""}` : p.src === "cr" || p.src === "hn" ? p.handle : `@${p.handle}`
+  p.src === "li" || p.src === "nl" || p.src === "yt" ? p.author : p.src === "gh" ? `${p.handle}/${p.title ?? ""}` : p.src === "cr" || p.src === "hn" || p.src === "rd" ? p.handle : `@${p.handle}`
 
 /** A source the data holds, with its count, as the sidebar, Filters and the command menu list it. */
 export type SourceRow = { f: string; label: string; n: number }

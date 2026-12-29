@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { LangDot, PostSourceIcon } from "./icons"
-import { avatarUrl, byLine, fmtDate, fmtStars, initials, isCr, isGh, isHn, isIg, isLi, isLink, isYt, postUrl, thumbUrl } from "./lib"
+import { avatarUrl, byLine, fmtDate, fmtStars, initials, isCr, isGh, isHn, isIg, isLi, isLink, isRd, isYt, postUrl, thumbUrl } from "./lib"
 import { LinkCompactCard, LinkListCard, folderText, splitTranscript } from "./link"
 import { Markdown } from "./markdown"
 import { RepoCompactCard, RepoListCard } from "./repo"
@@ -612,6 +612,7 @@ export function CompactRow({
   const ig = isIg(p)
   const cr = isCr(p)
   const yt = isYt(p)
+  const rd = isRd(p)
   const hasTr = ig && (!!splitTranscript(p.text).transcript || /\bTranscript:/i.test(p.text))
   const shortD = p.date ? fmtDate(p.date).replace(/ (\d{4})$/, (_, n: string) => (p.date.startsWith(String(new Date().getFullYear())) ? "" : ` ’${n.slice(2)}`)) : ""
   const title = gh ? `${p.handle}/${p.title ?? ""}` : itemTitle(p)
@@ -652,6 +653,9 @@ export function CompactRow({
           {hn && p.pts ? (
             <span className="shrink-0 rounded bg-[#fff2e8] px-1.5 py-px font-mono text-[10.5px] font-medium text-[#b94709] tnum">▲ {p.pts}</span>
           ) : null}
+          {rd && p.pts ? (
+            <span className="shrink-0 rounded bg-[#fff1ec] px-1.5 py-px font-mono text-[10.5px] font-medium text-[#c93800] tnum">▲ {p.pts}</span>
+          ) : null}
           {gh && p.lang ? (
             <span className="hidden shrink-0 items-center gap-1 font-mono text-[11px] text-[#4a463f] sm:inline-flex">
               <LangDot lang={p.lang} />
@@ -669,8 +673,8 @@ export function CompactRow({
           ) : null}
         </div>
         <div className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[12px] leading-4 text-muted-foreground">
-          <span className={`truncate ${cr || hn ? "font-mono text-[11.5px]" : ""}`}>
-            {gh ? subtitle || fmtStars(p.stars ?? 0) : cr || hn ? p.handle : ig ? `@${p.handle}` : p.author || `@${p.handle}`}
+          <span className={`truncate ${cr || hn || rd ? "font-mono text-[11.5px]" : ""}`}>
+            {gh ? subtitle || fmtStars(p.stars ?? 0) : cr || hn || rd ? p.handle : ig ? `@${p.handle}` : p.author || `@${p.handle}`}
           </span>
           {gh && p.stars !== undefined && (
             <>

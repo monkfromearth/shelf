@@ -22,6 +22,10 @@ test("MCP server searches demo Shelf items across sources and retrieves full tra
   assert.ok(ytHits.length >= 1, "expected YouTube playlist hits in demo")
   assert.equal(ytHits[0].source, "yt")
 
+  const rdHits = searchShelf(shelf, { query: "quantum", source: "rd", limit: 5 })
+  assert.ok(rdHits.length >= 1, "expected Reddit hits in demo")
+  assert.equal(rdHits[0].source, "rd")
+
   const nlHits = searchShelf(shelf, { query: "inference", source: "nl", limit: 5 })
   assert.ok(nlHits.length >= 1, "expected Newsletter hits in demo")
   const nlItem = getShelfItem(shelf, nlHits[0].id)

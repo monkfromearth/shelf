@@ -241,6 +241,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const nHn = sources?.find((s) => s.f === "hn")?.n ?? 0
   const nIg = sources?.find((s) => s.f === "ig")?.n ?? 0
   const nYt = sources?.find((s) => s.f === "yt")?.n ?? 0
+  const nRd = sources?.find((s) => s.f === "rd")?.n ?? 0
   const nNl = sources?.find((s) => s.f === "nl")?.n ?? 0
 
   // Orders: newest saved (the sources merged by date, each keeping its own save order),
@@ -266,6 +267,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const hnItems = useMemo(() => saved.filter((p) => p.src === "hn"), [saved])
   const igItems = useMemo(() => saved.filter((p) => p.src === "ig"), [saved])
   const ytItems = useMemo(() => saved.filter((p) => p.src === "yt"), [saved])
+  const rdItems = useMemo(() => saved.filter((p) => p.src === "rd"), [saved])
   const nlItems = useMemo(() => saved.filter((p) => p.src === "nl"), [saved])
 
   // For a GitHub repo, arts[id] is its README excerpt, so search covers it once articles.json is in.
@@ -502,18 +504,20 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
               ? igItems
               : shelf === "yt"
                 ? ytItems
-                : shelf === "nl"
-                  ? nlItems
-                  : shelf === "year"
-                    ? yearAgo.posts
-                    : shelf === "shuffle"
-                      ? shuffled
-                      : shelf
-                        ? (shelves.get(shelf) ?? [])
-                        : own
+                : shelf === "rd"
+                  ? rdItems
+                  : shelf === "nl"
+                    ? nlItems
+                    : shelf === "year"
+                      ? yearAgo.posts
+                      : shelf === "shuffle"
+                        ? shuffled
+                        : shelf
+                          ? (shelves.get(shelf) ?? [])
+                          : own
     }
     return shown
-  }, [open, browse, from, shelves, own, shown, repos, links, hnItems, igItems, ytItems, nlItems, yearAgo, shuffled])
+  }, [open, browse, from, shelves, own, shown, repos, links, hnItems, igItems, ytItems, rdItems, nlItems, yearAgo, shuffled])
   const pos = open ? ctx.indexOf(open) : -1
   const related = useRelated(byId, !!open)
   const openPost = useCallback(
@@ -651,9 +655,11 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
               ? "Instagram"
               : src === "yt"
                 ? "YouTube playlists"
-                : src === "nl"
-                  ? "Newsletters"
-                  : srcName
+                : src === "rd"
+                  ? "Reddit"
+                  : src === "nl"
+                    ? "Newsletters"
+                    : srcName
             ? `${srcName} posts`
             : view.q
               ? "Search results"
@@ -661,9 +667,9 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
   const nRepos = (n: number) => `${nf.format(n)} ${n === 1 ? "repo" : "repos"}`
   const nLinks = (n: number) => `${nf.format(n)} ${n === 1 ? "bookmark" : "bookmarks"}`
   const nItems = (n: number) => `${nf.format(n)} ${n === 1 ? "item" : "items"}`
-  // One word per kind: posts (X, LinkedIn), repos, bookmarks (Chrome), favorites (HN), playlists (YT), emails (Newsletters), and items for a mix.
-  const mixed = !!(nGh || nCr || nHn || nIg || nYt || nNl)
-  const items = (n: number) => (src === "gh" ? nRepos(n) : src === "cr" ? nLinks(n) : src === "hn" ? `${nf.format(n)} ${n === 1 ? "favorite" : "favorites"}` : src === "ig" ? `${nf.format(n)} ${n === 1 ? "save" : "saves"}` : src === "yt" ? `${nf.format(n)} ${n === 1 ? "playlist" : "playlists"}` : src === "nl" ? `${nf.format(n)} ${n === 1 ? "email" : "emails"}` : src || !mixed ? plural(n) : nItems(n))
+  // One word per kind: posts (X, LinkedIn), repos, bookmarks (Chrome), favorites (HN), playlists (YT), saves (IG/Reddit), emails (Newsletters), and items for a mix.
+  const mixed = !!(nGh || nCr || nHn || nIg || nYt || nRd || nNl)
+  const items = (n: number) => (src === "gh" ? nRepos(n) : src === "cr" ? nLinks(n) : src === "hn" ? `${nf.format(n)} ${n === 1 ? "favorite" : "favorites"}` : src === "ig" || src === "rd" ? `${nf.format(n)} ${n === 1 ? "save" : "saves"}` : src === "yt" ? `${nf.format(n)} ${n === 1 ? "playlist" : "playlists"}` : src === "nl" ? `${nf.format(n)} ${n === 1 ? "email" : "emails"}` : src || !mixed ? plural(n) : nItems(n))
   const count = peoplePage
     ? `${nf.format(people.length)} people`
     : browse
@@ -1035,6 +1041,7 @@ function Reader({ data, texts, arts }: { data: Data; texts: Record<string, strin
                   hn={hnItems}
                   ig={igItems}
                   yt={ytItems}
+                  rd={rdItems}
                   nl={nlItems}
                   byTopic={shelves}
                   href={href}

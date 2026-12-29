@@ -42,7 +42,7 @@ function igPreview(p: Post): { body: string; hasTranscript: boolean } {
 }
 
 export const openLabel = (p: Post, url: string) =>
-  p.src === "hn" && p.hn === url ? "Open on HN" : p.src === "ig" ? "Open on Instagram" : p.src === "yt" ? "Open on YouTube" : p.src === "nl" && url === gmailUrl(p) ? "Open in Gmail" : "Open page"
+  p.src === "hn" && p.hn === url ? "Open on HN" : p.src === "rd" && (!p.rd || p.rd === url) ? "Open on Reddit" : p.src === "ig" ? "Open on Instagram" : p.src === "yt" ? "Open on YouTube" : p.src === "nl" && url === gmailUrl(p) ? "Open in Gmail" : "Open page"
 
 /** When it was added and where it is filed (or HN points/comments, or IG reel/transcript info). */
 function Added({ p, short, interactive, hasTranscript, className = "" }: { p: Post; short?: boolean; interactive?: boolean; hasTranscript?: boolean; className?: string }) {
@@ -60,6 +60,36 @@ function Added({ p, short, interactive, hasTranscript, className = "" }: { p: Po
         {p.cmts ? (
           linkComments ? (
             <a href={p.hn} target="_blank" rel="noreferrer" className="font-mono text-[11.5px] whitespace-nowrap underline decoration-[#d0ccc2] underline-offset-2 hover:text-foreground hover:decoration-foreground">
+              {p.cmts} comments
+            </a>
+          ) : (
+            <span className="font-mono text-[11.5px] whitespace-nowrap">{p.cmts} comments</span>
+          )
+        ) : null}
+        {p.cmts && p.date ? <span aria-hidden>·</span> : null}
+        {p.date ? (
+          <time dateTime={p.date} className="font-mono text-[11.5px] whitespace-nowrap">
+            {short ? shortDate(p.date) : fmtDate(p.date)}
+          </time>
+        ) : null}
+      </p>
+    )
+  }
+  if (p.src === "rd") {
+    const url = postUrl(p)
+    const threadUrl = p.rd || url
+    const linkComments = interactive && threadUrl && threadUrl !== url
+    return (
+      <p className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-muted-foreground tnum ${className}`}>
+        {p.pts ? (
+          <span className="inline-flex items-center gap-0.5 rounded-md bg-[#fff1ec] px-1.5 py-0.5 font-mono text-[11.5px] font-medium whitespace-nowrap text-[#c93800]">
+            <span aria-hidden className="text-[9.5px]">▲</span>
+            {p.pts}
+          </span>
+        ) : null}
+        {p.cmts ? (
+          linkComments ? (
+            <a href={threadUrl} target="_blank" rel="noreferrer" className="font-mono text-[11.5px] whitespace-nowrap underline decoration-[#d0ccc2] underline-offset-2 hover:text-foreground hover:decoration-foreground">
               {p.cmts} comments
             </a>
           ) : (
@@ -473,6 +503,14 @@ export function LinkBody({ p, text, re, filed, onImage }: { p: Post; text: strin
               <a href={p.hn} target="_blank" rel="noreferrer">
                 <ExternalLink className="size-4" aria-hidden />
                 HN discussion{p.cmts ? ` (${p.cmts})` : ""}
+              </a>
+            </Button>
+          )}
+          {p.src === "rd" && p.rd && p.rd !== url && (
+            <Button variant="ghost" asChild className="h-10 gap-1.5 rounded-full px-4 text-[14px] font-medium text-[#333] hover:bg-[#f0f0f0]">
+              <a href={p.rd} target="_blank" rel="noreferrer">
+                <ExternalLink className="size-4" aria-hidden />
+                Reddit thread{p.cmts ? ` (${p.cmts})` : ""}
               </a>
             </Button>
           )}

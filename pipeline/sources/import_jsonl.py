@@ -30,6 +30,7 @@ SOURCE_FILENAMES = {
     "hn": "hn.jsonl",
     "ig": "instagram.jsonl",
     "yt": "youtube.jsonl",
+    "rd": "reddit.jsonl",
     "nl": "newsletters.jsonl",
 }
 
@@ -72,7 +73,7 @@ def normalize_row(src: str, raw: dict[str, Any]) -> dict[str, Any]:
     }
     if url:
         row["url"] = url
-    for extra in ("title", "headline", "gist", "cat", "sub", "kind", "gm", "vids", "pltype"):
+    for extra in ("title", "headline", "gist", "cat", "sub", "kind", "gm", "vids", "pltype", "rd"):
         if raw.get(extra):
             row[extra] = str(raw[extra]).strip()
     if raw.get("video") or (src == "ig" and "/reel/" in url):

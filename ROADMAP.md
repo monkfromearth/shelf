@@ -6,21 +6,20 @@ Have an idea that isn't listed here? [Request a feature](https://github.com/monk
 
 ---
 
-## Shipped (`v0.1.0`)
+## Shipped (`v0.2.0`)
 
-- **8 native sources**: X (posts, quotes, X Articles, link cards), LinkedIn, GitHub stars (with README excerpts & language dots), Chrome bookmarks (with folder hierarchy), Hacker News favorites (`▲` scores & discussions), Instagram reels (with copyable transcripts and local CPU `faster-whisper` helper), YouTube playlists (with `Course`/`Podcast` and video-count badges), and Newsletters (kept on their own shelf and out of All/topics so deliberate saves stay clean, with lazy-loaded linkified full text in `media/nl/*.txt`).
+- **9 native sources**: X (posts, quotes, X Articles, link cards), LinkedIn, GitHub stars (with README excerpts & language dots), Chrome bookmarks (with folder hierarchy), Hacker News favorites (`▲` scores & discussions), Instagram reels (with copyable transcripts, local CPU `faster-whisper`, and 4-frame silent-reel strips), YouTube playlists (with `Course`/`Podcast` and video-count badges), Reddit saves (saved posts, comments, `r/<subreddit>`, `▲` scores, and infographics), and Newsletters (kept on their own shelf and out of All/topics so deliberate saves stay clean, with lazy-loaded linkified full text in `media/nl/*.txt`).
 - **Hybrid search & discovery**: instant lexical word-start IDF ranking + local `Snowflake/snowflake-arctic-embed-s` int8 ONNX Web Worker with multi-chunk max-pooling, dynamic cosine cutoff, and `share^2` Reciprocal Rank Fusion, plus CSLS-corrected 6-nearest `Related` items.
 - **External link & LLM enrichment**: SSRF-safe link metadata fetcher (`pipeline/enrich_links.py` for arXiv, YouTube, and HTML pages), file-batched Claude Code CLI (`claude -p`) alongside Gemini/OpenAI/Ollama categorization, and canonical umbrella tags.
-- **Editorial UI**: warm stone-and-ink design, Browse hero + 8-source bento + Rediscover spotlight + Topic directory, `List · Compact · Grid` density modes, docked desktop split-pane reader (`>= 1280px`), `⌘K` command palette, and full keyboard navigation (`j`/`k`/`o`/`Enter`/`Esc`/`?`).
-- **Agent-native repo**: `AGENTS.md`, `DESIGN.md`, `skills/*/SKILL.md`, Draft 2020-12 `schemas/data.schema.json`, zero-dependency local MCP server (`mcp/server.mjs` supporting all 8 sources including full newsletter bodies), and GitHub Pages docs + live demo.
+- **Editorial UI**: warm stone-and-ink design, Browse hero + 9-source bento + Rediscover spotlight + Topic directory, `List · Compact · Grid` density modes, docked desktop split-pane reader (`>= 1280px`), `⌘K` command palette, and full keyboard navigation (`j`/`k`/`o`/`Enter`/`Esc`/`?`).
+- **Agent-native repo**: `AGENTS.md`, `DESIGN.md`, `skills/*/SKILL.md`, Draft 2020-12 `schemas/data.schema.json`, zero-dependency local MCP server (`mcp/server.mjs` supporting all 9 sources including full newsletter bodies), and GitHub Pages docs + live demo.
 
 ---
 
-## Next (`v0.2`)
+## Next (`v0.3`)
 
 - **Hybrid semantic search inside `mcp/server.mjs`**: load `media/vec/vectors-*.i8` alongside lexical `wordRank` so AI coding agents get full RRF semantic retrieval over your Shelf.
 - **More first-class source connectors**:
-  - Reddit saved posts & comments
   - Individual YouTube videos & Watch Later (with transcript extraction)
   - Readwise / Kindle highlights
   - Raindrop / Pocket / Pinboard exports

@@ -8,6 +8,7 @@ Reads from SHELF_DATA_DIR (default: ./data):
   hn.jsonl            Hacker News favorites (optional; produced by sources/hacker_news.py)
   instagram.jsonl     Instagram saves/reels (optional)
   youtube.jsonl       YouTube playlists (optional; produced by sources/youtube_playlists.py)
+  reddit.jsonl        Reddit saved posts & comments (optional; produced by sources/reddit_saved.py)
   newsletters.jsonl   Newsletter emails (optional)
   links.jsonl         Optional fetched external link metadata (produced by enrich_links.py)
   categories.jsonl    Optional LLM labels {"id","cat","sub","kind","gist","tags"}
@@ -54,6 +55,7 @@ SOURCE_FILES = [
     ("hn", "hn.jsonl"),
     ("ig", "instagram.jsonl"),
     ("yt", "youtube.jsonl"),
+    ("rd", "reddit.jsonl"),
     ("nl", "newsletters.jsonl"),
 ]
 DEFAULT_KINDS = ["resource", "explainer", "insight", "news", "prompt", "quote", "visual", "meme"]
@@ -128,6 +130,7 @@ def load_categories(data_dir: Path) -> dict[str, dict[str, Any]]:
         "hn-categories.jsonl",
         "ig-categories.jsonl",
         "yt-categories.jsonl",
+        "rd-categories.jsonl",
         "nl-categories.jsonl",
     ):
         for row in load_jsonl(data_dir / name):
@@ -225,7 +228,7 @@ def normalize_post(
     if isinstance(tags, list) and tags:
         post["tags"] = [str(t).strip().lower() for t in tags if str(t).strip()][:6]
 
-    for field in ("headline", "title", "lang", "pushed", "home", "folder", "hn", "gm", "vids", "pltype"):
+    for field in ("headline", "title", "lang", "pushed", "home", "folder", "hn", "gm", "vids", "pltype", "rd"):
         if raw.get(field):
             post[field] = str(raw[field])
     for int_field in ("stars", "forks", "pts", "cmts"):

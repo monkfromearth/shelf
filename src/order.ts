@@ -10,6 +10,7 @@ export const SOURCES = [
   { f: "hn", label: "Hacker News", site: "HN" },
   { f: "ig", label: "Instagram", site: "Instagram" },
   { f: "yt", label: "YouTube", site: "YouTube" },
+  { f: "rd", label: "Reddit", site: "Reddit" },
   { f: "nl", label: "Newsletters", site: "Gmail" },
 ] as const
 export const srcOf = (p: { src?: Src }) => p.src ?? "x"

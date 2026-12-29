@@ -83,12 +83,12 @@ export function getShelfItem(shelf, id) {
 const TOOLS = [
   {
     name: "search_shelf",
-    description: "Search the user's saved Shelf bookmarks (X, LinkedIn, GitHub, Chrome, Hacker News, Instagram, YouTube playlists, Newsletters) by keywords, source, or topic slug.",
+    description: "Search the user's saved Shelf bookmarks (X, LinkedIn, GitHub, Chrome, Hacker News, Instagram, YouTube playlists, Reddit, Newsletters) by keywords, source, or topic slug.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Keywords to search across titles, full text, transcripts, READMEs, authors, and tags." },
-        source: { type: "string", enum: ["x", "li", "gh", "cr", "hn", "ig", "yt", "nl"], description: "Optional source filter." },
+        source: { type: "string", enum: ["x", "li", "gh", "cr", "hn", "ig", "yt", "rd", "nl"], description: "Optional source filter." },
         topic: { type: "string", description: "Optional topic slug filter (call list_shelf_topics first if unsure)." },
         limit: { type: "integer", minimum: 1, maximum: 50, default: 10 },
       },
@@ -139,7 +139,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       return reply(id, {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "shelf-mcp", version: "0.1.0" },
+        serverInfo: { name: "shelf-mcp", version: "0.2.0" },
       })
     }
     if (method === "tools/list") {
