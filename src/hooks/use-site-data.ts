@@ -4,7 +4,8 @@ import { useEffect, useState } from "react"
 export function useSiteData<T>(file = "data.json") {
   const [state, setState] = useState<{ data?: T; error?: string }>({})
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}${file}`, { cache: "no-store" })
+    // "no-cache" asks the server each time but takes a cheap 304 (no body) when the file is unchanged.
+    fetch(`${import.meta.env.BASE_URL}${file}`, { cache: "no-cache" })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status} ${r.statusText}`))))
       .then((data: T) => setState({ data }))
       .catch((e: Error) => setState({ error: e.message }))

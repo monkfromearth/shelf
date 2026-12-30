@@ -33,7 +33,7 @@ export function App() {
   // Whole texts of long posts, then X Article bodies, come after the first screen.
   useEffect(() => {
     if (!data) return
-    const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}))
+    const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {}))
     get("text.json")
       .then(setTexts)
       .catch(() => {})
