@@ -19,7 +19,7 @@ Writes to SHELF_OUT_DIR (default: ./public):
   text.json           Full texts for items marked `more: 1`
   articles.json       Long-form article bodies & GitHub README excerpts (markdown)
   media/t/*.webp      480px WebP thumbnails (when Pillow is installed and source images exist)
-  media/f/*           Full-size image copies (when source images exist)
+  media/f/*           Full-size copies, WebP q80 at most 1600 px wide (originals copied without Pillow)
 
 Usage:
   python3 pipeline/export.py [--data ./data] [--out ./public] [--embed] [--no-umbrella-tags]
@@ -139,6 +139,35 @@ def load_categories(data_dir: Path) -> dict[str, dict[str, Any]]:
     return cats
 
 
+FULL_MAX_W = 1600  # served full-size pictures: WebP quality 80, at most this wide (height kept for tall infographics)
+FULL_QUALITY = 80
+
+
+def save_full(src_img: Path, full_dir: Path, stem: str) -> str:
+    """Write the full-size copy the reader opens. With Pillow: WebP q80, at most FULL_MAX_W wide
+    (about half the size of the JPG/PNG originals). Animated GIFs, and runs without Pillow, copy the file."""
+    if Image is not None:
+        try:
+            with Image.open(src_img) as im:
+                if not (getattr(im, "is_animated", False) and getattr(im, "n_frames", 1) > 1):
+                    dst = full_dir / f"{stem}.webp"
+                    if dst.exists() and dst.stat().st_mtime >= src_img.stat().st_mtime:
+                        return dst.name
+                    im = im.convert("RGBA") if im.mode in ("P", "LA", "PA", "RGBA") else im.convert("RGB")
+                    if im.width > FULL_MAX_W:
+                        im = im.resize((FULL_MAX_W, max(1, round(im.height * FULL_MAX_W / im.width))), Image.Resampling.LANCZOS)
+                    tmp = dst.with_name(dst.name + ".part")
+                    im.save(tmp, "WEBP", quality=FULL_QUALITY, method=4)
+                    tmp.replace(dst)
+                    return dst.name
+        except Exception:
+            pass
+    dst = full_dir / f"{stem}{src_img.suffix.lower()}"
+    if not dst.exists() or src_img.stat().st_mtime > dst.stat().st_mtime:
+        shutil.copy2(src_img, dst)
+    return dst.name
+
+
 def ensure_thumb(src_img: Path, out_media: Path, stem: str) -> str | None:
     if not src_img.exists():
         return None
@@ -146,10 +175,7 @@ def ensure_thumb(src_img: Path, out_media: Path, stem: str) -> str | None:
     thumb_dir = out_media / "t"
     full_dir.mkdir(parents=True, exist_ok=True)
     thumb_dir.mkdir(parents=True, exist_ok=True)
-    fname = f"{stem}{src_img.suffix.lower()}"
-    dst_full = full_dir / fname
-    if not dst_full.exists() or src_img.stat().st_mtime > dst_full.stat().st_mtime:
-        shutil.copy2(src_img, dst_full)
+    fname = save_full(src_img, full_dir, stem)
     dst_thumb = thumb_dir / f"{stem}.webp"
     if Image is not None and (not dst_thumb.exists() or src_img.stat().st_mtime > dst_thumb.stat().st_mtime):
         try:

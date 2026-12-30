@@ -2,6 +2,12 @@
 
 All notable changes to Shelf are documented here.
 
+## [Unreleased]
+
+### Changed
+- **Half-size full images**: [`pipeline/export.py`](./pipeline/export.py) now writes the full-size copies in `media/f/` as WebP quality 80, at most 1,600 px wide (height kept, so tall infographics stay readable). On 300 real X and Instagram pictures this halved the size (42.4 MB to 21.7 MB). Animated GIFs, and runs without Pillow, still copy the original.
+- **Cheaper reloads**: the app fetches `data.json`, `text.json` and `articles.json` with `cache: "no-cache"`, so an unchanged file comes back as an empty 304 instead of a full download.
+
 ## [0.2.0] - 2026-12-29
 
 ### Added
