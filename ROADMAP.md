@@ -6,9 +6,10 @@ Have an idea that isn't listed here? [Request a feature](https://github.com/monk
 
 ---
 
-## Shipped (`v0.2.0`)
+## Shipped (`v0.2.1`)
 
 - **9 native sources**: X (posts, quotes, X Articles, link cards), LinkedIn, GitHub stars (with README excerpts & language dots), Chrome bookmarks (with folder hierarchy), Hacker News favorites (`▲` scores & discussions), Instagram reels (with copyable transcripts, local CPU `faster-whisper`, and 4-frame silent-reel strips), YouTube playlists (with `Course`/`Podcast` and video-count badges), Reddit saves (saved posts, comments, `r/<subreddit>`, `▲` scores, and infographics), and Newsletters (kept on their own shelf and out of All/topics so deliberate saves stay clean, with lazy-loaded linkified full text in `media/nl/*.txt`).
+- **Compact picture storage**: one rule for every saved picture ([`pipeline/imgstore.py`](./pipeline/imgstore.py)): WebP quality 80, at most 1,600 px wide, animated GIFs kept, plus [`pipeline/shrink_media.py`](./pipeline/shrink_media.py) to convert an existing `data/` folder in place.
 - **Hybrid search & discovery**: instant lexical word-start IDF ranking + local `Snowflake/snowflake-arctic-embed-s` int8 ONNX Web Worker with multi-chunk max-pooling, dynamic cosine cutoff, and `share^2` Reciprocal Rank Fusion, plus CSLS-corrected 6-nearest `Related` items.
 - **External link & LLM enrichment**: SSRF-safe link metadata fetcher (`pipeline/enrich_links.py` for arXiv, YouTube, and HTML pages), file-batched Claude Code CLI (`claude -p`) alongside Gemini/OpenAI/Ollama categorization, and canonical umbrella tags.
 - **Editorial UI**: warm stone-and-ink design, Browse hero + 9-source bento + Rediscover spotlight + Topic directory, `List · Compact · Grid` density modes, docked desktop split-pane reader (`>= 1280px`), `⌘K` command palette, and full keyboard navigation (`j`/`k`/`o`/`Enter`/`Esc`/`?`).

@@ -24,6 +24,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config import DATA_DIR, write_jsonl  # noqa: E402
+import imgstore  # noqa: E402
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
@@ -129,18 +130,16 @@ def download_image(row: dict[str, Any], media_dir: Path) -> str | None:
         return None
     rid = row["id"][3:]
     dest = media_dir / f"{rid}.jpg"
-    if dest.exists() and dest.stat().st_size > 1000:
-        return str(dest)
+    have = imgstore.find(dest, min_bytes=500)  # small WebPs are real images too
+    if have:
+        return str(have)
     try:
         req = urllib.request.Request(u, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=15) as resp:
             data = resp.read()
         if len(data) < 500:
             return None
-        tmp = dest.with_suffix(".tmp")
-        tmp.write_bytes(data)
-        tmp.replace(dest)
-        return str(dest)
+        return str(imgstore.write(dest, data))
     except Exception:
         return None
 

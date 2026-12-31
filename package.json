@@ -1,6 +1,6 @@
 {
   "name": "shelf",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local-first, static shelf for X, LinkedIn, GitHub stars, Chrome, HN, Instagram, YouTube playlists, Reddit, and Newsletters, with in-browser ONNX int8 semantic search (RRF), CSLS similarity graph, LLM enrichment, and a stdio MCP server.",
   "license": "MIT",
   "homepage": "https://monkfromearth.github.io/shelf/",

@@ -2,9 +2,16 @@
 
 All notable changes to Shelf are documented here.
 
-## [Unreleased]
+## [0.2.1] - 2026-12-31
+
+### Added
+- **One picture storage rule**: new [`pipeline/imgstore.py`](./pipeline/imgstore.py) saves every picture as WebP quality 80, at most 1,600 px wide (height kept up to WebP's 16,383 px limit, so tall infographics stay readable), keeps animated GIFs as they are, applies EXIF rotation, and drops unused alpha. Without Pillow, files are saved unchanged.
+- **Shrink an existing data folder**: [`pipeline/shrink_media.py`](./pipeline/shrink_media.py) converts the JPG/PNG files already in `data/*-media/` and `data/*-avatars/` to that rule in place (`--dry-run` reports the savings first). On the maintainer's own Shelf, the same rule took 16,063 pictures from 1,686 MB to 885 MB.
+- **Gzipped inputs**: `load_jsonl` reads `x.jsonl.gz` when `x.jsonl` is missing, and `import_jsonl.py --input` accepts `.gz` files, so large sources such as newsletters can stay compressed on disk.
 
 ### Changed
+- **Connectors save WebP**: [`reddit_saved.py`](./pipeline/sources/reddit_saved.py) and [`youtube_playlists.py`](./pipeline/sources/youtube_playlists.py) store downloaded pictures through `imgstore`, and their "already downloaded" check accepts any image suffix and WebPs from 500 bytes (small WebPs were being downloaded again).
+- **Export finds converted files**: [`pipeline/export.py`](./pipeline/export.py) resolves a `media_paths` entry such as `x-media/1_0.jpg` to the `.webp` with the same name, and removes older copies of the same picture under another suffix in `media/f/`, so re-exports don't keep both.
 - **Half-size full images**: [`pipeline/export.py`](./pipeline/export.py) now writes the full-size copies in `media/f/` as WebP quality 80, at most 1,600 px wide (height kept, so tall infographics stay readable). On 300 real X and Instagram pictures this halved the size (42.4 MB to 21.7 MB). Animated GIFs, and runs without Pillow, still copy the original.
 - **Cheaper reloads**: the app fetches `data.json`, `text.json` and `articles.json` with `cache: "no-cache"`, so an unchanged file comes back as an empty 304 instead of a full download.
 

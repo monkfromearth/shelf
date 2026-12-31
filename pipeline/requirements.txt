@@ -1,4 +1,5 @@
-# Optional: only required if you want pipeline/export.py to generate 480px WebP thumbnails.
+# Optional: only required for WebP pictures (480px thumbnails, WebP q80 full-size copies,
+# and pipeline/shrink_media.py). Without it, pictures are copied unchanged.
 # All connectors, categorise.py, export.py (JSON), and validate.py run on Python 3.10+ stdlib alone.
 Pillow>=11.0.0
 

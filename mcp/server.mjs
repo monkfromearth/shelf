@@ -139,7 +139,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       return reply(id, {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
-        serverInfo: { name: "shelf-mcp", version: "0.2.0" },
+        serverInfo: { name: "shelf-mcp", version: "0.2.1" },
       })
     }
     if (method === "tools/list") {

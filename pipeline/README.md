@@ -32,6 +32,7 @@ sources/*.py  -->  data/<source>.jsonl  -->  enrich_links.py  -->  categorise.py
    - Run `python3 pipeline/categorise.py`. Labels are cached incrementally in `data/categories.jsonl`.
 4. **Export** static JSON bundle:
    - `python3 pipeline/export.py` (attaches link cards from `data/links.jsonl`, normalizes canonical umbrella tags unless `--no-umbrella-tags` is passed; add `--embed` to also rebuild local semantic vectors).
+   - Pictures are stored as WebP quality 80, at most 1,600 px wide ([`imgstore.py`](./imgstore.py)). To convert a `data/` folder made by an older version: `python3 pipeline/shrink_media.py --dry-run`, then without `--dry-run`.
 5. **Validate**:
    - `python3 pipeline/validate.py --dir public`
 6. **Embed** *(optional, enables local semantic search + Related items)*:

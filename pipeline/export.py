@@ -39,6 +39,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import DATA_DIR, OUT_DIR, ROOT, TAXONOMY_PATH, load_jsonl  # noqa: E402
+import imgstore  # noqa: E402
 
 try:
     from PIL import Image
@@ -139,32 +140,20 @@ def load_categories(data_dir: Path) -> dict[str, dict[str, Any]]:
     return cats
 
 
-FULL_MAX_W = 1600  # served full-size pictures: WebP quality 80, at most this wide (height kept for tall infographics)
-FULL_QUALITY = 80
-
-
 def save_full(src_img: Path, full_dir: Path, stem: str) -> str:
-    """Write the full-size copy the reader opens. With Pillow: WebP q80, at most FULL_MAX_W wide
-    (about half the size of the JPG/PNG originals). Animated GIFs, and runs without Pillow, copy the file."""
-    if Image is not None:
-        try:
-            with Image.open(src_img) as im:
-                if not (getattr(im, "is_animated", False) and getattr(im, "n_frames", 1) > 1):
-                    dst = full_dir / f"{stem}.webp"
-                    if dst.exists() and dst.stat().st_mtime >= src_img.stat().st_mtime:
-                        return dst.name
-                    im = im.convert("RGBA") if im.mode in ("P", "LA", "PA", "RGBA") else im.convert("RGB")
-                    if im.width > FULL_MAX_W:
-                        im = im.resize((FULL_MAX_W, max(1, round(im.height * FULL_MAX_W / im.width))), Image.Resampling.LANCZOS)
-                    tmp = dst.with_name(dst.name + ".part")
-                    im.save(tmp, "WEBP", quality=FULL_QUALITY, method=4)
-                    tmp.replace(dst)
-                    return dst.name
-        except Exception:
-            pass
-    dst = full_dir / f"{stem}{src_img.suffix.lower()}"
-    if not dst.exists() or src_img.stat().st_mtime > dst.stat().st_mtime:
-        shutil.copy2(src_img, dst)
+    """Write the full-size copy the reader opens: WebP q80, at most 1600 px wide (pipeline/imgstore.py).
+    Animated GIFs, and runs without Pillow, copy the file. Older copies of the same stem under
+    another suffix are removed, so re-exports don't keep both."""
+    dst = full_dir / f"{stem}.webp"
+    if not (dst.exists() and dst.stat().st_mtime >= src_img.stat().st_mtime):
+        if not imgstore.encode_file(src_img, dst):
+            dst = full_dir / f"{stem}{src_img.suffix.lower()}"
+            if not dst.exists() or src_img.stat().st_mtime > dst.stat().st_mtime:
+                shutil.copy2(src_img, dst)
+    for ext in imgstore.EXTS:
+        old = full_dir / f"{stem}{ext}"
+        if old != dst and old.exists():
+            old.unlink()
     return dst.name
 
 
@@ -287,6 +276,7 @@ def normalize_post(
             p = Path(rel_path)
             if not p.is_absolute():
                 p = data_dir / rel_path
+            p = imgstore.find(p) or p  # a .jpg path still finds the .webp a connector saved
             fname = ensure_thumb(p, out_media, f"{src_key}_{raw_id.replace(':', '_')}_{idx}")
             if fname:
                 exported_imgs.append(fname)

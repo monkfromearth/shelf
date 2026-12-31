@@ -23,6 +23,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from config import DATA_DIR, load_jsonl, write_jsonl  # noqa: E402
+import imgstore  # noqa: E402
 
 COUNT_RE = re.compile(r"^([\d,]+)\s+(videos?|lessons?|episodes?|songs?)$", re.I)
 PRIVACY = {"private", "public", "unlisted"}
@@ -117,8 +118,9 @@ def parse_row(r: dict[str, Any], today: str) -> dict[str, Any] | None:
 def download_thumb(row: dict[str, Any], media_dir: Path) -> str | None:
     lid = row["id"][3:]
     dest = media_dir / f"{safe_id(lid)}.jpg"
-    if dest.exists() and dest.stat().st_size > 1000:
-        return str(dest)
+    have = imgstore.find(dest, min_bytes=500)  # small WebPs are real images too
+    if have:
+        return str(have)
     urls: list[str] = []
     if row.get("_first_vid"):
         urls.append(f"https://i.ytimg.com/vi/{row['_first_vid']}/hqdefault.jpg")
@@ -130,10 +132,7 @@ def download_thumb(row: dict[str, Any], media_dir: Path) -> str | None:
             with urllib.request.urlopen(req, timeout=15) as resp:
                 data = resp.read()
             if len(data) > 1000:
-                tmp = dest.with_suffix(".tmp")
-                tmp.write_bytes(data)
-                tmp.replace(dest)
-                return str(dest)
+                return str(imgstore.write(dest, data))
         except Exception:
             continue
     return None

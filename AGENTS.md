@@ -41,6 +41,7 @@ Shortcut: `pnpm check` runs `typecheck`, `test`, and `build` in sequence.
 | `schemas/data.schema.json` | Draft 2020-12 JSON Schema for `data.json` |
 | `pipeline/enrich_links.py` | SSRF-safe external link fetcher (arXiv API + HTML fallback, YouTube oEmbed, HTML meta/excerpts) writing `data/links.jsonl` |
 | `pipeline/export.py` | Normalizes `data/*.jsonl`, `links.jsonl`, and `categories.jsonl` into `{data,text,articles}.json` + umbrella tags + WebP thumbnails |
+| `pipeline/imgstore.py` | One picture storage rule (WebP q80, at most 1600 px wide, animated GIFs kept) + `find` for any image suffix; `pipeline/shrink_media.py` converts an existing `data/` folder |
 | `pipeline/categorise.py` | Resumable LLM categorizer: file-batched Claude Code CLI (`claude -p`), Gemini, or OpenAI-compatible APIs |
 | `pipeline/embed.mjs` | Computes multi-chunk int8 vectors (`chunkParent`) + CSLS hubness-corrected 6-nearest `Related` graph + copies ONNX browser assets |
 | `pipeline/validate.py` | Schema and referential-integrity validator for exported bundles |

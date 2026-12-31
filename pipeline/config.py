@@ -5,6 +5,7 @@ already-set process environment variables). Uses Python standard library only.
 """
 from __future__ import annotations
 
+import gzip
 import json
 import os
 from pathlib import Path
@@ -41,11 +42,23 @@ TAXONOMY_PATH = Path(
 ).expanduser().resolve()
 
 
+def read_text(path: Path) -> str:
+    """Read a text file, transparently un-gzipping `.gz` files."""
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return f.read()
+    return path.read_text(encoding="utf-8")
+
+
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Rows of a JSONL file. When `x.jsonl` is missing, `x.jsonl.gz` is read instead."""
     if not path.exists():
-        return []
+        gz = path.with_name(path.name + ".gz")
+        if path.suffix != ".jsonl" or not gz.exists():
+            return []
+        path = gz
     rows: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").split("\n"):
+    for line in read_text(path).split("\n"):
         if line.strip():
             try:
                 rows.append(json.loads(line))

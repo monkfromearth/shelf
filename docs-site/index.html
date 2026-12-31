@@ -252,7 +252,7 @@ python3 pipeline/validate.py --dir demo</code></pre>
 
         <section id="pipeline" class="doc">
           <h2>Data Pipeline</h2>
-          <p>Every connector and pipeline script runs on <strong>Python 3.10+ standard library</strong> alone (optional <code>Pillow</code> generates 480px WebP thumbnails). Reruns are resumable and cached.</p>
+          <p>Every connector and pipeline script runs on <strong>Python 3.10+ standard library</strong> alone (optional <code>Pillow</code> stores pictures as WebP quality 80, at most 1,600 px wide, and makes 480px thumbnails). Reruns are resumable and cached.</p>
           <div class="code-wrap">
             <button type="button" class="copy-btn" data-copy>Copy</button>
             <pre><code>cp .env.example .env

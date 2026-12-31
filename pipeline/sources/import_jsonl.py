@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from config import DATA_DIR, write_jsonl  # noqa: E402
+from config import DATA_DIR, read_text, write_jsonl  # noqa: E402
 
 SOURCE_FILENAMES = {
     "x": "x.jsonl",
@@ -40,7 +40,7 @@ def load_input(path: Path) -> list[dict[str, Any]]:
     if ext == ".csv":
         with path.open("r", encoding="utf-8", newline="") as f:
             return [dict(row) for row in csv.DictReader(f)]
-    text = path.read_text(encoding="utf-8").strip()
+    text = read_text(path).strip()  # .gz inputs are read transparently
     if not text:
         return []
     if text.startswith("["):
